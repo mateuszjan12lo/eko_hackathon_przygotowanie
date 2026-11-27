@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Śmietnik i sortownia · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="active">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b2">Osoba 2</span>
+      <span class="file">zadania/03-sortowanie.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="03-sortowanie.md">⬇ Pobierz 03-sortowanie.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 03 – Śmietnik i sortownia (gałąź <code>sortowanie</code>, Osoba 2)</h1>
+<p><strong>Twoje pliki:</strong> <code>js/scenes/smietnik.js</code>, <code>js/scenes/sortownia.js</code>, <code>css/smietnik.css</code>, <code>css/sortownia.css</code>
+<strong>Testujesz pod:</strong> <code>index.html?scena=smietnik</code> i <code>?scena=sortownia</code>
+<strong>Najważniejsze:</strong> to tu dzieje się cała edukacja: znak przekreślonego kosza, kasowanie danych, surowce i strefa niebezpieczna.</p>
+<hr>
+<h3>Krok 1 – okno śmietnika (około 40 min)</h3>
+<pre><code>Przeczytaj CLAUDE.md. Pracuję na gałęzi &quot;sortowanie&quot; – edytuj TYLKO js/scenes/smietnik.js i css/smietnik.css.
+Podmień zaślepkę smietnik.js (type:&#39;overlay&#39;), zachowując kontrakt: params {binId, items}, zamknięcie closeOverlay({binId, left}).
+
+1. Widok: duży otwarty kontener z góry (CSS: ciemnoszare wnętrze, gruba krawędź, lekki cień) na środku okna.
+   Przedmioty (ItemInstance → getItem) rozrzucone losowo wewnątrz (pozycja absolutna, obrót -25..25°, lekko na siebie nachodzą),
+   każdy jako itemImg(def) ~80px na małej białej &quot;naklejce&quot;, żeby było widać kształt.
+   Elektroodpady mają pod obrazkiem mały pasek stanu (condition) – zielony→czerwony.
+
+2. Znak przekreślonego kosza (assets/img/ui/przekreslony-kosz.svg):
+   - w dniach &lt;= CONFIG.HINT_DAYS: widoczny w rogu każdego elektroodpadu + delikatne pulsowanie (podpowiedź),
+   - później: widoczny dopiero po najechaniu myszką / przytrzymaniu palcem (&quot;czytanie tabliczki&quot;), żeby gracz musiał rozpoznać sprzęt.
+
+3. Kliknięcie:
+   - ewaste: addCargo(instance) → jeśli false: emit(&#39;say&#39;, cargoFull, &#39;worried&#39;), przedmiot zostaje;
+     jeśli true: addPoints(CONFIG.POINTS.pickEwaste, &#39;pick&#39;), animacja lotu przedmiotu do ikony busa w rogu okna, emit(&#39;say&#39;, goodPick, &#39;happy&#39;) co 3. raz (nie spamuj).
+   - zwykły śmieć: addPoints(CONFIG.POINTS.pickTrash), przedmiot się trzęsie (.shake) i zostaje, emit(&#39;say&#39;, {text: def.desc || wrongPick, mood:&#39;worried&#39;}).
+     Ważne: zarowka_tradycyjna ma w desc wyjaśnienie, że zwykła żarówka może iść do zmieszanych, a LED i świetlówki nie.
+
+4. Góra okna: nazwa &quot;Śmietnik #binId&quot;, pasek czasu CONFIG.BIN_PICK_SECONDS (odliczanie własnym interwałem – zegar gry stoi), licznik ładunku x/6.
+   Dół: przycisk &quot;Odjeżdżam ➜&quot;. Koniec czasu lub przycisk → closeOverlay({binId, left: pozostałe instancje}).
+   Przy pierwszym otwarciu w grze: emit(&#39;say&#39;, TEXTS.hints.bin).
+
+5. unmount: wyczyść interwał.
+Pokaż plan, potem zrób. Test: ?scena=smietnik.
+</code></pre>
+<h3>Krok 2 – sortownia (około 70 min)</h3>
+<pre><code>Kontynuuj na gałęzi &quot;sortowanie&quot;: js/scenes/sortownia.js + css/sortownia.css (type:&#39;overlay&#39;).
+Params {items: ItemInstance[], source: &#39;bus&#39;|&#39;endOfDay&#39;}. Na końcu closeOverlay({processed, repaired, dismantled}).
+
+UKŁAD: u góry nagłówek &quot;Sortownia&quot; (+ jeśli source===&#39;endOfDay&#39;: &quot;Mieszkańcy oddali dziś X sprzętów przez sieć punktów!&quot;),
+po lewej taśma (animowane ukośne paski CSS) z kolejką małych ikon, na środku karta aktualnego przedmiotu,
+na dole rząd 6 pojemników na surowce (kolory z CLAUDE.md, ikona materialImg + nazwa) i osobna STREFA NIEBEZPIECZNA (.stripes-hazard, ikona ⚠️).
+
+KARTA PRZEDMIOTU: duży itemImg, nazwa, pasek stanu, desc, mała ramka &quot;Ciekawostka: fact&quot;.
+Trzy przyciski decyzji: &quot;🔧 Napraw&quot;, &quot;🪛 Rozłóż na części&quot;, &quot;⚠️ Strefa niebezpieczna&quot;.
+
+LOGIKA:
+A) Strefa niebezpieczna:
+   - hazardous:true → addPoints(hazardOk), state.hazardous++, recordReturned(inst,&#39;hazard&#39;,[]), say hazardOk, przedmiot &quot;wjeżdża&quot; do strefy,
+   - inaczej → addPoints(hazardWrong), say hazardWrong, karta się trzęsie, wybór dalej.
+B) Napraw:
+   - hazardous → say hazardWrong (&quot;baterii/świetlówki nie naprawiamy tutaj&quot;), wybór dalej,
+   - !repairable lub condition &lt; REPAIR_MIN_CONDITION → say tooDamaged, automatycznie przejdź do C,
+   - hasData → pokaż ekran &quot;Kasowanie danych&quot;: dwa przyciski &quot;🧹 Skasuj dane&quot; (pasek 1,5 s z napisami: &quot;Wylogowywanie z kont… Usuwanie zdjęć… Przywracanie ustawień fabrycznych… 100%&quot;)
+     i &quot;📦 Wydaj do ponownego użycia&quot;. Kliknięcie &quot;Wydaj&quot; przed skasowaniem → addPoints(dataNotWiped), say dataNotWiped (cudze zdjęcia/konta!), trzeba skasować.
+     Po skasowaniu → say dataWiped, potem &quot;Wydaj&quot; aktywny,
+   - sukces: addPoints(repair), recordReturned(inst,&#39;repair&#39;,[&#39;reuse&#39;]), dayStats.repaired++, animacja &quot;♻️ Wraca do użytku!&quot;.
+C) Rozłóż na części:
+   - hazardous → jak w B (najpierw strefa),
+   - tworzysz &quot;żetony&quot; z def.materials (+ żeton &#39;battery&#39; 🔋, jeśli containsBattery),
+   - gracz klika żeton, potem pojemnik (albo przeciąga – klik-klik MUSI działać, drag opcjonalnie).
+     Dobry pojemnik → addPoints(materialOk), state.materials[m]++, żeton leci do pojemnika, licznik na pojemniku rośnie.
+     Bateria musi trafić do strefy niebezpiecznej (dobrze → hazardOk, state.hazardous++).
+     Zły pojemnik → addPoints(materialWrong), say materialWrong, pojemnik się trzęsie.
+   - po rozłożeniu wszystkich żetonów: plansza 1,5 s &quot;Z tego powstanie:&quot; + productImg dla def.products → recordReturned(inst,&#39;dismantle&#39;,def.products), dayStats.dismantled++.
+D) Następny przedmiot z kolejki. Gdy kolejka pusta: podsumowanie (naprawione / rozłożone / do strefy niebezpiecznej / zebrane surowce)
+   i przycisk &quot;Wracam na trasę ➜&quot; (dla endOfDay: &quot;Podsumowanie dnia ➜&quot;) → closeOverlay(...).
+
+Przy pierwszym otwarciu w grze pokaż kolejno hints.sortRepair, hints.sortDismantle, hints.hazard (przez &#39;say&#39;).
+Test: ?scena=sortownia – w mocku musi być smartfon (dane + bateria), bateria, ładowarka i coś zniszczonego (condition &lt; 60).
+</code></pre>
+<h3>Krok 3 – szlif (jeśli zostanie czas)</h3>
+<pre><code>Dopracuj sortownię i śmietnik wizualnie (skill frontend-design, jeśli jest): płynne przejścia kart, licznik na pojemnikach z animacją +1,
+konfetti z małych kółek w kolorach surowców po udanej naprawie, dźwięki z assets/sfx (brak pliku = brak błędu).
+Nie zmieniaj logiki ani kontraktu.
+</code></pre>
+<hr>
+<p><strong>Plan B:</strong> bez przeciągania (tylko klik-klik), bez animacji lotu, kasowanie danych jako jeden przycisk z paskiem.</p>
+</article>
+    <div class="pager">
+      <a href="miasto.html">← 2. Miasto</a>
+      <a href="ekrany.html">4. Ekrany, sieć, misje →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 03 – Śmietnik i sortownia (gałąź `sortowanie`, Osoba 2)\n\n**Twoje pliki:** `js/scenes/smietnik.js`, `js/scenes/sortownia.js`, `css/smietnik.css`, `css/sortownia.css`\n**Testujesz pod:** `index.html?scena=smietnik` i `?scena=sortownia`\n**Najważniejsze:** to tu dzieje się cała edukacja: znak przekreślonego kosza, kasowanie danych, surowce i strefa niebezpieczna.\n\n---\n\n### Krok 1 – okno śmietnika (około 40 min)\n```\nPrzeczytaj CLAUDE.md. Pracuję na gałęzi \"sortowanie\" – edytuj TYLKO js/scenes/smietnik.js i css/smietnik.css.\nPodmień zaślepkę smietnik.js (type:'overlay'), zachowując kontrakt: params {binId, items}, zamknięcie closeOverlay({binId, left}).\n\n1. Widok: duży otwarty kontener z góry (CSS: ciemnoszare wnętrze, gruba krawędź, lekki cień) na środku okna.\n   Przedmioty (ItemInstance → getItem) rozrzucone losowo wewnątrz (pozycja absolutna, obrót -25..25°, lekko na siebie nachodzą),\n   każdy jako itemImg(def) ~80px na małej białej \"naklejce\", żeby było widać kształt.\n   Elektroodpady mają pod obrazkiem mały pasek stanu (condition) – zielony→czerwony.\n\n2. Znak przekreślonego kosza (assets/img/ui/przekreslony-kosz.svg):\n   - w dniach <= CONFIG.HINT_DAYS: widoczny w rogu każdego elektroodpadu + delikatne pulsowanie (podpowiedź),\n   - później: widoczny dopiero po najechaniu myszką / przytrzymaniu palcem (\"czytanie tabliczki\"), żeby gracz musiał rozpoznać sprzęt.\n\n3. Kliknięcie:\n   - ewaste: addCargo(instance) → jeśli false: emit('say', cargoFull, 'worried'), przedmiot zostaje;\n     jeśli true: addPoints(CONFIG.POINTS.pickEwaste, 'pick'), animacja lotu przedmiotu do ikony busa w rogu okna, emit('say', goodPick, 'happy') co 3. raz (nie spamuj).\n   - zwykły śmieć: addPoints(CONFIG.POINTS.pickTrash), przedmiot się trzęsie (.shake) i zostaje, emit('say', {text: def.desc || wrongPick, mood:'worried'}).\n     Ważne: zarowka_tradycyjna ma w desc wyjaśnienie, że zwykła żarówka może iść do zmieszanych, a LED i świetlówki nie.\n\n4. Góra okna: nazwa \"Śmietnik #binId\", pasek czasu CONFIG.BIN_PICK_SECONDS (odliczanie własnym interwałem – zegar gry stoi), licznik ładunku x/6.\n   Dół: przycisk \"Odjeżdżam ➜\". Koniec czasu lub przycisk → closeOverlay({binId, left: pozostałe instancje}).\n   Przy pierwszym otwarciu w grze: emit('say', TEXTS.hints.bin).\n\n5. unmount: wyczyść interwał.\nPokaż plan, potem zrób. Test: ?scena=smietnik.\n```\n\n### Krok 2 – sortownia (około 70 min)\n```\nKontynuuj na gałęzi \"sortowanie\": js/scenes/sortownia.js + css/sortownia.css (type:'overlay').\nParams {items: ItemInstance[], source: 'bus'|'endOfDay'}. Na końcu closeOverlay({processed, repaired, dismantled}).\n\nUKŁAD: u góry nagłówek \"Sortownia\" (+ jeśli source==='endOfDay': \"Mieszkańcy oddali dziś X sprzętów przez sieć punktów!\"),\npo lewej taśma (animowane ukośne paski CSS) z kolejką małych ikon, na środku karta aktualnego przedmiotu,\nna dole rząd 6 pojemników na surowce (kolory z CLAUDE.md, ikona materialImg + nazwa) i osobna STREFA NIEBEZPIECZNA (.stripes-hazard, ikona ⚠️).\n\nKARTA PRZEDMIOTU: duży itemImg, nazwa, pasek stanu, desc, mała ramka \"Ciekawostka: fact\".\nTrzy przyciski decyzji: \"🔧 Napraw\", \"🪛 Rozłóż na części\", \"⚠️ Strefa niebezpieczna\".\n\nLOGIKA:\nA) Strefa niebezpieczna:\n   - hazardous:true → addPoints(hazardOk), state.hazardous++, recordReturned(inst,'hazard',[]), say hazardOk, przedmiot \"wjeżdża\" do strefy,\n   - inaczej → addPoints(hazardWrong), say hazardWrong, karta się trzęsie, wybór dalej.\nB) Napraw:\n   - hazardous → say hazardWrong (\"baterii/świetlówki nie naprawiamy tutaj\"), wybór dalej,\n   - !repairable lub condition < REPAIR_MIN_CONDITION → say tooDamaged, automatycznie przejdź do C,\n   - hasData → pokaż ekran \"Kasowanie danych\": dwa przyciski \"🧹 Skasuj dane\" (pasek 1,5 s z napisami: \"Wylogowywanie z kont… Usuwanie zdjęć… Przywracanie ustawień fabrycznych… 100%\")\n     i \"📦 Wydaj do ponownego użycia\". Kliknięcie \"Wydaj\" przed skasowaniem → addPoints(dataNotWiped), say dataNotWiped (cudze zdjęcia/konta!), trzeba skasować.\n     Po skasowaniu → say dataWiped, potem \"Wydaj\" aktywny,\n   - sukces: addPoints(repair), recordReturned(inst,'repair',['reuse']), dayStats.repaired++, animacja \"♻️ Wraca do użytku!\".\nC) Rozłóż na części:\n   - hazardous → jak w B (najpierw strefa),\n   - tworzysz \"żetony\" z def.materials (+ żeton 'battery' 🔋, jeśli containsBattery),\n   - gracz klika żeton, potem pojemnik (albo przeciąga – klik-klik MUSI działać, drag opcjonalnie).\n     Dobry pojemnik → addPoints(materialOk), state.materials[m]++, żeton leci do pojemnika, licznik na pojemniku rośnie.\n     Bateria musi trafić do strefy niebezpiecznej (dobrze → hazardOk, state.hazardous++).\n     Zły pojemnik → addPoints(materialWrong), say materialWrong, pojemnik się trzęsie.\n   - po rozłożeniu wszystkich żetonów: plansza 1,5 s \"Z tego powstanie:\" + productImg dla def.products → recordReturned(inst,'dismantle',def.products), dayStats.dismantled++.\nD) Następny przedmiot z kolejki. Gdy kolejka pusta: podsumowanie (naprawione / rozłożone / do strefy niebezpiecznej / zebrane surowce)\n   i przycisk \"Wracam na trasę ➜\" (dla endOfDay: \"Podsumowanie dnia ➜\") → closeOverlay(...).\n\nPrzy pierwszym otwarciu w grze pokaż kolejno hints.sortRepair, hints.sortDismantle, hints.hazard (przez 'say').\nTest: ?scena=sortownia – w mocku musi być smartfon (dane + bateria), bateria, ładowarka i coś zniszczonego (condition < 60).\n```\n\n### Krok 3 – szlif (jeśli zostanie czas)\n```\nDopracuj sortownię i śmietnik wizualnie (skill frontend-design, jeśli jest): płynne przejścia kart, licznik na pojemnikach z animacją +1,\nkonfetti z małych kółek w kolorach surowców po udanej naprawie, dźwięki z assets/sfx (brak pliku = brak błędu).\nNie zmieniaj logiki ani kontraktu.\n```\n\n---\n**Plan B:** bez przeciągania (tylko klik-klik), bez animacji lotu, kasowanie danych jako jeden przycisk z paskiem.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

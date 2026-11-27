@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Miasto · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="active">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b1">Osoba 1</span>
+      <span class="file">zadania/02-miasto.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="02-miasto.md">⬇ Pobierz 02-miasto.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 02 – Miasto (gałąź <code>miasto</code>, Osoba 1)</h1>
+<p><strong>Twoje pliki:</strong> <code>js/scenes/miasto.js</code>, <code>js/data/map.js</code>, <code>css/miasto.css</code>, <code>assets/img/city/*</code>
+<strong>Testujesz pod:</strong> <code>index.html?scena=miasto</code> i <code>?scena=miasto&amp;szybko=1</code>
+<strong>Najważniejsze:</strong> Elektrobus jeździ, śmieciarka objeżdża kosze, a wyścig widać na mapie. Ten ekran jury zobaczy najdłużej.</p>
+<p>Wklejaj prompty po kolei. Każdy krok kończ commitem.</p>
+<hr>
+<h3>Krok 1 – mapa i ruch busa (około 40 min)</h3>
+<pre><code>Przeczytaj CLAUDE.md. Pracuję na gałęzi &quot;miasto&quot; – edytuj TYLKO js/scenes/miasto.js, js/data/map.js i css/miasto.css.
+Podmień zaślepkę miasto.js na prawdziwą scenę (type:&#39;screen&#39;), zachowując kontrakt.
+
+1. js/data/map.js – export const MAP (tablica stringów, 14 kolumn × 9 wierszy) i LEGEND:
+   &#39;.&#39; droga, &#39;#&#39; budynek (losowo jeden z 3 kolorów), &#39;T&#39; trawa/drzewo,
+   &#39;B&#39; śmietnik (na drodze, 6 sztuk, rozrzucone po mapie),
+   &#39;P&#39; PSZOK + sortownia (przy krawędzi mapy, tu bus oddaje ładunek),
+   &#39;S&#39; szkoła (miejsce na punkt zbierania), &#39;K&#39; sklep z elektroniką (miejsce na punkt zbierania),
+   &#39;E&#39; start Elektrobusa (obok P), &#39;G&#39; baza śmieciarki (po przeciwnej stronie mapy).
+   Drogi tworzą pętle (min. 2 trasy do każdego kosza), żeby był wybór drogi i wyścig.
+   S, K, P, E, G są przejezdne (to wjazdy), budynki i trawa nie.
+
+2. Render: CSS grid, kafelek = zmienna --tile (np. 56px), mapa wycentrowana pod HUD-em.
+   Droga szara z przerywaną linią (CSS), trawa zielona, budynki jako kolorowe bloki z cieniem (bez obrazków),
+   P/S/K/G jako kafelek z obrazkiem img(`assets/img/city/pszok.png`,&#39;🏭&#39;) itd. (fallback emoji: P 🏭, S 🏫, K 🏪, G 🅿️, kosz 🗑️).
+   S i K szare/półprzezroczyste z kłódką, dopóki state.network.school/shop = false; po zbudowaniu zielona obwódka + pulsowanie (słuchaj &#39;network:built&#39;).
+
+3. Elektrobus: element pozycjonowany absolutnie nad siatką, img(&#39;assets/img/city/bus.png&#39;,&#39;🚌&#39;).
+   Sterowanie: strzałki i WSAD (trzymanie klawisza = jazda), ruch po polach co CONFIG.BUS_TILE_SECONDS,
+   płynnie przez transform translate + transition, obrót obrazka zgodnie z kierunkiem (grafika domyślnie skierowana w prawo).
+   Na ekranie dotykowym/myszką: 4 przyciski strzałek w rogu (opcjonalne, małe).
+   Pauza (game:pause) i day:end zatrzymują ruch.
+
+Pokaż plan, potem zrób. Na koniec powiedz, jak przetestować.
+</code></pre>
+<h3>Krok 2 – śmieciarka i śmietniki (około 50 min)</h3>
+<pre><code>Kontynuuj miasto.js (CLAUDE.md – kontrakt).
+
+1. Śmietniki: każdy &#39;B&#39; ma obiekt {id, x, y, items: ItemInstance[], refillAt}.
+   Na day:start wypełnij każdy kosz: zwykłe śmieci (CONFIG.BIN_TRASH sztuk z ITEMS gdzie ewaste:false)
+   + elektroodpady: max(0, BIN_EWASTE_BASE + BIN_EWASTE_PER_DAY*(day-1) - suma binReduce zbudowanych punktów sieci), losowo z ewaste:true, condition 90–100.
+   Co tick: condition elektroodpadów w koszach spada o CONFIG.DECAY_PER_SEC*dt (min 0).
+
+2. Śmieciarka: img(&#39;assets/img/city/truck.png&#39;,&#39;🚛&#39;), startuje z &#39;G&#39;, jedzie w pętli po stałej trasie przez wszystkie kosze
+   (wylicz trasę BFS-em między kolejnymi koszami w ustalonej kolejności, zapętl), 1 pole co CONFIG.TRUCK_TILE_SECONDS.
+   Gdy wjedzie na kosz: liczba elektroodpadów w nim → recordLost(n), emit(&#39;bin:collected&#39;,{binId, lost:n}),
+   jeśli n&gt;0 → emit(&#39;say&#39;,{text: pick(TEXTS.reactions.truckFirst), mood:&#39;worried&#39;}), kosz pusty, refillAt = teraz + BIN_REFILL_SECONDS (nowa zawartość jak wyżej).
+   Za śmieciarką krótki szary ślad (kilka znikających kropek), za busem zielony.
+
+3. Nad każdym koszem dymek: ikona 🚛 + sekundy do przyjazdu śmieciarki (kroki po trasie × TRUCK_TILE_SECONDS)
+   oraz kropka z liczbą elektroodpadów. Kolor dymka: zielony &gt; 15 s, pomarańczowy 6–15 s, czerwony + pulsowanie &lt; 6 s. Pusty kosz – dymek wyszarzony.
+
+4. Interakcje:
+   - bus wjeżdża na kosz z zawartością → openOverlay(&#39;smietnik&#39;, {binId, items: kopia items}).
+     Na overlay:closed z id &#39;smietnik&#39; → items kosza = result.left.
+   - bus wjeżdża na &#39;P&#39; i ma ładunek → openOverlay(&#39;sortownia&#39;, {items: takeCargo(), source:&#39;bus&#39;}).
+     Pusty ładunek → emit(&#39;say&#39;, {text: pick(TEXTS.reactions.emptyCargo), mood:&#39;neutral&#39;}).
+   - ładunek pełny (cargo.length === CONFIG.CARGO_CAPACITY) → bus dostaje zieloną poświatę i strzałkę-wskazówkę do P.
+   - pierwszy dzień: po 2 s emit(&#39;say&#39;, {text: TEXTS.intro[0], mood:&#39;happy&#39;}) i kolejne linie intro co 4 s.
+   - wszystkie emit(&#39;say&#39;) mają postać {text, mood}.
+
+5. unmount: wyczyść interwały i listenery (off()).
+
+Przetestuj ?scena=miasto&amp;szybko=1: śmieciarka objeżdża kosze, liczby spadają, wjazd w kosz otwiera okno (zaślepkę), wjazd do P z ładunkiem otwiera sortownię.
+</code></pre>
+<h3>Krok 3 – szlif (jeśli zostanie czas)</h3>
+<pre><code>Dopracuj wygląd miasta (użyj skilla frontend-design, jeśli jest): delikatne cienie budynków, drzewka na trawie (emoji 🌳 lub CSS),
+krótka animacja &quot;+1&quot; nad busem przy wjeździe do P, lekkie &quot;bujanie&quot; busa podczas jazdy,
+dźwięk z assets/sfx (jeśli plik istnieje, ciszej 0.4; brak pliku = brak błędu). Nie zmieniaj logiki ani kontraktu.
+</code></pre>
+<hr>
+<p><strong>Plan B przy braku czasu:</strong> śmieciarka bez BFS (ręcznie wpisana lista pól trasy w <code>map.js</code>), bez śladów i bez dotykowych strzałek.</p>
+</article>
+    <div class="pager">
+      <a href="szkielet.html">← 1. Szkielet gry</a>
+      <a href="sortowanie.html">3. Śmietnik i sortownia →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 02 – Miasto (gałąź `miasto`, Osoba 1)\n\n**Twoje pliki:** `js/scenes/miasto.js`, `js/data/map.js`, `css/miasto.css`, `assets/img/city/*`\n**Testujesz pod:** `index.html?scena=miasto` i `?scena=miasto&szybko=1`\n**Najważniejsze:** Elektrobus jeździ, śmieciarka objeżdża kosze, a wyścig widać na mapie. Ten ekran jury zobaczy najdłużej.\n\nWklejaj prompty po kolei. Każdy krok kończ commitem.\n\n---\n\n### Krok 1 – mapa i ruch busa (około 40 min)\n```\nPrzeczytaj CLAUDE.md. Pracuję na gałęzi \"miasto\" – edytuj TYLKO js/scenes/miasto.js, js/data/map.js i css/miasto.css.\nPodmień zaślepkę miasto.js na prawdziwą scenę (type:'screen'), zachowując kontrakt.\n\n1. js/data/map.js – export const MAP (tablica stringów, 14 kolumn × 9 wierszy) i LEGEND:\n   '.' droga, '#' budynek (losowo jeden z 3 kolorów), 'T' trawa/drzewo,\n   'B' śmietnik (na drodze, 6 sztuk, rozrzucone po mapie),\n   'P' PSZOK + sortownia (przy krawędzi mapy, tu bus oddaje ładunek),\n   'S' szkoła (miejsce na punkt zbierania), 'K' sklep z elektroniką (miejsce na punkt zbierania),\n   'E' start Elektrobusa (obok P), 'G' baza śmieciarki (po przeciwnej stronie mapy).\n   Drogi tworzą pętle (min. 2 trasy do każdego kosza), żeby był wybór drogi i wyścig.\n   S, K, P, E, G są przejezdne (to wjazdy), budynki i trawa nie.\n\n2. Render: CSS grid, kafelek = zmienna --tile (np. 56px), mapa wycentrowana pod HUD-em.\n   Droga szara z przerywaną linią (CSS), trawa zielona, budynki jako kolorowe bloki z cieniem (bez obrazków),\n   P/S/K/G jako kafelek z obrazkiem img(`assets/img/city/pszok.png`,'🏭') itd. (fallback emoji: P 🏭, S 🏫, K 🏪, G 🅿️, kosz 🗑️).\n   S i K szare/półprzezroczyste z kłódką, dopóki state.network.school/shop = false; po zbudowaniu zielona obwódka + pulsowanie (słuchaj 'network:built').\n\n3. Elektrobus: element pozycjonowany absolutnie nad siatką, img('assets/img/city/bus.png','🚌').\n   Sterowanie: strzałki i WSAD (trzymanie klawisza = jazda), ruch po polach co CONFIG.BUS_TILE_SECONDS,\n   płynnie przez transform translate + transition, obrót obrazka zgodnie z kierunkiem (grafika domyślnie skierowana w prawo).\n   Na ekranie dotykowym/myszką: 4 przyciski strzałek w rogu (opcjonalne, małe).\n   Pauza (game:pause) i day:end zatrzymują ruch.\n\nPokaż plan, potem zrób. Na koniec powiedz, jak przetestować.\n```\n\n### Krok 2 – śmieciarka i śmietniki (około 50 min)\n```\nKontynuuj miasto.js (CLAUDE.md – kontrakt).\n\n1. Śmietniki: każdy 'B' ma obiekt {id, x, y, items: ItemInstance[], refillAt}.\n   Na day:start wypełnij każdy kosz: zwykłe śmieci (CONFIG.BIN_TRASH sztuk z ITEMS gdzie ewaste:false)\n   + elektroodpady: max(0, BIN_EWASTE_BASE + BIN_EWASTE_PER_DAY*(day-1) - suma binReduce zbudowanych punktów sieci), losowo z ewaste:true, condition 90–100.\n   Co tick: condition elektroodpadów w koszach spada o CONFIG.DECAY_PER_SEC*dt (min 0).\n\n2. Śmieciarka: img('assets/img/city/truck.png','🚛'), startuje z 'G', jedzie w pętli po stałej trasie przez wszystkie kosze\n   (wylicz trasę BFS-em między kolejnymi koszami w ustalonej kolejności, zapętl), 1 pole co CONFIG.TRUCK_TILE_SECONDS.\n   Gdy wjedzie na kosz: liczba elektroodpadów w nim → recordLost(n), emit('bin:collected',{binId, lost:n}),\n   jeśli n>0 → emit('say',{text: pick(TEXTS.reactions.truckFirst), mood:'worried'}), kosz pusty, refillAt = teraz + BIN_REFILL_SECONDS (nowa zawartość jak wyżej).\n   Za śmieciarką krótki szary ślad (kilka znikających kropek), za busem zielony.\n\n3. Nad każdym koszem dymek: ikona 🚛 + sekundy do przyjazdu śmieciarki (kroki po trasie × TRUCK_TILE_SECONDS)\n   oraz kropka z liczbą elektroodpadów. Kolor dymka: zielony > 15 s, pomarańczowy 6–15 s, czerwony + pulsowanie < 6 s. Pusty kosz – dymek wyszarzony.\n\n4. Interakcje:\n   - bus wjeżdża na kosz z zawartością → openOverlay('smietnik', {binId, items: kopia items}).\n     Na overlay:closed z id 'smietnik' → items kosza = result.left.\n   - bus wjeżdża na 'P' i ma ładunek → openOverlay('sortownia', {items: takeCargo(), source:'bus'}).\n     Pusty ładunek → emit('say', {text: pick(TEXTS.reactions.emptyCargo), mood:'neutral'}).\n   - ładunek pełny (cargo.length === CONFIG.CARGO_CAPACITY) → bus dostaje zieloną poświatę i strzałkę-wskazówkę do P.\n   - pierwszy dzień: po 2 s emit('say', {text: TEXTS.intro[0], mood:'happy'}) i kolejne linie intro co 4 s.\n   - wszystkie emit('say') mają postać {text, mood}.\n\n5. unmount: wyczyść interwały i listenery (off()).\n\nPrzetestuj ?scena=miasto&szybko=1: śmieciarka objeżdża kosze, liczby spadają, wjazd w kosz otwiera okno (zaślepkę), wjazd do P z ładunkiem otwiera sortownię.\n```\n\n### Krok 3 – szlif (jeśli zostanie czas)\n```\nDopracuj wygląd miasta (użyj skilla frontend-design, jeśli jest): delikatne cienie budynków, drzewka na trawie (emoji 🌳 lub CSS),\nkrótka animacja \"+1\" nad busem przy wjeździe do P, lekkie \"bujanie\" busa podczas jazdy,\ndźwięk z assets/sfx (jeśli plik istnieje, ciszej 0.4; brak pliku = brak błędu). Nie zmieniaj logiki ani kontraktu.\n```\n\n---\n**Plan B przy braku czasu:** śmieciarka bez BFS (ręcznie wpisana lista pól trasy w `map.js`), bez śladów i bez dotykowych strzałek.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

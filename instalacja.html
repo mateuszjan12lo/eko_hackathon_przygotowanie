@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0. Instalacja, GitHub, pluginy · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="active">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b0">Wszyscy</span>
+      <span class="file">zadania/00-instalacja.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="00-instalacja.md">⬇ Pobierz 00-instalacja.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 00 – Instalacja, GitHub i pluginy (w domu, przed hackathonem)</h1>
+<p>Na każdym laptopie około 20–30 minut. Komendy podane są dla <strong>Windows</strong> (PowerShell), a niżej są różnice dla macOS.</p>
+<hr>
+<h2>1. Programy (każdy z 3 laptopów)</h2>
+<p>Otwórz <strong>PowerShell</strong> (Start → wpisz „PowerShell”) i wklejaj po kolei:</p>
+<pre><code class="language-powershell">winget install --id Git.Git -e
+winget install --id Microsoft.VisualStudioCode -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id GitHub.cli -e
+</code></pre>
+<p>Zamknij PowerShell i otwórz go ponownie, żeby nowe programy były widoczne. Potem:</p>
+<pre><code class="language-powershell"># rozszerzenie Live Server do VS Code (uruchamia grę w przeglądarce)
+code --install-extension ritwickdey.LiveServer
+
+# Claude Code (oficjalny instalator, bez uprawnień administratora)
+irm https://claude.ai/install.ps1 | iex
+
+# sprawdzenie
+git --version
+node --version
+claude --version
+</code></pre>
+<p>macOS: Git, VS Code i Node.js instaluje się z ich stron albo przez <code>brew</code>. Claude Code:</p>
+<pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>Uwaga: Claude Code wymaga płatnego konta Claude (Pro lub wyższe). Jeśli trzy osoby korzystają z jednego konta, dzielą jeden limit.</p>
+<hr>
+<h2>2. Git: podpisanie się (każdy u siebie, raz)</h2>
+<pre><code class="language-powershell">git config --global user.name &quot;Imię Nazwisko&quot;
+git config --global user.email &quot;adres@z-konta-github&quot;
+git config --global init.defaultBranch main
+</code></pre>
+<hr>
+<h2>3. GitHub: repo dla drużyny (robi <strong>Osoba 1</strong>)</h2>
+<p>Każda z 3 osób potrzebuje własnego, darmowego konta na github.com.</p>
+<pre><code class="language-powershell">gh auth login                                     # wybierz: GitHub.com → HTTPS → Login with a web browser
+gh repo create elektrobus --private --clone       # tworzy prywatne repo i pobiera je na dysk
+cd elektrobus
+</code></pre>
+<p><strong>Dodanie dwóch kolegów do repo</strong> (wpisz ich loginy z GitHuba):</p>
+<pre><code class="language-powershell">gh api -X PUT repos/TWOJ-LOGIN/elektrobus/collaborators/LOGIN-OSOBY-2 -f permission=push
+gh api -X PUT repos/TWOJ-LOGIN/elektrobus/collaborators/LOGIN-OSOBY-3 -f permission=push
+</code></pre>
+<p>Koledzy dostaną maila z zaproszeniem i muszą je <strong>zaakceptować</strong> (albo wejść na github.com/TWOJ-LOGIN/elektrobus/invitations).</p>
+<p>Bez <code>gh</code> można to zrobić na stronie: github.com → <strong>New repository</strong> → nazwa <code>elektrobus</code>, <em>Private</em> → <strong>Create</strong>. Potem <strong>Settings → Collaborators → Add people</strong>.</p>
+<p><strong>Wrzucenie paczki startowej</strong> (Osoba 1, w folderze <code>elektrobus</code>):</p>
+<ol>
+<li>Rozpakuj <code>elektrobus-start.zip</code>, a <code>CLAUDE.md</code> i folder <code>zadania/</code> skopiuj do folderu <code>elektrobus</code>.</li>
+<li>Prompty z folderu <code>prompty/</code> możesz też wrzucić do repo albo trzymać osobno.</li>
+<li>Wypchnij wszystko na GitHuba:</li>
+</ol>
+<pre><code class="language-powershell">git add .
+git commit -m &quot;Paczka startowa: CLAUDE.md i zadania&quot;
+git push -u origin main
+</code></pre>
+<p><strong>Osoba 2 i 3</strong> pobierają repo:</p>
+<pre><code class="language-powershell">cd $HOME\Documents
+git clone https://github.com/TWOJ-LOGIN/elektrobus.git
+cd elektrobus
+code .
+</code></pre>
+<hr>
+<h2>4. Claude Code: logowanie i pluginy (każdy u siebie)</h2>
+<p>W folderze <code>elektrobus</code> uruchom:</p>
+<pre><code class="language-powershell">claude
+</code></pre>
+<p>Przy pierwszym uruchomieniu Claude Code poprosi o zalogowanie i zaufanie folderowi. Potem <strong>wewnątrz Claude Code</strong> wpisz:</p>
+<pre><code>/plugin install frontend-design@claude-plugins-official
+/plugin install playwright@claude-plugins-official
+/plugin install commit-commands@claude-plugins-official
+/reload-plugins
+</code></pre>
+<p>To samo można zrobić bez otwierania sesji, z PowerShella:</p>
+<pre><code class="language-powershell">claude plugin install frontend-design@claude-plugins-official
+claude plugin install playwright@claude-plugins-official
+claude plugin install commit-commands@claude-plugins-official
+</code></pre>
+<p>Jeśli pojawi się błąd, że marketplace nie istnieje, najpierw w Claude Code wpisz:</p>
+<pre><code>/plugin marketplace add anthropics/claude-plugins-official
+</code></pre>
+<p>Pluginy możesz też przeglądać i włączać ręcznie: wpisz <code>/plugin</code> i wejdź w zakładkę <em>Discover</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Po co</th>
+<th>Kto najbardziej</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>frontend-design</code></td>
+<td>wygląd jak gra, a nie jak szablon</td>
+<td>Osoba 3 (ekrany), Osoba 2 (sortownia)</td>
+</tr>
+<tr>
+<td><code>playwright</code></td>
+<td>Claude sam otwiera grę w przeglądarce, klika, robi zrzuty i czyta błędy</td>
+<td>Osoba 1 (testy po scaleniu)</td>
+</tr>
+<tr>
+<td><code>commit-commands</code></td>
+<td><code>/commit</code> robi commit z opisem, czyli mniej Gita do pamiętania</td>
+<td>wszyscy</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>5. Próba generalna (każdy, 5 minut)</h2>
+<p>W Claude Code w folderze <code>elektrobus</code> wklej:</p>
+<pre><code>Przeczytaj CLAUDE.md i w 5 punktach powiedz mi, co jest moją częścią, jeśli jestem Osobą [1/2/3].
+Potem sprawdź, czy mam zainstalowane pluginy frontend-design, playwright i commit-commands.
+Nie twórz jeszcze żadnych plików.
+</code></pre>
+<p>Jeśli Claude poprawnie opisze twoją część, wszystko działa.</p>
+<p><strong>Test Playwright (Osoba 1):</strong></p>
+<pre><code>Użyj Playwright: otwórz stronę https://example.com, zrób zrzut ekranu i powiedz, jaki ma tytuł.
+</code></pre>
+<p>Przy pierwszym użyciu plugin może pobrać przeglądarkę. Lepiej, żeby stało się to w domu, a nie na sali.</p>
+<hr>
+<h2>Ściąga Claude Code na hackathon</h2>
+<table>
+<thead>
+<tr>
+<th>Co</th>
+<th>Jak</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>tryb planowania (najpierw plan, potem zmiany)</td>
+<td><strong>Shift+Tab</strong></td>
+</tr>
+<tr>
+<td>przerwij Claude&#39;a</td>
+<td><strong>Esc</strong></td>
+</tr>
+<tr>
+<td>wyczyść rozmowę po skończonym kroku</td>
+<td><code>/clear</code></td>
+</tr>
+<tr>
+<td>commit</td>
+<td><code>/commit</code> (z pluginu)</td>
+</tr>
+<tr>
+<td>lista pluginów</td>
+<td><code>/plugin</code></td>
+</tr>
+<tr>
+<td>wskaż plik w poleceniu</td>
+<td><code>@zadania/02-miasto.md</code></td>
+</tr>
+</tbody></table>
+</article>
+    <div class="pager">
+      <a href="index.html">← Start i plan dnia</a>
+      <a href="claude-md.html">CLAUDE.md – kontrakt projektu →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 00 – Instalacja, GitHub i pluginy (w domu, przed hackathonem)\n\nNa każdym laptopie około 20–30 minut. Komendy podane są dla **Windows** (PowerShell), a niżej są różnice dla macOS.\n\n---\n\n## 1. Programy (każdy z 3 laptopów)\n\nOtwórz **PowerShell** (Start → wpisz „PowerShell”) i wklejaj po kolei:\n\n```powershell\nwinget install --id Git.Git -e\nwinget install --id Microsoft.VisualStudioCode -e\nwinget install --id OpenJS.NodeJS.LTS -e\nwinget install --id GitHub.cli -e\n```\nZamknij PowerShell i otwórz go ponownie, żeby nowe programy były widoczne. Potem:\n\n```powershell\n# rozszerzenie Live Server do VS Code (uruchamia grę w przeglądarce)\ncode --install-extension ritwickdey.LiveServer\n\n# Claude Code (oficjalny instalator, bez uprawnień administratora)\nirm https://claude.ai/install.ps1 | iex\n\n# sprawdzenie\ngit --version\nnode --version\nclaude --version\n```\n\nmacOS: Git, VS Code i Node.js instaluje się z ich stron albo przez `brew`. Claude Code:\n```bash\ncurl -fsSL https://claude.ai/install.sh | bash\n```\n\nUwaga: Claude Code wymaga płatnego konta Claude (Pro lub wyższe). Jeśli trzy osoby korzystają z jednego konta, dzielą jeden limit.\n\n---\n\n## 2. Git: podpisanie się (każdy u siebie, raz)\n```powershell\ngit config --global user.name \"Imię Nazwisko\"\ngit config --global user.email \"adres@z-konta-github\"\ngit config --global init.defaultBranch main\n```\n\n---\n\n## 3. GitHub: repo dla drużyny (robi **Osoba 1**)\n\nKażda z 3 osób potrzebuje własnego, darmowego konta na github.com.\n\n```powershell\ngh auth login                                     # wybierz: GitHub.com → HTTPS → Login with a web browser\ngh repo create elektrobus --private --clone       # tworzy prywatne repo i pobiera je na dysk\ncd elektrobus\n```\n\n**Dodanie dwóch kolegów do repo** (wpisz ich loginy z GitHuba):\n```powershell\ngh api -X PUT repos/TWOJ-LOGIN/elektrobus/collaborators/LOGIN-OSOBY-2 -f permission=push\ngh api -X PUT repos/TWOJ-LOGIN/elektrobus/collaborators/LOGIN-OSOBY-3 -f permission=push\n```\nKoledzy dostaną maila z zaproszeniem i muszą je **zaakceptować** (albo wejść na github.com/TWOJ-LOGIN/elektrobus/invitations).\n\nBez `gh` można to zrobić na stronie: github.com → **New repository** → nazwa `elektrobus`, *Private* → **Create**. Potem **Settings → Collaborators → Add people**.\n\n**Wrzucenie paczki startowej** (Osoba 1, w folderze `elektrobus`):\n1. Rozpakuj `elektrobus-start.zip`, a `CLAUDE.md` i folder `zadania/` skopiuj do folderu `elektrobus`.\n2. Prompty z folderu `prompty/` możesz też wrzucić do repo albo trzymać osobno.\n3. Wypchnij wszystko na GitHuba:\n```powershell\ngit add .\ngit commit -m \"Paczka startowa: CLAUDE.md i zadania\"\ngit push -u origin main\n```\n\n**Osoba 2 i 3** pobierają repo:\n```powershell\ncd $HOME\\Documents\ngit clone https://github.com/TWOJ-LOGIN/elektrobus.git\ncd elektrobus\ncode .\n```\n\n---\n\n## 4. Claude Code: logowanie i pluginy (każdy u siebie)\n\nW folderze `elektrobus` uruchom:\n```powershell\nclaude\n```\nPrzy pierwszym uruchomieniu Claude Code poprosi o zalogowanie i zaufanie folderowi. Potem **wewnątrz Claude Code** wpisz:\n\n```\n/plugin install frontend-design@claude-plugins-official\n/plugin install playwright@claude-plugins-official\n/plugin install commit-commands@claude-plugins-official\n/reload-plugins\n```\nTo samo można zrobić bez otwierania sesji, z PowerShella:\n```powershell\nclaude plugin install frontend-design@claude-plugins-official\nclaude plugin install playwright@claude-plugins-official\nclaude plugin install commit-commands@claude-plugins-official\n```\nJeśli pojawi się błąd, że marketplace nie istnieje, najpierw w Claude Code wpisz:\n```\n/plugin marketplace add anthropics/claude-plugins-official\n```\nPluginy możesz też przeglądać i włączać ręcznie: wpisz `/plugin` i wejdź w zakładkę *Discover*.\n\n| Plugin | Po co | Kto najbardziej |\n|---|---|---|\n| `frontend-design` | wygląd jak gra, a nie jak szablon | Osoba 3 (ekrany), Osoba 2 (sortownia) |\n| `playwright` | Claude sam otwiera grę w przeglądarce, klika, robi zrzuty i czyta błędy | Osoba 1 (testy po scaleniu) |\n| `commit-commands` | `/commit` robi commit z opisem, czyli mniej Gita do pamiętania | wszyscy |\n\n---\n\n## 5. Próba generalna (każdy, 5 minut)\nW Claude Code w folderze `elektrobus` wklej:\n```\nPrzeczytaj CLAUDE.md i w 5 punktach powiedz mi, co jest moją częścią, jeśli jestem Osobą [1/2/3].\nPotem sprawdź, czy mam zainstalowane pluginy frontend-design, playwright i commit-commands.\nNie twórz jeszcze żadnych plików.\n```\nJeśli Claude poprawnie opisze twoją część, wszystko działa.\n\n**Test Playwright (Osoba 1):**\n```\nUżyj Playwright: otwórz stronę https://example.com, zrób zrzut ekranu i powiedz, jaki ma tytuł.\n```\nPrzy pierwszym użyciu plugin może pobrać przeglądarkę. Lepiej, żeby stało się to w domu, a nie na sali.\n\n---\n\n## Ściąga Claude Code na hackathon\n| Co | Jak |\n|---|---|\n| tryb planowania (najpierw plan, potem zmiany) | **Shift+Tab** |\n| przerwij Claude'a | **Esc** |\n| wyczyść rozmowę po skończonym kroku | `/clear` |\n| commit | `/commit` (z pluginu) |\n| lista pluginów | `/plugin` |\n| wskaż plik w poleceniu | `@zadania/02-miasto.md` |\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

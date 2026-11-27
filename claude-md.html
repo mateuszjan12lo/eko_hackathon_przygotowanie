@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE.md – kontrakt projektu · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="active">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b0">Wszyscy</span>
+      <span class="file">CLAUDE.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="CLAUDE.md">⬇ Pobierz CLAUDE.md</button>
+    </div>
+    <article class="md"><h1>Elektrobus – gra o ratowaniu elektroodpadów</h1>
+<p>Gra przeglądarkowa na ElektroEkologiczny Hackathon dla młodzieży 13–19 lat.</p>
+<ul>
+<li>Gracz jeździ <strong>Elektrobusem</strong> po mieście i ściga się ze <strong>śmieciarką</strong> do śmietników, żeby wyłowić elektroodpady, zanim przepadną.</li>
+<li>W <strong>sortowni</strong> decyduje, czy sprzęt naprawić (po skasowaniu cudzych danych), czy rozłożyć na surowce.</li>
+<li>Za punkty buduje <strong>sieć punktów zbierania</strong>. PSZOK działa od początku, do kupienia są punkty w szkole i w sklepie z elektroniką.</li>
+<li>Wynik pokazuje wskaźnik <strong>„miasto w obiegu”</strong>.</li>
+</ul>
+<p>Warunki: około 4 godziny, 3 osoby, każda na swojej gałęzi Gita. Priorytet to grywalne demo (3 dni po około 2,5 minuty), a nie liczba funkcji.</p>
+<hr>
+<h2>Stack (trzymaj się go)</h2>
+<ul>
+<li><strong>HTML + CSS + czysty JavaScript (ES modules)</strong>. Bez frameworków, bez npm, bez bundlerów, bez bibliotek z CDN.</li>
+<li>Uruchamianie przez lokalny serwer, bo ES modules nie działają z <code>file://</code>. W VS Code: rozszerzenie <strong>Live Server</strong>, potem prawy klik na <code>index.html</code> → <em>Open with Live Server</em>.</li>
+<li><strong>Bez canvasa.</strong> Mapa to siatka <code>div</code>ów (CSS grid), a ruch to <code>transform</code> + <code>transition</code>.</li>
+<li>Grafiki to PNG w <code>assets/</code>. <strong>Gra musi działać bez grafik</strong>: gdy brakuje obrazka, pokazuj emoji z danych (helper <code>img()</code> w <code>js/core/assets.js</code>).</li>
+<li>Czcionka: systemowa (<code>system-ui</code>) albo plik <code>.woff2</code> w <code>assets/fonts/</code>. Żadnych zewnętrznych linków, bo internet na sali może nie działać.</li>
+</ul>
+<hr>
+<h2>Gałęzie i właściciele plików</h2>
+<table>
+<thead>
+<tr>
+<th>Gałąź</th>
+<th>Kto</th>
+<th>Co</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>main</code> (szkielet)</td>
+<td><strong>Osoba 1</strong> (cięższa część), pierwsze 30 min</td>
+<td>core, <code>main.js</code>, <code>flow.js</code>, <code>config.js</code>, puste sceny-zaślepki; potem scalanie gałęzi</td>
+</tr>
+<tr>
+<td><code>miasto</code></td>
+<td><strong>Osoba 1</strong></td>
+<td>mapa, Elektrobus, śmieciarka, śmietniki, odliczanie</td>
+</tr>
+<tr>
+<td><code>sortowanie</code></td>
+<td><strong>Osoba 2</strong> (lżejsza)</td>
+<td>okno śmietnika + sortownia</td>
+</tr>
+<tr>
+<td><code>ekrany</code></td>
+<td><strong>Osoba 3</strong> (lżejsza)</td>
+<td>start, HUD, dialogi Volty, koniec dnia, sieć punktów, misje, finał, dane i teksty, grafiki</td>
+</tr>
+</tbody></table>
+<p><strong>Zasada nr 1:</strong> edytujesz tylko pliki swojej gałęzi. Jeśli potrzebujesz zmiany w cudzym pliku, powiedz o tym właścicielowi. Pliki w <code>js/core/</code>, <code>js/main.js</code> i <code>js/data/config.js</code> zmienia tylko osoba od szkieletu, po uzgodnieniu z resztą.</p>
+<pre><code>index.html                      szkielet
+css/base.css                    szkielet – zmienne kolorów, przyciski, karty, paski
+css/miasto.css                  miasto
+css/smietnik.css                sortowanie
+css/sortownia.css               sortowanie
+css/ekrany.css                  ekrany (start, HUD, dialog, koniec dnia, finał)
+js/main.js                      szkielet – zegar, rejestracja scen, initHud(), initDialog()
+js/core/flow.js                 szkielet – startGame(), nextDay() (sceny importują stąd, nigdy z main.js)
+js/core/events.js               szkielet – szyna zdarzeń
+js/core/state.js                szkielet – stan gry + funkcje pomocnicze
+js/core/scenes.js               szkielet – ekrany i okna
+js/core/assets.js               szkielet – img() z fallbackiem emoji, pick(), rand()
+js/core/mock.js                 szkielet – tryb testowy ?scena=
+js/data/config.js               szkielet – balans (czasy, punkty, ceny)
+js/data/items.js                ekrany – przedmioty, surowce, produkty
+js/data/texts.js                ekrany – wszystkie teksty i dialogi
+js/data/map.js                  miasto – układ mapy
+js/scenes/miasto.js             miasto
+js/scenes/smietnik.js           sortowanie
+js/scenes/sortownia.js          sortowanie
+js/scenes/start.js              ekrany
+js/scenes/koniecDnia.js         ekrany
+js/scenes/final.js              ekrany
+js/ui/hud.js                    ekrany
+js/ui/dialog.js                 ekrany – dymek z postacią Volta
+assets/img/items/&lt;id&gt;.png       przedmioty (id = id z items.js)
+assets/img/materials/&lt;id&gt;.png   copper, gold, lithium, cobalt, glass, plastic, battery
+assets/img/products/&lt;id&gt;.png    wiring, electronics, casings, furniture, reuse
+assets/img/city/                bus.png, truck.png, bin.png, pszok.png, school.png, shop.png
+assets/img/characters/          volta.png, volta-happy.png, volta-worried.png
+assets/img/ui/przekreslony-kosz.svg
+assets/img/start-bg.png         tło ekranu startowego (opcjonalne)
+assets/sfx/                     pick.mp3, good.mp3, bad.mp3 (opcjonalnie)
+</code></pre>
+<hr>
+<h2>KONTRAKT – nie zmieniaj bez uzgodnienia z całym zespołem</h2>
+<h3>1. Scena (każdy plik w <code>js/scenes/</code>)</h3>
+<pre><code class="language-js">export default {
+  id: &#39;sortownia&#39;,
+  type: &#39;overlay&#39;,        // &#39;screen&#39; = pełny ekran | &#39;overlay&#39; = okno nad miastem, pauzuje zegar
+  mount(root, params) {}, // zbuduj DOM w root, podepnij zdarzenia
+  unmount() {}            // posprzątaj: timery (clearInterval), listenery (off())
+};
+</code></pre>
+<p>Identyfikatory scen: <code>start</code>, <code>miasto</code>, <code>koniecDnia</code>, <code>final</code> (screen) oraz <code>smietnik</code>, <code>sortownia</code> (overlay).
+Sceny <strong>nie importują siebie nawzajem</strong>. Komunikują się przez <code>scenes.js</code>, <code>events.js</code> i <code>state.js</code>.</p>
+<h3>2. <code>js/core/scenes.js</code></h3>
+<pre><code class="language-js">registerScene(scene)
+showScreen(id, params)   // podmienia zawartość #screen (unmount starej, mount nowej)
+openOverlay(id, params)  // montuje w #overlay, emituje &#39;game:pause&#39;
+closeOverlay(result)     // odmontowuje, emituje &#39;overlay:closed&#39; {id, result}, potem &#39;game:resume&#39;
+isOverlayOpen()
+</code></pre>
+<p>W <code>index.html</code> są trzy warstwy: <code>#hud</code> (zawsze na wierzchu), <code>#screen</code> i <code>#overlay</code>. Miasto zostaje zamontowane pod oknem.</p>
+<h3>3. <code>js/core/events.js</code></h3>
+<pre><code class="language-js">on(name, fn)  // zwraca funkcję off()
+emit(name, data)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Zdarzenie</th>
+<th>Dane</th>
+<th>Kto emituje</th>
+<th>Kto słucha</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>game:pause</code> / <code>game:resume</code></td>
+<td>–</td>
+<td>scenes.js</td>
+<td>main.js (zegar), miasto</td>
+</tr>
+<tr>
+<td><code>tick</code></td>
+<td><code>{dt}</code> (sekundy, co 0,1 s, tylko gdy nie ma pauzy)</td>
+<td>main.js</td>
+<td>miasto, hud</td>
+</tr>
+<tr>
+<td><code>day:start</code></td>
+<td><code>{day}</code></td>
+<td>main.js</td>
+<td>miasto, hud</td>
+</tr>
+<tr>
+<td><code>day:end</code></td>
+<td><code>{day}</code></td>
+<td>main.js (czas = 0)</td>
+<td>miasto (zatrzymuje ruch)</td>
+</tr>
+<tr>
+<td><code>overlay:closed</code></td>
+<td><code>{id, result}</code></td>
+<td>scenes.js</td>
+<td>miasto, main.js</td>
+</tr>
+<tr>
+<td><code>state:changed</code></td>
+<td><code>{key}</code> (<code>points</code>, <code>cargo</code>, <code>loop</code>, <code>network</code>…)</td>
+<td>state.js</td>
+<td>hud</td>
+</tr>
+<tr>
+<td><code>say</code></td>
+<td><code>{text, mood}</code> (mood: <code>happy</code> / <code>worried</code> / <code>neutral</code>)</td>
+<td>każdy</td>
+<td>dialog.js</td>
+</tr>
+<tr>
+<td><code>bin:collected</code></td>
+<td><code>{binId, lost}</code> (lost = liczba utraconych elektroodpadów)</td>
+<td>miasto</td>
+<td>dialog/hud</td>
+</tr>
+<tr>
+<td><code>network:built</code></td>
+<td><code>{id}</code></td>
+<td>koniecDnia</td>
+<td>miasto (podświetla punkt)</td>
+</tr>
+</tbody></table>
+<h3>4. Stan – <code>js/core/state.js</code></h3>
+<pre><code class="language-js">export const state = {
+  day: 1,
+  timeLeft: 0,              // sekundy do końca dnia
+  points: 0,
+  cargo: [],                // ItemInstance[] w Elektrobusie
+  materials: { copper:0, gold:0, lithium:0, cobalt:0, glass:0, plastic:0 },
+  hazardous: 0,             // sztuki oddane do strefy niebezpiecznej
+  returned: 0,              // sztuki, które wróciły do obiegu (cała gra)
+  lost: 0,                  // elektroodpady stracone w śmietnikach (cała gra)
+  recoveredKg: 0,
+  network: { pszok: true, school: false, shop: false },
+  missionsAccepted: [],     // id misji
+  dayStats: { returned:0, lost:0, repaired:0, dismantled:0, kg:0, products:{} },
+};
+// funkcje pomocnicze (każda emituje &#39;state:changed&#39;):
+addPoints(n, reason)
+addCargo(instance)          // zwraca false, gdy bus pełny (CONFIG.CARGO_CAPACITY)
+takeCargo()                 // zwraca i czyści cały ładunek
+recordLost(count)
+recordReturned(instance, how, products)  // how: &#39;repair&#39; | &#39;dismantle&#39; | &#39;hazard&#39;
+cityLoop()                  // 0–100 = round(100 * returned / max(1, returned + lost))
+newInstance(itemId, condition)           // {uid, id, condition}
+resetDay(), resetGame()
+</code></pre>
+<h3>5. Dane – <code>js/data/items.js</code></h3>
+<pre><code class="language-js">export const MATERIALS = { copper:{name:&#39;Miedź&#39;, emoji:&#39;🟠&#39;}, gold:{name:&#39;Złoto&#39;, emoji:&#39;🟡&#39;},
+  lithium:{name:&#39;Lit&#39;, emoji:&#39;⚪&#39;}, cobalt:{name:&#39;Kobalt&#39;, emoji:&#39;🔵&#39;},
+  glass:{name:&#39;Szkło&#39;, emoji:&#39;🔷&#39;}, plastic:{name:&#39;Plastik&#39;, emoji:&#39;⬜&#39;} };
+export const PRODUCTS = { wiring:{name:&#39;Instalacje elektryczne&#39;, emoji:&#39;🔌&#39;},
+  electronics:{name:&#39;Nowa elektronika&#39;, emoji:&#39;💻&#39;}, casings:{name:&#39;Obudowy&#39;, emoji:&#39;📦&#39;},
+  furniture:{name:&#39;Meble&#39;, emoji:&#39;🪑&#39;}, reuse:{name:&#39;Ponowne użycie&#39;, emoji:&#39;♻️&#39;} };
+export const ITEMS = [ /* ItemDef[] */ ];
+export function getItem(id) {}
+</code></pre>
+<p>ItemDef:</p>
+<pre><code class="language-js">{
+  id: &#39;smartfon&#39;,          // = nazwa pliku assets/img/items/smartfon.png
+  name: &#39;Stary smartfon&#39;,
+  emoji: &#39;📱&#39;,
+  ewaste: true,            // ma znak przekreślonego kosza (false = zwykły śmieć)
+  hazardous: false,        // true = w całości do strefy niebezpiecznej (baterie, świetlówki, powerbank)
+  repairable: true,        // da się naprawić, gdy condition &gt;= CONFIG.REPAIR_MIN_CONDITION
+  hasData: true,           // przed naprawą trzeba skasować dane
+  containsBattery: true,   // przy rozbiórce wypada bateria → strefa niebezpieczna
+  weightKg: 0.2,
+  materials: [&#39;copper&#39;,&#39;gold&#39;,&#39;lithium&#39;,&#39;cobalt&#39;,&#39;glass&#39;,&#39;plastic&#39;],
+  products: [&#39;electronics&#39;,&#39;wiring&#39;,&#39;casings&#39;],
+  desc: &#39;Krótki opis (1 zdanie).&#39;,
+  fact: &#39;Ciekawostka (1 zdanie).&#39;
+}
+</code></pre>
+<p>ItemInstance: <code>{ uid, id, condition }</code> (condition 0–100, spada w śmietniku).
+Bateria wyjęta przy rozbiórce to tylko żeton w sortowni (<code>img(&#39;assets/img/materials/battery.png&#39;,&#39;🔋&#39;)</code>). Nie ma jej w <code>MATERIALS</code> ani w <code>state.materials</code>, liczy się do <code>state.hazardous</code>.</p>
+<h3>6. Teksty – <code>js/data/texts.js</code></h3>
+<pre><code class="language-js">export const TEXTS = {
+  start: { title, subtitle, howTo: [] , classMode },
+  intro: [],                                   // Volta na początku dnia 1
+  hints: { bin, sortRepair, sortDismantle, hazard, network },
+  reactions: { goodPick:[], wrongPick:[], cargoFull:[], emptyCargo:[], truckFirst:[], repairOk:[],
+               tooDamaged:[], dataNotWiped:[], dataWiped:[], materialOk:[], materialWrong:[],
+               hazardOk:[], hazardWrong:[] },
+  dayEnd: { good:[], ok:[], bad:[] },
+  network: { school:{title, desc}, shop:{title, desc}, pszok:{title, desc} },
+  missions: [ {id, title, desc} ],
+  final: { tiers: [ {min, title, text} ], credits }
+};
+</code></pre>
+<p>Z każdej tablicy losuj tekst przez <code>pick(arr)</code> z <code>assets.js</code>. <strong>Nie wpisuj tekstów na sztywno w scenach.</strong> Brakujący klucz to fallback na krótki tekst w kodzie z komentarzem <code>// TODO tekst</code>.</p>
+<h3>7. Przebieg gry (main.js)</h3>
+<p><code>start</code> → [Graj] = <code>startGame()</code> → dzień N: <code>resetDay()</code>, <code>showScreen(&#39;miasto&#39;)</code>, <code>emit(&#39;day:start&#39;)</code>, zegar <code>CONFIG.DAY_SECONDS</code>
+→ gdy czas = 0: <code>day:end</code> → poczekaj na zamknięcie otwartego okna
+→ dostawy z sieci: <code>openOverlay(&#39;sortownia&#39;, {items: takeCargo() + dostawy z sieci, source:&#39;endOfDay&#39;})</code> (pomiń, gdy lista pusta)
+→ <code>showScreen(&#39;koniecDnia&#39;)</code> → [Następny dzień] = <code>nextDay()</code> → dzień N+1 … po <code>CONFIG.DAYS</code> → <code>showScreen(&#39;final&#39;)</code>.</p>
+<p>Śmietnik otwiera <strong>miasto</strong>: <code>openOverlay(&#39;smietnik&#39;, {binId, items})</code>. Wynik <code>closeOverlay({binId, left})</code> to przedmioty, które zostały w koszu.
+Sortownię w trakcie dnia otwiera <strong>miasto</strong>, gdy bus z ładunkiem wjedzie na PSZOK: <code>openOverlay(&#39;sortownia&#39;, {items: takeCargo(), source:&#39;bus&#39;})</code>.</p>
+<h3>8. Tryb testowy (każda gałąź testuje się sama)</h3>
+<ul>
+<li><code>index.html?scena=smietnik</code>, <code>?scena=sortownia</code>, <code>?scena=koniecDnia&amp;dzien=2</code>, <code>?scena=final</code>, <code>?scena=miasto</code>: <code>mock.js</code> wypełnia stan przykładowymi danymi i otwiera tylko tę scenę.</li>
+<li><code>?szybko=1</code>: dzień trwa 30 s (do testów i prezentacji).</li>
+</ul>
+<hr>
+<h2>Wygląd</h2>
+<ul>
+<li>Styl płaski, kreskówkowy, widok z góry, grube kontury, zaokrąglone rogi, duże przyciski (min. 48 px).</li>
+<li>Kolory (zmienne w <code>css/base.css</code>):<ul>
+<li><code>--obieg: #1fb57a</code>, <code>--obieg-2: #14b8c4</code>: zieleń i turkus, czyli obieg, Elektrobus, punkty zbierania, wskaźnik,</li>
+<li><code>--strata: #8a8f98</code>, <code>--strata-2: #8b6b4a</code>: szarość i brąz, czyli śmietniki i odpady zmieszane,</li>
+<li><code>--rywal: #ff8a1f</code>: śmieciarka,</li>
+<li><code>--zagrozenie: #ffd400</code> + <code>#1b1b1b</code>: strefa niebezpieczna w ukośne pasy,</li>
+<li><code>--tlo: #f3f7f1</code>, <code>--tekst: #1d2b24</code>, <code>--karta: #ffffff</code>,</li>
+<li>surowce: miedź <code>#c8743a</code>, złoto <code>#f2c230</code>, lit <code>#b9c3cc</code>, kobalt <code>#2f5bd3</code>, szkło <code>#8fd8e8</code>, plastik <code>#ffffff</code> z obramowaniem.</li>
+</ul>
+</li>
+<li>Przedmioty pokazuj na <strong>białych kartach</strong>, wtedy obrazki z białym tłem nie wymagają wycinania.</li>
+<li>Śmieciarka <strong>nie jest wrogiem</strong>: kierowca robi swoją pracę. Problemem jest to, że ludzie wyrzucają elektrośmieci do zwykłych koszy. Teksty nie mogą wyśmiewać śmieciarzy.</li>
+</ul>
+<h2>Zasady kodu</h2>
+<ul>
+<li>Małe pliki, krótkie funkcje, nazwy w kodzie po angielsku, komentarze po polsku.</li>
+<li>Wszystkie liczby do balansu w <code>CONFIG</code>, nie w kodzie scen (stałe tylko dla jednej sceny mogą być na górze jej pliku).</li>
+<li>Po każdej zmianie gra musi się uruchamiać bez błędów w konsoli (F12).</li>
+<li>Nie dodawaj funkcji spoza zadania i nie refaktoryzuj cudzych plików.</li>
+</ul>
+<h2>Język</h2>
+<ul>
+<li>Teksty w grze po polsku, z polskimi znakami, dla nastolatków: krótko, bez infantylizmu i bez „cringe”.</li>
+<li>Odpowiadaj zespołowi po polsku, krótko.</li>
+</ul>
+<h2>Jak ze mną pracować</h2>
+<ul>
+<li>Pracuj małymi krokami. Przy większej zmianie najpierw daj krótki plan (tryb planowania).</li>
+<li>Po każdej zmianie napisz w 1–2 zdaniach, co zmieniłeś i pod jakim adresem to sprawdzić (np. <code>?scena=sortownia</code>).</li>
+<li>Po działającym kroku przypomnij: <code>git add . &amp;&amp; git commit -m &quot;...&quot; &amp;&amp; git push</code>.</li>
+<li>Do wyglądu używaj skilla <strong>frontend-design</strong>, jeśli jest zainstalowany. Do sprawdzania gry w przeglądarce używaj <strong>Playwright</strong>, jeśli jest dostępny.</li>
+</ul>
+</article>
+    <div class="pager">
+      <a href="instalacja.html">← 0. Instalacja, GitHub, pluginy</a>
+      <a href="szkielet.html">1. Szkielet gry →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Elektrobus – gra o ratowaniu elektroodpadów\n\nGra przeglądarkowa na ElektroEkologiczny Hackathon dla młodzieży 13–19 lat.\n\n- Gracz jeździ **Elektrobusem** po mieście i ściga się ze **śmieciarką** do śmietników, żeby wyłowić elektroodpady, zanim przepadną.\n- W **sortowni** decyduje, czy sprzęt naprawić (po skasowaniu cudzych danych), czy rozłożyć na surowce.\n- Za punkty buduje **sieć punktów zbierania**. PSZOK działa od początku, do kupienia są punkty w szkole i w sklepie z elektroniką.\n- Wynik pokazuje wskaźnik **„miasto w obiegu”**.\n\nWarunki: około 4 godziny, 3 osoby, każda na swojej gałęzi Gita. Priorytet to grywalne demo (3 dni po około 2,5 minuty), a nie liczba funkcji.\n\n---\n\n## Stack (trzymaj się go)\n- **HTML + CSS + czysty JavaScript (ES modules)**. Bez frameworków, bez npm, bez bundlerów, bez bibliotek z CDN.\n- Uruchamianie przez lokalny serwer, bo ES modules nie działają z `file://`. W VS Code: rozszerzenie **Live Server**, potem prawy klik na `index.html` → *Open with Live Server*.\n- **Bez canvasa.** Mapa to siatka `div`ów (CSS grid), a ruch to `transform` + `transition`.\n- Grafiki to PNG w `assets/`. **Gra musi działać bez grafik**: gdy brakuje obrazka, pokazuj emoji z danych (helper `img()` w `js/core/assets.js`).\n- Czcionka: systemowa (`system-ui`) albo plik `.woff2` w `assets/fonts/`. Żadnych zewnętrznych linków, bo internet na sali może nie działać.\n\n---\n\n## Gałęzie i właściciele plików\n\n| Gałąź | Kto | Co |\n|---|---|---|\n| `main` (szkielet) | **Osoba 1** (cięższa część), pierwsze 30 min | core, `main.js`, `flow.js`, `config.js`, puste sceny-zaślepki; potem scalanie gałęzi |\n| `miasto` | **Osoba 1** | mapa, Elektrobus, śmieciarka, śmietniki, odliczanie |\n| `sortowanie` | **Osoba 2** (lżejsza) | okno śmietnika + sortownia |\n| `ekrany` | **Osoba 3** (lżejsza) | start, HUD, dialogi Volty, koniec dnia, sieć punktów, misje, finał, dane i teksty, grafiki |\n\n**Zasada nr 1:** edytujesz tylko pliki swojej gałęzi. Jeśli potrzebujesz zmiany w cudzym pliku, powiedz o tym właścicielowi. Pliki w `js/core/`, `js/main.js` i `js/data/config.js` zmienia tylko osoba od szkieletu, po uzgodnieniu z resztą.\n\n```\nindex.html                      szkielet\ncss/base.css                    szkielet – zmienne kolorów, przyciski, karty, paski\ncss/miasto.css                  miasto\ncss/smietnik.css                sortowanie\ncss/sortownia.css               sortowanie\ncss/ekrany.css                  ekrany (start, HUD, dialog, koniec dnia, finał)\njs/main.js                      szkielet – zegar, rejestracja scen, initHud(), initDialog()\njs/core/flow.js                 szkielet – startGame(), nextDay() (sceny importują stąd, nigdy z main.js)\njs/core/events.js               szkielet – szyna zdarzeń\njs/core/state.js                szkielet – stan gry + funkcje pomocnicze\njs/core/scenes.js               szkielet – ekrany i okna\njs/core/assets.js               szkielet – img() z fallbackiem emoji, pick(), rand()\njs/core/mock.js                 szkielet – tryb testowy ?scena=\njs/data/config.js               szkielet – balans (czasy, punkty, ceny)\njs/data/items.js                ekrany – przedmioty, surowce, produkty\njs/data/texts.js                ekrany – wszystkie teksty i dialogi\njs/data/map.js                  miasto – układ mapy\njs/scenes/miasto.js             miasto\njs/scenes/smietnik.js           sortowanie\njs/scenes/sortownia.js          sortowanie\njs/scenes/start.js              ekrany\njs/scenes/koniecDnia.js         ekrany\njs/scenes/final.js              ekrany\njs/ui/hud.js                    ekrany\njs/ui/dialog.js                 ekrany – dymek z postacią Volta\nassets/img/items/<id>.png       przedmioty (id = id z items.js)\nassets/img/materials/<id>.png   copper, gold, lithium, cobalt, glass, plastic, battery\nassets/img/products/<id>.png    wiring, electronics, casings, furniture, reuse\nassets/img/city/                bus.png, truck.png, bin.png, pszok.png, school.png, shop.png\nassets/img/characters/          volta.png, volta-happy.png, volta-worried.png\nassets/img/ui/przekreslony-kosz.svg\nassets/img/start-bg.png         tło ekranu startowego (opcjonalne)\nassets/sfx/                     pick.mp3, good.mp3, bad.mp3 (opcjonalnie)\n```\n\n---\n\n## KONTRAKT – nie zmieniaj bez uzgodnienia z całym zespołem\n\n### 1. Scena (każdy plik w `js/scenes/`)\n```js\nexport default {\n  id: 'sortownia',\n  type: 'overlay',        // 'screen' = pełny ekran | 'overlay' = okno nad miastem, pauzuje zegar\n  mount(root, params) {}, // zbuduj DOM w root, podepnij zdarzenia\n  unmount() {}            // posprzątaj: timery (clearInterval), listenery (off())\n};\n```\nIdentyfikatory scen: `start`, `miasto`, `koniecDnia`, `final` (screen) oraz `smietnik`, `sortownia` (overlay).\nSceny **nie importują siebie nawzajem**. Komunikują się przez `scenes.js`, `events.js` i `state.js`.\n\n### 2. `js/core/scenes.js`\n```js\nregisterScene(scene)\nshowScreen(id, params)   // podmienia zawartość #screen (unmount starej, mount nowej)\nopenOverlay(id, params)  // montuje w #overlay, emituje 'game:pause'\ncloseOverlay(result)     // odmontowuje, emituje 'overlay:closed' {id, result}, potem 'game:resume'\nisOverlayOpen()\n```\nW `index.html` są trzy warstwy: `#hud` (zawsze na wierzchu), `#screen` i `#overlay`. Miasto zostaje zamontowane pod oknem.\n\n### 3. `js/core/events.js`\n```js\non(name, fn)  // zwraca funkcję off()\nemit(name, data)\n```\n\n| Zdarzenie | Dane | Kto emituje | Kto słucha |\n|---|---|---|---|\n| `game:pause` / `game:resume` | – | scenes.js | main.js (zegar), miasto |\n| `tick` | `{dt}` (sekundy, co 0,1 s, tylko gdy nie ma pauzy) | main.js | miasto, hud |\n| `day:start` | `{day}` | main.js | miasto, hud |\n| `day:end` | `{day}` | main.js (czas = 0) | miasto (zatrzymuje ruch) |\n| `overlay:closed` | `{id, result}` | scenes.js | miasto, main.js |\n| `state:changed` | `{key}` (`points`, `cargo`, `loop`, `network`…) | state.js | hud |\n| `say` | `{text, mood}` (mood: `happy` / `worried` / `neutral`) | każdy | dialog.js |\n| `bin:collected` | `{binId, lost}` (lost = liczba utraconych elektroodpadów) | miasto | dialog/hud |\n| `network:built` | `{id}` | koniecDnia | miasto (podświetla punkt) |\n\n### 4. Stan – `js/core/state.js`\n```js\nexport const state = {\n  day: 1,\n  timeLeft: 0,              // sekundy do końca dnia\n  points: 0,\n  cargo: [],                // ItemInstance[] w Elektrobusie\n  materials: { copper:0, gold:0, lithium:0, cobalt:0, glass:0, plastic:0 },\n  hazardous: 0,             // sztuki oddane do strefy niebezpiecznej\n  returned: 0,              // sztuki, które wróciły do obiegu (cała gra)\n  lost: 0,                  // elektroodpady stracone w śmietnikach (cała gra)\n  recoveredKg: 0,\n  network: { pszok: true, school: false, shop: false },\n  missionsAccepted: [],     // id misji\n  dayStats: { returned:0, lost:0, repaired:0, dismantled:0, kg:0, products:{} },\n};\n// funkcje pomocnicze (każda emituje 'state:changed'):\naddPoints(n, reason)\naddCargo(instance)          // zwraca false, gdy bus pełny (CONFIG.CARGO_CAPACITY)\ntakeCargo()                 // zwraca i czyści cały ładunek\nrecordLost(count)\nrecordReturned(instance, how, products)  // how: 'repair' | 'dismantle' | 'hazard'\ncityLoop()                  // 0–100 = round(100 * returned / max(1, returned + lost))\nnewInstance(itemId, condition)           // {uid, id, condition}\nresetDay(), resetGame()\n```\n\n### 5. Dane – `js/data/items.js`\n```js\nexport const MATERIALS = { copper:{name:'Miedź', emoji:'🟠'}, gold:{name:'Złoto', emoji:'🟡'},\n  lithium:{name:'Lit', emoji:'⚪'}, cobalt:{name:'Kobalt', emoji:'🔵'},\n  glass:{name:'Szkło', emoji:'🔷'}, plastic:{name:'Plastik', emoji:'⬜'} };\nexport const PRODUCTS = { wiring:{name:'Instalacje elektryczne', emoji:'🔌'},\n  electronics:{name:'Nowa elektronika', emoji:'💻'}, casings:{name:'Obudowy', emoji:'📦'},\n  furniture:{name:'Meble', emoji:'🪑'}, reuse:{name:'Ponowne użycie', emoji:'♻️'} };\nexport const ITEMS = [ /* ItemDef[] */ ];\nexport function getItem(id) {}\n```\nItemDef:\n```js\n{\n  id: 'smartfon',          // = nazwa pliku assets/img/items/smartfon.png\n  name: 'Stary smartfon',\n  emoji: '📱',\n  ewaste: true,            // ma znak przekreślonego kosza (false = zwykły śmieć)\n  hazardous: false,        // true = w całości do strefy niebezpiecznej (baterie, świetlówki, powerbank)\n  repairable: true,        // da się naprawić, gdy condition >= CONFIG.REPAIR_MIN_CONDITION\n  hasData: true,           // przed naprawą trzeba skasować dane\n  containsBattery: true,   // przy rozbiórce wypada bateria → strefa niebezpieczna\n  weightKg: 0.2,\n  materials: ['copper','gold','lithium','cobalt','glass','plastic'],\n  products: ['electronics','wiring','casings'],\n  desc: 'Krótki opis (1 zdanie).',\n  fact: 'Ciekawostka (1 zdanie).'\n}\n```\nItemInstance: `{ uid, id, condition }` (condition 0–100, spada w śmietniku).\nBateria wyjęta przy rozbiórce to tylko żeton w sortowni (`img('assets/img/materials/battery.png','🔋')`). Nie ma jej w `MATERIALS` ani w `state.materials`, liczy się do `state.hazardous`.\n\n### 6. Teksty – `js/data/texts.js`\n```js\nexport const TEXTS = {\n  start: { title, subtitle, howTo: [] , classMode },\n  intro: [],                                   // Volta na początku dnia 1\n  hints: { bin, sortRepair, sortDismantle, hazard, network },\n  reactions: { goodPick:[], wrongPick:[], cargoFull:[], emptyCargo:[], truckFirst:[], repairOk:[],\n               tooDamaged:[], dataNotWiped:[], dataWiped:[], materialOk:[], materialWrong:[],\n               hazardOk:[], hazardWrong:[] },\n  dayEnd: { good:[], ok:[], bad:[] },\n  network: { school:{title, desc}, shop:{title, desc}, pszok:{title, desc} },\n  missions: [ {id, title, desc} ],\n  final: { tiers: [ {min, title, text} ], credits }\n};\n```\nZ każdej tablicy losuj tekst przez `pick(arr)` z `assets.js`. **Nie wpisuj tekstów na sztywno w scenach.** Brakujący klucz to fallback na krótki tekst w kodzie z komentarzem `// TODO tekst`.\n\n### 7. Przebieg gry (main.js)\n`start` → [Graj] = `startGame()` → dzień N: `resetDay()`, `showScreen('miasto')`, `emit('day:start')`, zegar `CONFIG.DAY_SECONDS`\n→ gdy czas = 0: `day:end` → poczekaj na zamknięcie otwartego okna\n→ dostawy z sieci: `openOverlay('sortownia', {items: takeCargo() + dostawy z sieci, source:'endOfDay'})` (pomiń, gdy lista pusta)\n→ `showScreen('koniecDnia')` → [Następny dzień] = `nextDay()` → dzień N+1 … po `CONFIG.DAYS` → `showScreen('final')`.\n\nŚmietnik otwiera **miasto**: `openOverlay('smietnik', {binId, items})`. Wynik `closeOverlay({binId, left})` to przedmioty, które zostały w koszu.\nSortownię w trakcie dnia otwiera **miasto**, gdy bus z ładunkiem wjedzie na PSZOK: `openOverlay('sortownia', {items: takeCargo(), source:'bus'})`.\n\n### 8. Tryb testowy (każda gałąź testuje się sama)\n- `index.html?scena=smietnik`, `?scena=sortownia`, `?scena=koniecDnia&dzien=2`, `?scena=final`, `?scena=miasto`: `mock.js` wypełnia stan przykładowymi danymi i otwiera tylko tę scenę.\n- `?szybko=1`: dzień trwa 30 s (do testów i prezentacji).\n\n---\n\n## Wygląd\n- Styl płaski, kreskówkowy, widok z góry, grube kontury, zaokrąglone rogi, duże przyciski (min. 48 px).\n- Kolory (zmienne w `css/base.css`):\n  - `--obieg: #1fb57a`, `--obieg-2: #14b8c4`: zieleń i turkus, czyli obieg, Elektrobus, punkty zbierania, wskaźnik,\n  - `--strata: #8a8f98`, `--strata-2: #8b6b4a`: szarość i brąz, czyli śmietniki i odpady zmieszane,\n  - `--rywal: #ff8a1f`: śmieciarka,\n  - `--zagrozenie: #ffd400` + `#1b1b1b`: strefa niebezpieczna w ukośne pasy,\n  - `--tlo: #f3f7f1`, `--tekst: #1d2b24`, `--karta: #ffffff`,\n  - surowce: miedź `#c8743a`, złoto `#f2c230`, lit `#b9c3cc`, kobalt `#2f5bd3`, szkło `#8fd8e8`, plastik `#ffffff` z obramowaniem.\n- Przedmioty pokazuj na **białych kartach**, wtedy obrazki z białym tłem nie wymagają wycinania.\n- Śmieciarka **nie jest wrogiem**: kierowca robi swoją pracę. Problemem jest to, że ludzie wyrzucają elektrośmieci do zwykłych koszy. Teksty nie mogą wyśmiewać śmieciarzy.\n\n## Zasady kodu\n- Małe pliki, krótkie funkcje, nazwy w kodzie po angielsku, komentarze po polsku.\n- Wszystkie liczby do balansu w `CONFIG`, nie w kodzie scen (stałe tylko dla jednej sceny mogą być na górze jej pliku).\n- Po każdej zmianie gra musi się uruchamiać bez błędów w konsoli (F12).\n- Nie dodawaj funkcji spoza zadania i nie refaktoryzuj cudzych plików.\n\n## Język\n- Teksty w grze po polsku, z polskimi znakami, dla nastolatków: krótko, bez infantylizmu i bez „cringe”.\n- Odpowiadaj zespołowi po polsku, krótko.\n\n## Jak ze mną pracować\n- Pracuj małymi krokami. Przy większej zmianie najpierw daj krótki plan (tryb planowania).\n- Po każdej zmianie napisz w 1–2 zdaniach, co zmieniłeś i pod jakim adresem to sprawdzić (np. `?scena=sortownia`).\n- Po działającym kroku przypomnij: `git add . && git commit -m \"...\" && git push`.\n- Do wyglądu używaj skilla **frontend-design**, jeśli jest zainstalowany. Do sprawdzania gry w przeglądarce używaj **Playwright**, jeśli jest dostępny.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

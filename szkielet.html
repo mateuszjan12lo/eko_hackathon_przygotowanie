@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Szkielet gry · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="active">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b1">Osoba 1</span>
+      <span class="file">zadania/01-szkielet.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="01-szkielet.md">⬇ Pobierz 01-szkielet.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 01 – Szkielet (gałąź <code>main</code>, pierwsze 30 minut)</h1>
+<p><strong>Kto:</strong> Osoba 1 (ta z cięższą częścią: szkielet, miasto, scalanie).
+<strong>Kiedy:</strong> 10:30–11:00. Osoba 2 czyta <code>03-sortowanie.md</code> i sprawdza Live Server, a Osoba 3 wkleja teksty z Bielika i porządkuje grafiki.
+<strong>Cel:</strong> gra przechodzi pełną pętlę (start → miasto → śmietnik → sortownia → koniec dnia → finał) na <strong>zaślepkach</strong>. Każda osoba potem podmienia tylko swoją zaślepkę, więc łączenie jest proste.</p>
+<hr>
+<h2>Prompt do Claude Code (skopiuj całość)</h2>
+<pre><code>Przeczytaj CLAUDE.md. To jest kontrakt projektu – trzymaj się go dokładnie (nazwy plików, scen, zdarzeń, pól stanu).
+
+Zadanie: zbuduj SZKIELET gry, na którym trzy osoby będą równolegle pracować na osobnych gałęziach.
+Najpierw pokaż mi krótki plan (lista plików), potem twórz.
+
+1. index.html
+   - &lt;link&gt; do css/base.css, css/miasto.css, css/smietnik.css, css/sortownia.css, css/ekrany.css (pliki modułów mogą być na start puste z komentarzem kto jest właścicielem).
+   - trzy warstwy: &lt;div id=&quot;hud&quot;&gt;, &lt;main id=&quot;screen&quot;&gt;, &lt;div id=&quot;overlay&quot;&gt;. Overlay pełnoekranowy z półprzezroczystym tłem, ukryty gdy pusty.
+   - &lt;script type=&quot;module&quot; src=&quot;js/main.js&quot;&gt;.
+
+2. css/base.css
+   - zmienne kolorów z sekcji &quot;Wygląd&quot; w CLAUDE.md, reset, font system-ui,
+   - klasy wspólne: .btn (duży, zaokrąglony, warianty .btn-primary zielony, .btn-danger, .btn-ghost), .card (biała karta z cieniem), .bar + .bar-fill (pasek postępu), .badge, .stripes-hazard (żółto-czarne pasy), .shake (animacja potrząśnięcia), .pop (animacja pojawienia).
+   - layout 16:9 wycentrowany, skaluje się do okna (max 1280×720), działa też na rzutniku.
+
+3. js/core/events.js – on/emit zgodnie z kontraktem.
+
+4. js/core/state.js – obiekt state i WSZYSTKIE funkcje pomocnicze z kontraktu. Każda zmiana emituje &#39;state:changed&#39; {key}.
+   recordReturned(instance, how, products) zwiększa returned, dayStats, recoveredKg (weightKg z items.js), dayStats.products[p]++.
+
+5. js/core/scenes.js – registerScene, showScreen, openOverlay, closeOverlay, isOverlayOpen. Overlay tylko jeden naraz.
+
+6. js/core/assets.js
+   - img(path, emoji, alt, className) → zwraca element &lt;img&gt;, który przy błędzie ładowania zamienia się w &lt;span class=&quot;emoji-fallback&quot;&gt;emoji&lt;/span&gt;,
+   - itemImg(itemDef) → img(`assets/img/items/${id}.png`, emoji, name),
+   - materialImg(id), productImg(id) analogicznie,
+   - pick(arr), rand(min,max), randInt(min,max), shuffle(arr).
+
+7. js/data/config.js – export const CONFIG:
+   DAYS: 3, DAY_SECONDS: 150, CARGO_CAPACITY: 6, BIN_PICK_SECONDS: 10,
+   DECAY_PER_SEC: 0.8 (spadek stanu sprzętu w koszu na sekundę), REPAIR_MIN_CONDITION: 60, HINT_DAYS: 1,
+   TRUCK_TILE_SECONDS: 0.55, BUS_TILE_SECONDS: 0.16, BIN_REFILL_SECONDS: 25,
+   BIN_EWASTE_BASE: 2, BIN_EWASTE_PER_DAY: 1, BIN_TRASH: 4,
+   POINTS: { pickEwaste:10, pickTrash:-5, repair:30, dataNotWiped:-15, materialOk:5, materialWrong:-3, hazardOk:15, hazardWrong:-10 },
+   NETWORK: { pszok:{cost:0, itemsPerDay:2, binReduce:0}, school:{cost:150, itemsPerDay:3, binReduce:1}, shop:{cost:250, itemsPerDay:4, binReduce:1} },
+   NETWORK_CONDITION: [85,100]
+   Jeśli w URL jest ?szybko=1 → DAY_SECONDS = 30.
+
+8. js/data/items.js – MATERIALS, PRODUCTS, getItem i ITEMS z 6 przykładowymi przedmiotami według schematu z CLAUDE.md:
+   smartfon (ewaste, hasData, containsBattery), bateria (ewaste, hazardous), swietlowka (ewaste, hazardous), ladowarka (ewaste, repairable:false), butelka (ewaste:false), zarowka_tradycyjna (ewaste:false – zwykła żarówka może iść do zmieszanych).
+   Osoba od &quot;ekrany&quot; później podmieni to pełną listą.
+
+9. js/data/texts.js – TEXTS z WSZYSTKIMI kluczami z kontraktu, każdy z 1 krótkim tekstem testowym (prefiks &quot;[TEST] &quot;). Osoba od &quot;ekrany&quot; podmieni treści.
+
+10. js/core/mock.js – export function runMockIfRequested() → jeśli jest ?scena=..., ustawia przykładowy stan (dzień z ?dzien=, 120 punktów, ładunek 4 przedmioty o różnym stanie, kilka liczników) i otwiera tylko tę scenę (dla overlay najpierw montuje pusty #screen). Zwraca true, gdy tryb testowy jest aktywny.
+
+11. js/main.js
+   - importuje i rejestruje wszystkie sceny i ui (hud.js, dialog.js mają export function initHud(), initDialog()),
+   - jeśli runMockIfRequested() → koniec,
+   - inaczej: showScreen(&#39;start&#39;). Start emituje kliknięcie przez wywołanie startGame() – udostępnij startGame i nextDay jako eksporty z js/core/flow.js (nowy plik szkieletu), żeby sceny nie importowały main.js,
+   - zegar: setInterval co 100 ms; gdy nie ma pauzy i dzień trwa → state.timeLeft -= 0.1, emit(&#39;tick&#39;,{dt:0.1}); przy 0 → emit(&#39;day:end&#39;), potem przebieg z punktu 7 kontraktu,
+   - dostawy z sieci na koniec dnia: dla każdego zbudowanego punktu itemsPerDay losowych przedmiotów z ewaste:true i condition z NETWORK_CONDITION.
+
+12. ZAŚLEPKI scen i ui (każda w swoim pliku, prosta, ale DZIAŁAJĄCA zgodnie z kontraktem):
+   - start.js: tytuł &quot;Elektrobus&quot; + przycisk Graj → startGame().
+   - miasto.js: napis &quot;MIASTO (zaślepka)&quot;, przyciski: &quot;Otwórz śmietnik&quot; (openOverlay(&#39;smietnik&#39;, {binId:1, items: 3 instancje})), &quot;Jedź do PSZOK&quot; (openOverlay(&#39;sortownia&#39;, {items: takeCargo(), source:&#39;bus&#39;})). Słucha overlay:closed.
+   - smietnik.js: lista przedmiotów jako przyciski; klik ewaste → addCargo; przycisk &quot;Odjeżdżam&quot; → closeOverlay({binId, left}).
+   - sortownia.js: lista przedmiotów; przycisk &quot;Przetwórz wszystko&quot; → recordReturned każdego (how:&#39;dismantle&#39;), closeOverlay({processed: n}).
+   - koniecDnia.js: liczby z dayStats + przycisk &quot;Następny dzień&quot; → nextDay().
+   - final.js: cityLoop() % + &quot;Zagraj jeszcze raz&quot; → resetGame + start.
+   - ui/hud.js: jedna linijka: dzień, czas, punkty, ładunek x/6, obieg %, odświeżana na state:changed i tick.
+   - ui/dialog.js: dymek w rogu, który pokazuje text z &#39;say&#39; przez 3 s.
+   Każda zaślepka ma na górze komentarz: &quot;// ZAŚLEPKA – właściciel: gałąź X. Podmień całość, zachowując kontrakt.&quot;
+
+13. assets/img/ui/przekreslony-kosz.svg – prosty znak przekreślonego kosza na kółkach (kosz z pokrywą, dwa kółka, ukośny krzyż X, pozioma belka pod spodem), czarny, viewBox 0 0 64 64.
+
+14. Utwórz puste foldery z plikiem .gitkeep: assets/img/items, materials, products, city, characters, assets/sfx, assets/fonts.
+
+Na koniec:
+- sprawdź, że cała pętla 3 dni przechodzi z ?szybko=1 bez błędów w konsoli (jeśli masz Playwright – przejdź ją w przeglądarce),
+- wypisz mi listę adresów testowych (?scena=...),
+- przypomnij komendy git do wypchnięcia na main i utworzenia gałęzi miasto / sortowanie / ekrany.
+</code></pre>
+<hr>
+<h2>Po szkielecie (komendy dla całego zespołu)</h2>
+<pre><code class="language-bash"># osoba od szkieletu:
+git add . &amp;&amp; git commit -m &quot;Szkielet gry&quot; &amp;&amp; git push
+
+# każdy u siebie:
+git pull
+git checkout -b miasto        # albo: sortowanie / ekrany
+git push -u origin miasto
+</code></pre>
+</article>
+    <div class="pager">
+      <a href="claude-md.html">← CLAUDE.md – kontrakt projektu</a>
+      <a href="miasto.html">2. Miasto →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 01 – Szkielet (gałąź `main`, pierwsze 30 minut)\n\n**Kto:** Osoba 1 (ta z cięższą częścią: szkielet, miasto, scalanie).\n**Kiedy:** 10:30–11:00. Osoba 2 czyta `03-sortowanie.md` i sprawdza Live Server, a Osoba 3 wkleja teksty z Bielika i porządkuje grafiki.\n**Cel:** gra przechodzi pełną pętlę (start → miasto → śmietnik → sortownia → koniec dnia → finał) na **zaślepkach**. Każda osoba potem podmienia tylko swoją zaślepkę, więc łączenie jest proste.\n\n---\n\n## Prompt do Claude Code (skopiuj całość)\n\n```\nPrzeczytaj CLAUDE.md. To jest kontrakt projektu – trzymaj się go dokładnie (nazwy plików, scen, zdarzeń, pól stanu).\n\nZadanie: zbuduj SZKIELET gry, na którym trzy osoby będą równolegle pracować na osobnych gałęziach.\nNajpierw pokaż mi krótki plan (lista plików), potem twórz.\n\n1. index.html\n   - <link> do css/base.css, css/miasto.css, css/smietnik.css, css/sortownia.css, css/ekrany.css (pliki modułów mogą być na start puste z komentarzem kto jest właścicielem).\n   - trzy warstwy: <div id=\"hud\">, <main id=\"screen\">, <div id=\"overlay\">. Overlay pełnoekranowy z półprzezroczystym tłem, ukryty gdy pusty.\n   - <script type=\"module\" src=\"js/main.js\">.\n\n2. css/base.css\n   - zmienne kolorów z sekcji \"Wygląd\" w CLAUDE.md, reset, font system-ui,\n   - klasy wspólne: .btn (duży, zaokrąglony, warianty .btn-primary zielony, .btn-danger, .btn-ghost), .card (biała karta z cieniem), .bar + .bar-fill (pasek postępu), .badge, .stripes-hazard (żółto-czarne pasy), .shake (animacja potrząśnięcia), .pop (animacja pojawienia).\n   - layout 16:9 wycentrowany, skaluje się do okna (max 1280×720), działa też na rzutniku.\n\n3. js/core/events.js – on/emit zgodnie z kontraktem.\n\n4. js/core/state.js – obiekt state i WSZYSTKIE funkcje pomocnicze z kontraktu. Każda zmiana emituje 'state:changed' {key}.\n   recordReturned(instance, how, products) zwiększa returned, dayStats, recoveredKg (weightKg z items.js), dayStats.products[p]++.\n\n5. js/core/scenes.js – registerScene, showScreen, openOverlay, closeOverlay, isOverlayOpen. Overlay tylko jeden naraz.\n\n6. js/core/assets.js\n   - img(path, emoji, alt, className) → zwraca element <img>, który przy błędzie ładowania zamienia się w <span class=\"emoji-fallback\">emoji<\/span>,\n   - itemImg(itemDef) → img(`assets/img/items/${id}.png`, emoji, name),\n   - materialImg(id), productImg(id) analogicznie,\n   - pick(arr), rand(min,max), randInt(min,max), shuffle(arr).\n\n7. js/data/config.js – export const CONFIG:\n   DAYS: 3, DAY_SECONDS: 150, CARGO_CAPACITY: 6, BIN_PICK_SECONDS: 10,\n   DECAY_PER_SEC: 0.8 (spadek stanu sprzętu w koszu na sekundę), REPAIR_MIN_CONDITION: 60, HINT_DAYS: 1,\n   TRUCK_TILE_SECONDS: 0.55, BUS_TILE_SECONDS: 0.16, BIN_REFILL_SECONDS: 25,\n   BIN_EWASTE_BASE: 2, BIN_EWASTE_PER_DAY: 1, BIN_TRASH: 4,\n   POINTS: { pickEwaste:10, pickTrash:-5, repair:30, dataNotWiped:-15, materialOk:5, materialWrong:-3, hazardOk:15, hazardWrong:-10 },\n   NETWORK: { pszok:{cost:0, itemsPerDay:2, binReduce:0}, school:{cost:150, itemsPerDay:3, binReduce:1}, shop:{cost:250, itemsPerDay:4, binReduce:1} },\n   NETWORK_CONDITION: [85,100]\n   Jeśli w URL jest ?szybko=1 → DAY_SECONDS = 30.\n\n8. js/data/items.js – MATERIALS, PRODUCTS, getItem i ITEMS z 6 przykładowymi przedmiotami według schematu z CLAUDE.md:\n   smartfon (ewaste, hasData, containsBattery), bateria (ewaste, hazardous), swietlowka (ewaste, hazardous), ladowarka (ewaste, repairable:false), butelka (ewaste:false), zarowka_tradycyjna (ewaste:false – zwykła żarówka może iść do zmieszanych).\n   Osoba od \"ekrany\" później podmieni to pełną listą.\n\n9. js/data/texts.js – TEXTS z WSZYSTKIMI kluczami z kontraktu, każdy z 1 krótkim tekstem testowym (prefiks \"[TEST] \"). Osoba od \"ekrany\" podmieni treści.\n\n10. js/core/mock.js – export function runMockIfRequested() → jeśli jest ?scena=..., ustawia przykładowy stan (dzień z ?dzien=, 120 punktów, ładunek 4 przedmioty o różnym stanie, kilka liczników) i otwiera tylko tę scenę (dla overlay najpierw montuje pusty #screen). Zwraca true, gdy tryb testowy jest aktywny.\n\n11. js/main.js\n   - importuje i rejestruje wszystkie sceny i ui (hud.js, dialog.js mają export function initHud(), initDialog()),\n   - jeśli runMockIfRequested() → koniec,\n   - inaczej: showScreen('start'). Start emituje kliknięcie przez wywołanie startGame() – udostępnij startGame i nextDay jako eksporty z js/core/flow.js (nowy plik szkieletu), żeby sceny nie importowały main.js,\n   - zegar: setInterval co 100 ms; gdy nie ma pauzy i dzień trwa → state.timeLeft -= 0.1, emit('tick',{dt:0.1}); przy 0 → emit('day:end'), potem przebieg z punktu 7 kontraktu,\n   - dostawy z sieci na koniec dnia: dla każdego zbudowanego punktu itemsPerDay losowych przedmiotów z ewaste:true i condition z NETWORK_CONDITION.\n\n12. ZAŚLEPKI scen i ui (każda w swoim pliku, prosta, ale DZIAŁAJĄCA zgodnie z kontraktem):\n   - start.js: tytuł \"Elektrobus\" + przycisk Graj → startGame().\n   - miasto.js: napis \"MIASTO (zaślepka)\", przyciski: \"Otwórz śmietnik\" (openOverlay('smietnik', {binId:1, items: 3 instancje})), \"Jedź do PSZOK\" (openOverlay('sortownia', {items: takeCargo(), source:'bus'})). Słucha overlay:closed.\n   - smietnik.js: lista przedmiotów jako przyciski; klik ewaste → addCargo; przycisk \"Odjeżdżam\" → closeOverlay({binId, left}).\n   - sortownia.js: lista przedmiotów; przycisk \"Przetwórz wszystko\" → recordReturned każdego (how:'dismantle'), closeOverlay({processed: n}).\n   - koniecDnia.js: liczby z dayStats + przycisk \"Następny dzień\" → nextDay().\n   - final.js: cityLoop() % + \"Zagraj jeszcze raz\" → resetGame + start.\n   - ui/hud.js: jedna linijka: dzień, czas, punkty, ładunek x/6, obieg %, odświeżana na state:changed i tick.\n   - ui/dialog.js: dymek w rogu, który pokazuje text z 'say' przez 3 s.\n   Każda zaślepka ma na górze komentarz: \"// ZAŚLEPKA – właściciel: gałąź X. Podmień całość, zachowując kontrakt.\"\n\n13. assets/img/ui/przekreslony-kosz.svg – prosty znak przekreślonego kosza na kółkach (kosz z pokrywą, dwa kółka, ukośny krzyż X, pozioma belka pod spodem), czarny, viewBox 0 0 64 64.\n\n14. Utwórz puste foldery z plikiem .gitkeep: assets/img/items, materials, products, city, characters, assets/sfx, assets/fonts.\n\nNa koniec:\n- sprawdź, że cała pętla 3 dni przechodzi z ?szybko=1 bez błędów w konsoli (jeśli masz Playwright – przejdź ją w przeglądarce),\n- wypisz mi listę adresów testowych (?scena=...),\n- przypomnij komendy git do wypchnięcia na main i utworzenia gałęzi miasto / sortowanie / ekrany.\n```\n\n---\n\n## Po szkielecie (komendy dla całego zespołu)\n```bash\n# osoba od szkieletu:\ngit add . && git commit -m \"Szkielet gry\" && git push\n\n# każdy u siebie:\ngit pull\ngit checkout -b miasto        # albo: sortowanie / ekrany\ngit push -u origin miasto\n```\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

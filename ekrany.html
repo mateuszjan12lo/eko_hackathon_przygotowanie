@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Ekrany, sieć, misje · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="active">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b3">Osoba 3</span>
+      <span class="file">zadania/04-ekrany.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="04-ekrany.md">⬇ Pobierz 04-ekrany.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 04 – Ekrany, sieć, misje i treści (gałąź <code>ekrany</code>, Osoba 3)</h1>
+<p><strong>Twoje pliki:</strong> <code>js/scenes/start.js</code>, <code>koniecDnia.js</code>, <code>final.js</code>, <code>js/ui/hud.js</code>, <code>js/ui/dialog.js</code>, <code>js/data/items.js</code>, <code>js/data/texts.js</code>, <code>css/ekrany.css</code>, wszystkie grafiki w <code>assets/</code>
+<strong>Testujesz pod:</strong> <code>?scena=koniecDnia&amp;dzien=2</code>, <code>?scena=final</code>, a HUD i dialog na <code>?scena=miasto</code>
+<strong>Najważniejsze:</strong> ekran końca dnia z porównaniem „stracone w śmietniku” i „wróciło do obiegu”. To jest wasza teza i jury ją zapamięta.</p>
+<p>Najpierw (od 10:30, gdy powstaje szkielet) wklej do <code>items.js</code> i <code>texts.js</code> gotowe treści z Bielika. Instrukcja jest w <code>prompty/teksty-bielik.md</code>. Grafiki wrzuć do <code>assets/</code> według nazw z <code>CLAUDE.md</code>.</p>
+<hr>
+<h3>Krok 1 – dane i HUD (około 35 min)</h3>
+<pre><code>Przeczytaj CLAUDE.md. Pracuję na gałęzi &quot;ekrany&quot; – edytuj TYLKO swoje pliki z sekcji &quot;Gałęzie i właściciele&quot;.
+
+1. Sprawdź js/data/items.js i js/data/texts.js (wkleiłem treści): czy pasują do schematu z kontraktu
+   (wszystkie pola, poprawne id surowców i produktów, każdy klucz TEXTS istnieje i jest tablicą tam, gdzie trzeba).
+   Wypisz błędy i je popraw. NIE zmieniaj treści merytorycznych bez pytania.
+   Wypisz też, których plików graficznych brakuje w assets/ (fallback emoji zadziała, ale chcę wiedzieć).
+
+2. js/ui/hud.js – export function initHud(): pasek na górze (#hud), zawsze widoczny w czasie dnia, ukryty na start/final:
+   - &quot;Dzień 2/3&quot;, zegar mm:ss (czerwony &lt; 20 s),
+   - punkty z animacją +N/-N (zielone/czerwone) na state:changed key &#39;points&#39;,
+   - ładunek: 6 slotów, wypełnione ikonami przedmiotów z cargo,
+   - wskaźnik &quot;Miasto w obiegu&quot;: okrąg conic-gradient (zielony --obieg na szarym --strata) z % w środku i ikoną ♻️; płynna zmiana.
+
+3. js/ui/dialog.js – export function initDialog(): postać Volta (assets/img/characters/volta.png, volta-happy.png, volta-worried.png wg mood; fallback 🤖)
+   w lewym dolnym rogu + dymek. Kolejka komunikatów z &#39;say&#39;, każdy 3,5 s (dłuższe teksty dłużej), max 3 w kolejce (starsze odrzuć), klik zamyka.
+   Nie zasłania przycisków na dole okien (podnieś, gdy overlay otwarty).
+Pokaż plan, potem zrób.
+</code></pre>
+<h3>Krok 2 – start i koniec dnia z siecią (około 50 min)</h3>
+<pre><code>Kontynuuj na gałęzi &quot;ekrany&quot;.
+
+1. start.js (screen): tło w kolorach obiegu, duży tytuł TEXTS.start.title, podtytuł TEXTS.start.subtitle,
+   ilustracja Elektrobusa (img city/bus.png) + śmieciarka w tle,
+   przyciski: &quot;▶ Graj&quot; → startGame() z js/core/flow.js, &quot;❓ Jak grać&quot; (karta z TEXTS.start.howTo – lista kroków z ikonami),
+   &quot;🏫 Tryb klasowy&quot; (karta z TEXTS.start.classMode – sam opis, bez logiki). Stopka z creditami (TEXTS.final.credits).
+
+2. koniecDnia.js (screen):
+   - nagłówek &quot;Koniec dnia N&quot; + tekst z TEXTS.dayEnd.good/ok/bad wg cityLoop() (&gt;=70 good, &gt;=40 ok, reszta bad),
+   - DWIE KOLUMNY obok siebie (serce gry):
+     lewa szara &quot;🗑️ Stracone w śmietniku&quot;: dayStats.lost sztuk, mała grafika kosza, tekst &quot;surowce przepadły&quot;,
+     prawa zielona &quot;♻️ Wróciło do obiegu&quot;: dayStats.returned sztuk, kg, ikony produktów z dayStats.products z licznikami (&quot;🔌 Instalacje ×3&quot;),
+   - wskaźnik &quot;miasto w obiegu&quot; duży, z animacją od poprzedniej wartości,
+   - &quot;SIEĆ PUNKTÓW ZBIERANIA&quot;: 3 karty (pszok – aktywny od początku; school; shop) z TEXTS.network.*.title/desc,
+     kosztem CONFIG.NETWORK.*.cost, efektem (&quot;+3 sprzęty dziennie, mniej elektrośmieci w koszach&quot;),
+     przycisk &quot;Zbuduj&quot; (gdy stać → addPoints(-cost), state.network[id]=true, emit(&#39;network:built&#39;,{id}), karta zielona z ✔).
+   - MISJA DNIA (dobrowolna): losowa z TEXTS.missions (bez powtórek), przycisk &quot;Podejmuję misję&quot; → state.missionsAccepted.push(id),
+   - przycisk &quot;Następny dzień ➜&quot; → nextDay() (ostatni dzień: &quot;Wynik końcowy ➜&quot;).
+
+3. final.js (screen): ogromny wskaźnik &quot;Miasto w obiegu X%&quot;, tier z TEXTS.final.tiers (pierwszy, gdzie X &gt;= min),
+   statystyki całej gry (wróciło / stracone / kg / surowce z ikonami / punkty w sieci), lista podjętych misji jako checklista &quot;do zrobienia w domu&quot;,
+   przycisk &quot;Zagraj jeszcze raz&quot;, stopka credits.
+Test: ?scena=koniecDnia&amp;dzien=2 i ?scena=final.
+</code></pre>
+<h3>Krok 3 – szlif (jeśli zostanie czas)</h3>
+<pre><code>Użyj skilla frontend-design: dopracuj start i koniec dnia tak, żeby wyglądały jak gra, a nie formularz –
+mocna typografia, ilustracje, animacja liczników (count-up), lekki parallax na starcie. Nie zmieniaj logiki ani kontraktu.
+</code></pre>
+<hr>
+<p><strong>Plan B:</strong> sieć tylko jako jedna karta „Zbuduj punkt w szkole”, misja jako sam tekst bez przycisku, a HUD bez slotów (sama liczba x/6).</p>
+</article>
+    <div class="pager">
+      <a href="sortowanie.html">← 3. Śmietnik i sortownia</a>
+      <a href="laczenie.html">5. Łączenie, testy, prezentacja →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 04 – Ekrany, sieć, misje i treści (gałąź `ekrany`, Osoba 3)\n\n**Twoje pliki:** `js/scenes/start.js`, `koniecDnia.js`, `final.js`, `js/ui/hud.js`, `js/ui/dialog.js`, `js/data/items.js`, `js/data/texts.js`, `css/ekrany.css`, wszystkie grafiki w `assets/`\n**Testujesz pod:** `?scena=koniecDnia&dzien=2`, `?scena=final`, a HUD i dialog na `?scena=miasto`\n**Najważniejsze:** ekran końca dnia z porównaniem „stracone w śmietniku” i „wróciło do obiegu”. To jest wasza teza i jury ją zapamięta.\n\nNajpierw (od 10:30, gdy powstaje szkielet) wklej do `items.js` i `texts.js` gotowe treści z Bielika. Instrukcja jest w `prompty/teksty-bielik.md`. Grafiki wrzuć do `assets/` według nazw z `CLAUDE.md`.\n\n---\n\n### Krok 1 – dane i HUD (około 35 min)\n```\nPrzeczytaj CLAUDE.md. Pracuję na gałęzi \"ekrany\" – edytuj TYLKO swoje pliki z sekcji \"Gałęzie i właściciele\".\n\n1. Sprawdź js/data/items.js i js/data/texts.js (wkleiłem treści): czy pasują do schematu z kontraktu\n   (wszystkie pola, poprawne id surowców i produktów, każdy klucz TEXTS istnieje i jest tablicą tam, gdzie trzeba).\n   Wypisz błędy i je popraw. NIE zmieniaj treści merytorycznych bez pytania.\n   Wypisz też, których plików graficznych brakuje w assets/ (fallback emoji zadziała, ale chcę wiedzieć).\n\n2. js/ui/hud.js – export function initHud(): pasek na górze (#hud), zawsze widoczny w czasie dnia, ukryty na start/final:\n   - \"Dzień 2/3\", zegar mm:ss (czerwony < 20 s),\n   - punkty z animacją +N/-N (zielone/czerwone) na state:changed key 'points',\n   - ładunek: 6 slotów, wypełnione ikonami przedmiotów z cargo,\n   - wskaźnik \"Miasto w obiegu\": okrąg conic-gradient (zielony --obieg na szarym --strata) z % w środku i ikoną ♻️; płynna zmiana.\n\n3. js/ui/dialog.js – export function initDialog(): postać Volta (assets/img/characters/volta.png, volta-happy.png, volta-worried.png wg mood; fallback 🤖)\n   w lewym dolnym rogu + dymek. Kolejka komunikatów z 'say', każdy 3,5 s (dłuższe teksty dłużej), max 3 w kolejce (starsze odrzuć), klik zamyka.\n   Nie zasłania przycisków na dole okien (podnieś, gdy overlay otwarty).\nPokaż plan, potem zrób.\n```\n\n### Krok 2 – start i koniec dnia z siecią (około 50 min)\n```\nKontynuuj na gałęzi \"ekrany\".\n\n1. start.js (screen): tło w kolorach obiegu, duży tytuł TEXTS.start.title, podtytuł TEXTS.start.subtitle,\n   ilustracja Elektrobusa (img city/bus.png) + śmieciarka w tle,\n   przyciski: \"▶ Graj\" → startGame() z js/core/flow.js, \"❓ Jak grać\" (karta z TEXTS.start.howTo – lista kroków z ikonami),\n   \"🏫 Tryb klasowy\" (karta z TEXTS.start.classMode – sam opis, bez logiki). Stopka z creditami (TEXTS.final.credits).\n\n2. koniecDnia.js (screen):\n   - nagłówek \"Koniec dnia N\" + tekst z TEXTS.dayEnd.good/ok/bad wg cityLoop() (>=70 good, >=40 ok, reszta bad),\n   - DWIE KOLUMNY obok siebie (serce gry):\n     lewa szara \"🗑️ Stracone w śmietniku\": dayStats.lost sztuk, mała grafika kosza, tekst \"surowce przepadły\",\n     prawa zielona \"♻️ Wróciło do obiegu\": dayStats.returned sztuk, kg, ikony produktów z dayStats.products z licznikami (\"🔌 Instalacje ×3\"),\n   - wskaźnik \"miasto w obiegu\" duży, z animacją od poprzedniej wartości,\n   - \"SIEĆ PUNKTÓW ZBIERANIA\": 3 karty (pszok – aktywny od początku; school; shop) z TEXTS.network.*.title/desc,\n     kosztem CONFIG.NETWORK.*.cost, efektem (\"+3 sprzęty dziennie, mniej elektrośmieci w koszach\"),\n     przycisk \"Zbuduj\" (gdy stać → addPoints(-cost), state.network[id]=true, emit('network:built',{id}), karta zielona z ✔).\n   - MISJA DNIA (dobrowolna): losowa z TEXTS.missions (bez powtórek), przycisk \"Podejmuję misję\" → state.missionsAccepted.push(id),\n   - przycisk \"Następny dzień ➜\" → nextDay() (ostatni dzień: \"Wynik końcowy ➜\").\n\n3. final.js (screen): ogromny wskaźnik \"Miasto w obiegu X%\", tier z TEXTS.final.tiers (pierwszy, gdzie X >= min),\n   statystyki całej gry (wróciło / stracone / kg / surowce z ikonami / punkty w sieci), lista podjętych misji jako checklista \"do zrobienia w domu\",\n   przycisk \"Zagraj jeszcze raz\", stopka credits.\nTest: ?scena=koniecDnia&dzien=2 i ?scena=final.\n```\n\n### Krok 3 – szlif (jeśli zostanie czas)\n```\nUżyj skilla frontend-design: dopracuj start i koniec dnia tak, żeby wyglądały jak gra, a nie formularz –\nmocna typografia, ilustracje, animacja liczników (count-up), lekki parallax na starcie. Nie zmieniaj logiki ani kontraktu.\n```\n\n---\n**Plan B:** sieć tylko jako jedna karta „Zbuduj punkt w szkole”, misja jako sam tekst bez przycisku, a HUD bez slotów (sama liczba x/6).\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

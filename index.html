@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start i plan dnia · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="active">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">ElektroEkologiczny Hackathon · finał 4 grudnia</p>
+    <h1>Elektrobus – materiały drużyny</h1>
+    <p>Wszystko w jednym miejscu: instalacja, kontrakt <code>CLAUDE.md</code>, prompty do Claude Code dla każdej gałęzi oraz prompty do grafik (Gemini) i tekstów (Bielik). Przy każdym bloku jest przycisk <b>Kopiuj</b>, a przy każdej stronie <b>Pobierz plik</b>.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="instalacja.html">Zacznij od instalacji →</a>
+      <a class="btn" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a>
+    </div>
+  </div>
+</section>
+<section class="roles">
+  <a class="role r1" href="szkielet.html"><span class="tag">Osoba 1 · trudniejsze</span><b>Szkielet + miasto + scalanie</b><span>Kontrakt i zaślepki, mapa, Elektrobus, śmieciarka, kosze, scalanie gałęzi, testy Playwright.</span><span class="links">Szkielet · Miasto · Łączenie</span></a>
+  <a class="role r2" href="sortowanie.html"><span class="tag">Osoba 2 · lżejsze</span><b>Śmietnik + sortownia</b><span>Klikanie elektroodpadów, naprawa z kasowaniem danych, rozbiórka na surowce, strefa niebezpieczna.</span><span class="links">Sortowanie</span></a>
+  <a class="role r3" href="ekrany.html"><span class="tag">Osoba 3 · lżejsze</span><b>Ekrany + treści + grafiki</b><span>Start, HUD, Volta, koniec dnia, sieć punktów, misje, finał, teksty z Bielika, grafiki z Gemini, prezentacja.</span><span class="links">Ekrany · Grafiki · Teksty</span></a>
+</section>
+    <div class="doc-bar">
+      <span class="badge b0">Wszyscy</span>
+      <span class="file">README.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="README.md">⬇ Pobierz README.md</button>
+    </div>
+    <article class="md"><h1>Elektrobus – pakiet startowy na hackathon</h1>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Do czego</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>zadania/00-instalacja.md</code></td>
+<td><strong>Zacznijcie od tego (w domu):</strong> instalacja programów, GitHub, pluginy Claude Code, próba generalna</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td><strong>Wrzućcie do głównego folderu repo.</strong> Kontrakt projektu: stack, kto ma jakie pliki, jak moduły się łączą. Claude Code czyta go sam.</td>
+</tr>
+<tr>
+<td><code>zadania/01-szkielet.md</code></td>
+<td>Osoba 1: szkielet gry na zaślepkach (pierwsze 30 min)</td>
+</tr>
+<tr>
+<td><code>zadania/02-miasto.md</code></td>
+<td>Osoba 1: mapa, Elektrobus, śmieciarka</td>
+</tr>
+<tr>
+<td><code>zadania/03-sortowanie.md</code></td>
+<td>Osoba 2: okno śmietnika i sortownia</td>
+</tr>
+<tr>
+<td><code>zadania/04-ekrany.md</code></td>
+<td>Osoba 3: ekrany, HUD, Volta, sieć punktów, misje, dane</td>
+</tr>
+<tr>
+<td><code>zadania/05-laczenie-testy-prezentacja.md</code></td>
+<td>Osoba 1 scala gałęzie; wszyscy: testy, balans, prezentacja</td>
+</tr>
+<tr>
+<td><code>prompty/grafiki-gemini.md</code></td>
+<td>Osoba 3: wszystkie grafiki (styl, prompty, nazwy plików)</td>
+</tr>
+<tr>
+<td><code>prompty/teksty-bielik.md</code></td>
+<td>Osoba 3: wszystkie teksty i dialogi gotowe do wklejenia</td>
+</tr>
+</tbody></table>
+<p>Folder <code>zadania/</code> trzymajcie w repo. Wtedy wystarczy napisać w Claude Code: <em>„Przeczytaj @zadania/02-miasto.md i zrób krok 1”</em>.</p>
+<hr>
+<h2>Podział pracy: jedna osoba trudniejsza część, dwie lżejsze</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Osoba 1 – <strong>trudniejsze</strong></th>
+<th>Osoba 2 – lżejsze</th>
+<th>Osoba 3 – lżejsze</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kto</td>
+<td>najlepiej ogarnia kod i Gita</td>
+<td>lubi logikę i zasady gry</td>
+<td>lubi wygląd, teksty i prezentowanie</td>
+</tr>
+<tr>
+<td>Gałąź</td>
+<td><code>main</code> + <code>miasto</code></td>
+<td><code>sortowanie</code></td>
+<td><code>ekrany</code></td>
+</tr>
+<tr>
+<td>Zadania</td>
+<td>szkielet i kontrakt, mapa, ruch busa, trasa śmieciarki, kosze z odliczaniem, <strong>scalanie gałęzi</strong>, testy Playwright</td>
+<td>okno śmietnika (klikanie elektroodpadów), sortownia: naprawa z kasowaniem danych, rozbiórka na surowce, strefa niebezpieczna</td>
+<td>ekran startowy, HUD, dymki Volty, koniec dnia („stracone vs. w obiegu”), sieć punktów, misje, finał, <strong>dane z Bielika, grafiki z Gemini</strong>, prowadzenie prezentacji</td>
+</tr>
+<tr>
+<td>Dlaczego tak</td>
+<td>szkielet i miasto mają najwięcej logiki (czas, ruch, trasy), a łączenie wymaga ogarnięcia całości</td>
+<td>zadania są dokładnie rozpisane krok po kroku, to głównie UI, a zasady są gotowe</td>
+<td>treści są gotowe w promptach, a Claude Code robi ekrany według opisu</td>
+</tr>
+<tr>
+<td>Plan B przy braku czasu</td>
+<td>śmieciarka po ręcznie wpisanej trasie</td>
+<td>tylko klik-klik, bez przeciągania i animacji</td>
+<td>sieć tylko „szkoła”, misja jako sam tekst</td>
+</tr>
+</tbody></table>
+<p>Osoby 2 i 3 <strong>zaczynają od trybu testowego</strong> (<code>?scena=sortownia</code>, <code>?scena=koniecDnia</code>), więc nie czekają na miasto Osoby 1.</p>
+<hr>
+<h2>Dlaczego to się połączy bez bólu</h2>
+<ol>
+<li><strong>Każdy ma swoje pliki</strong> (tabela w <code>CLAUDE.md</code>), więc przy scalaniu prawie nie ma konfliktów.</li>
+<li><strong>Szkielet z zaślepkami</strong> od pierwszych 30 minut przechodzi całą grę. Każdy podmienia tylko swoją zaślepkę.</li>
+<li><strong>Kontrakt</strong> (nazwy scen, zdarzeń i pól stanu) jest w jednym pliku, który czyta Claude Code każdej osoby.</li>
+<li><strong>Tryb testowy <code>?scena=...</code></strong>: każdy testuje swoją część osobno.</li>
+<li><strong>Brak grafik nie blokuje kodu</strong>, bo zamiast obrazka wyświetla się emoji.</li>
+</ol>
+<hr>
+<h2>Przed hackathonem (checklista)</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Wszyscy: <code>zadania/00-instalacja.md</code>, punkty 1, 2, 4 i 5.</li>
+<li><input disabled="" type="checkbox"> Osoba 1: repo na GitHubie, dodani koledzy, wypchnięta paczka (punkt 3).</li>
+<li><input disabled="" type="checkbox"> Osoba 1: test Playwright.</li>
+<li><input disabled="" type="checkbox"> Osoba 3: grafiki z Gemini (najpierw priorytet 1) i teksty z Bielika w pliku.</li>
+<li><input disabled="" type="checkbox"> Sprawdźcie w regulaminie, czy wolno przyjść z gotowymi grafikami i tekstami.</li>
+</ul>
+<h2>Pluginy (tylko 3, każdy dodatkowy zjada kontekst i limit)</h2>
+<pre><code>/plugin install frontend-design@claude-plugins-official
+/plugin install playwright@claude-plugins-official
+/plugin install commit-commands@claude-plugins-official
+/reload-plugins
+</code></pre>
+<p>Szczegóły i rozwiązywanie problemów są w <code>zadania/00-instalacja.md</code>, punkt 4.</p>
+<h2>Limity konta</h2>
+<p>Jeśli wszyscy korzystają z jednego konta Claude, dzielą jeden limit:</p>
+<ul>
+<li>piszcie małe, konkretne polecenia (prompty w <code>zadania/</code> są już tak podzielone),</li>
+<li>po skończonym kroku robicie <code>/clear</code>,</li>
+<li>Osoba 3 część pracy (Bielik, Gemini, teksty) robi bez Claude Code.</li>
+</ul>
+<hr>
+<h2>Plan dnia</h2>
+<table>
+<thead>
+<tr>
+<th>Godzina</th>
+<th>Osoba 1</th>
+<th>Osoba 2</th>
+<th>Osoba 3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10:30–11:00</td>
+<td><strong>szkielet</strong> (<code>01</code>) na <code>main</code>, push</td>
+<td>czyta <code>03</code>, uruchamia Live Server, przegląda zasady sortowni</td>
+<td>wkleja teksty z Bielika do pliku, porządkuje <code>assets/</code></td>
+</tr>
+<tr>
+<td>11:00</td>
+<td><code>git checkout -b miasto</code></td>
+<td><code>git pull</code> → <code>git checkout -b sortowanie</code></td>
+<td><code>git pull</code> → <code>git checkout -b ekrany</code></td>
+</tr>
+<tr>
+<td>11:00–12:00</td>
+<td><code>02</code> krok 1: mapa i bus</td>
+<td><code>03</code> krok 1: śmietnik</td>
+<td><code>04</code> krok 1: dane, HUD, Volta</td>
+</tr>
+<tr>
+<td><strong>12:00</strong></td>
+<td><strong>scalanie nr 1</strong> + prompt integracji (<code>05</code>)</td>
+<td>push swojej gałęzi</td>
+<td>push swojej gałęzi</td>
+</tr>
+<tr>
+<td>12:00–12:45</td>
+<td><code>02</code> krok 2: śmieciarka i kosze</td>
+<td><code>03</code> krok 2: sortownia</td>
+<td><code>04</code> krok 2: start, koniec dnia, sieć, finał</td>
+</tr>
+<tr>
+<td><strong>12:45</strong></td>
+<td><strong>scalanie nr 2</strong> + pierwsza pełna gra</td>
+<td>push, test na main</td>
+<td>push, test na main</td>
+</tr>
+<tr>
+<td>12:45–13:30</td>
+<td>poprawki po teście</td>
+<td>poprawki</td>
+<td>poprawki + szkic prezentacji (<code>05</code>)</td>
+</tr>
+<tr>
+<td>13:30–14:00</td>
+<td>🍕</td>
+<td>🍕</td>
+<td>🍕</td>
+</tr>
+<tr>
+<td>14:00–14:40</td>
+<td>balans (<code>05</code>), test Playwright</td>
+<td>krok 3 „szlif”</td>
+<td>krok 3 „szlif”, próba prezentacji</td>
+</tr>
+<tr>
+<td><strong>14:40</strong></td>
+<td><strong>zamrożenie kodu</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Zasada:</strong> to, co nie działa o 14:40, wycinacie albo ukrywacie.</p>
+<h2>Co wycinać, gdy brakuje czasu (w tej kolejności)</h2>
+<ol>
+<li>Szlify, animacje i dźwięki.</li>
+<li>Przeciąganie w sortowni (zostaje klik-klik).</li>
+<li>Misje (zostaje sam tekst).</li>
+<li>Punkt w sklepie (zostaje szkoła).</li>
+<li><strong>Nigdy nie wycinać:</strong> wyścigu ze śmieciarką, znaku przekreślonego kosza, kasowania danych, strefy niebezpiecznej, ekranu „stracone vs. w obiegu”.</li>
+</ol>
+<h2>Git w 5 komendach</h2>
+<pre><code class="language-bash">git pull                              # pobierz zmiany
+git checkout -b miasto                # nowa gałąź (raz)
+git add . &amp;&amp; git commit -m &quot;opis&quot;     # zapisz (albo /commit w Claude Code)
+git push -u origin miasto             # wyślij (pierwszy raz z -u, potem samo: git push)
+git merge origin/main                 # pobierz wspólną wersję do swojej gałęzi
+</code></pre>
+</article>
+    <div class="pager">
+      <span></span>
+      <a href="instalacja.html">0. Instalacja, GitHub, pluginy →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Elektrobus – pakiet startowy na hackathon\n\n| Plik | Do czego |\n|---|---|\n| `zadania/00-instalacja.md` | **Zacznijcie od tego (w domu):** instalacja programów, GitHub, pluginy Claude Code, próba generalna |\n| `CLAUDE.md` | **Wrzućcie do głównego folderu repo.** Kontrakt projektu: stack, kto ma jakie pliki, jak moduły się łączą. Claude Code czyta go sam. |\n| `zadania/01-szkielet.md` | Osoba 1: szkielet gry na zaślepkach (pierwsze 30 min) |\n| `zadania/02-miasto.md` | Osoba 1: mapa, Elektrobus, śmieciarka |\n| `zadania/03-sortowanie.md` | Osoba 2: okno śmietnika i sortownia |\n| `zadania/04-ekrany.md` | Osoba 3: ekrany, HUD, Volta, sieć punktów, misje, dane |\n| `zadania/05-laczenie-testy-prezentacja.md` | Osoba 1 scala gałęzie; wszyscy: testy, balans, prezentacja |\n| `prompty/grafiki-gemini.md` | Osoba 3: wszystkie grafiki (styl, prompty, nazwy plików) |\n| `prompty/teksty-bielik.md` | Osoba 3: wszystkie teksty i dialogi gotowe do wklejenia |\n\nFolder `zadania/` trzymajcie w repo. Wtedy wystarczy napisać w Claude Code: *„Przeczytaj @zadania/02-miasto.md i zrób krok 1”*.\n\n---\n\n## Podział pracy: jedna osoba trudniejsza część, dwie lżejsze\n\n| | Osoba 1 – **trudniejsze** | Osoba 2 – lżejsze | Osoba 3 – lżejsze |\n|---|---|---|---|\n| Kto | najlepiej ogarnia kod i Gita | lubi logikę i zasady gry | lubi wygląd, teksty i prezentowanie |\n| Gałąź | `main` + `miasto` | `sortowanie` | `ekrany` |\n| Zadania | szkielet i kontrakt, mapa, ruch busa, trasa śmieciarki, kosze z odliczaniem, **scalanie gałęzi**, testy Playwright | okno śmietnika (klikanie elektroodpadów), sortownia: naprawa z kasowaniem danych, rozbiórka na surowce, strefa niebezpieczna | ekran startowy, HUD, dymki Volty, koniec dnia („stracone vs. w obiegu”), sieć punktów, misje, finał, **dane z Bielika, grafiki z Gemini**, prowadzenie prezentacji |\n| Dlaczego tak | szkielet i miasto mają najwięcej logiki (czas, ruch, trasy), a łączenie wymaga ogarnięcia całości | zadania są dokładnie rozpisane krok po kroku, to głównie UI, a zasady są gotowe | treści są gotowe w promptach, a Claude Code robi ekrany według opisu |\n| Plan B przy braku czasu | śmieciarka po ręcznie wpisanej trasie | tylko klik-klik, bez przeciągania i animacji | sieć tylko „szkoła”, misja jako sam tekst |\n\nOsoby 2 i 3 **zaczynają od trybu testowego** (`?scena=sortownia`, `?scena=koniecDnia`), więc nie czekają na miasto Osoby 1.\n\n---\n\n## Dlaczego to się połączy bez bólu\n1. **Każdy ma swoje pliki** (tabela w `CLAUDE.md`), więc przy scalaniu prawie nie ma konfliktów.\n2. **Szkielet z zaślepkami** od pierwszych 30 minut przechodzi całą grę. Każdy podmienia tylko swoją zaślepkę.\n3. **Kontrakt** (nazwy scen, zdarzeń i pól stanu) jest w jednym pliku, który czyta Claude Code każdej osoby.\n4. **Tryb testowy `?scena=...`**: każdy testuje swoją część osobno.\n5. **Brak grafik nie blokuje kodu**, bo zamiast obrazka wyświetla się emoji.\n\n---\n\n## Przed hackathonem (checklista)\n- [ ] Wszyscy: `zadania/00-instalacja.md`, punkty 1, 2, 4 i 5.\n- [ ] Osoba 1: repo na GitHubie, dodani koledzy, wypchnięta paczka (punkt 3).\n- [ ] Osoba 1: test Playwright.\n- [ ] Osoba 3: grafiki z Gemini (najpierw priorytet 1) i teksty z Bielika w pliku.\n- [ ] Sprawdźcie w regulaminie, czy wolno przyjść z gotowymi grafikami i tekstami.\n\n## Pluginy (tylko 3, każdy dodatkowy zjada kontekst i limit)\n```\n/plugin install frontend-design@claude-plugins-official\n/plugin install playwright@claude-plugins-official\n/plugin install commit-commands@claude-plugins-official\n/reload-plugins\n```\nSzczegóły i rozwiązywanie problemów są w `zadania/00-instalacja.md`, punkt 4.\n\n## Limity konta\nJeśli wszyscy korzystają z jednego konta Claude, dzielą jeden limit:\n- piszcie małe, konkretne polecenia (prompty w `zadania/` są już tak podzielone),\n- po skończonym kroku robicie `/clear`,\n- Osoba 3 część pracy (Bielik, Gemini, teksty) robi bez Claude Code.\n\n---\n\n## Plan dnia\n\n| Godzina | Osoba 1 | Osoba 2 | Osoba 3 |\n|---|---|---|---|\n| 10:30–11:00 | **szkielet** (`01`) na `main`, push | czyta `03`, uruchamia Live Server, przegląda zasady sortowni | wkleja teksty z Bielika do pliku, porządkuje `assets/` |\n| 11:00 | `git checkout -b miasto` | `git pull` → `git checkout -b sortowanie` | `git pull` → `git checkout -b ekrany` |\n| 11:00–12:00 | `02` krok 1: mapa i bus | `03` krok 1: śmietnik | `04` krok 1: dane, HUD, Volta |\n| **12:00** | **scalanie nr 1** + prompt integracji (`05`) | push swojej gałęzi | push swojej gałęzi |\n| 12:00–12:45 | `02` krok 2: śmieciarka i kosze | `03` krok 2: sortownia | `04` krok 2: start, koniec dnia, sieć, finał |\n| **12:45** | **scalanie nr 2** + pierwsza pełna gra | push, test na main | push, test na main |\n| 12:45–13:30 | poprawki po teście | poprawki | poprawki + szkic prezentacji (`05`) |\n| 13:30–14:00 | 🍕 | 🍕 | 🍕 |\n| 14:00–14:40 | balans (`05`), test Playwright | krok 3 „szlif” | krok 3 „szlif”, próba prezentacji |\n| **14:40** | **zamrożenie kodu** | | |\n\n**Zasada:** to, co nie działa o 14:40, wycinacie albo ukrywacie.\n\n## Co wycinać, gdy brakuje czasu (w tej kolejności)\n1. Szlify, animacje i dźwięki.\n2. Przeciąganie w sortowni (zostaje klik-klik).\n3. Misje (zostaje sam tekst).\n4. Punkt w sklepie (zostaje szkoła).\n5. **Nigdy nie wycinać:** wyścigu ze śmieciarką, znaku przekreślonego kosza, kasowania danych, strefy niebezpiecznej, ekranu „stracone vs. w obiegu”.\n\n## Git w 5 komendach\n```bash\ngit pull                              # pobierz zmiany\ngit checkout -b miasto                # nowa gałąź (raz)\ngit add . && git commit -m \"opis\"     # zapisz (albo /commit w Claude Code)\ngit push -u origin miasto             # wyślij (pierwszy raz z -u, potem samo: git push)\ngit merge origin/main                 # pobierz wspólną wersję do swojej gałęzi\n```\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Łączenie, testy, prezentacja · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="active">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b1">Osoba 1 + wszyscy</span>
+      <span class="file">zadania/05-laczenie-testy-prezentacja.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="05-laczenie-testy-prezentacja.md">⬇ Pobierz 05-laczenie-testy-prezentacja.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 05 – Łączenie, testy, balans i prezentacja</h1>
+<h2>Łączenie gałęzi: dwa razy w ciągu dnia (około 12:00 i 12:45)</h2>
+<p>Każdy pracuje na swoich plikach, więc konfliktów prawie nie będzie. Kolejność:</p>
+<pre><code class="language-bash"># 1. każdy na swojej gałęzi: zapisz pracę
+git add . &amp;&amp; git commit -m &quot;miasto: śmieciarka i kosze&quot; &amp;&amp; git push
+
+# 2. Osoba 1 scala na main, po kolei:
+git checkout main &amp;&amp; git pull
+git merge origin/miasto
+git merge origin/sortowanie
+git merge origin/ekrany
+git push
+
+# 3. każdy pobiera wspólną wersję do swojej gałęzi i pracuje dalej:
+git checkout miasto        # / sortowanie / ekrany
+git merge origin/main
+</code></pre>
+<p>Gdy wyskoczy konflikt, napisz Claude Code: <em>„Mam konflikt w pliku X po merge&#39;u. Pokaż obie wersje i połącz je zgodnie z CLAUDE.md, niczego nie usuwając.”</em></p>
+<hr>
+<h2>Prompt: sprawdzenie integracji (po każdym scaleniu, na <code>main</code>)</h2>
+<pre><code>Przeczytaj CLAUDE.md. Właśnie scaliliśmy gałęzie miasto, sortowanie i ekrany na main.
+Sprawdź integrację, NIE dopisując nowych funkcji:
+1. Czy każda scena trzyma się kontraktu (id, type, mount/unmount, params, wyniki closeOverlay, nazwy zdarzeń i pól stanu)?
+   Wypisz każdą niezgodność jako: plik – co jest – co powinno być.
+2. Czy w jakimś pliku zostały zaślepki (&quot;ZAŚLEPKA&quot;) albo teksty &quot;[TEST]&quot;?
+3. Przejdź całą grę z ?szybko=1 (3 dni): start → miasto → śmietnik → sortownia → koniec dnia → budowa punktu → … → final.
+   Jeśli masz Playwright – zrób to w przeglądarce i sprawdź konsolę. Jeśli nie – przeanalizuj przepływ w kodzie.
+4. Napraw tylko błędy blokujące przejście gry. Przy każdej poprawce podaj plik i właściciela (gałąź), żeby wiedział.
+</code></pre>
+<h2>Prompt: test w przeglądarce (z pluginem Playwright)</h2>
+<pre><code>Uruchom grę (Live Server albo: python -m http.server 5500) i za pomocą Playwright:
+- otwórz index.html?szybko=1, kliknij Graj,
+- jedź busem strzałkami do najbliższego kosza, zbierz elektroodpady, wróć do PSZOK,
+- przejdź sortownię (jedna naprawa ze skasowaniem danych, jedna rozbiórka z baterią do strefy niebezpiecznej),
+- poczekaj do końca dnia, zbuduj punkt w szkole, przejdź do finału,
+- rób zrzut ekranu każdego ekranu i zbieraj błędy z konsoli.
+Na koniec: lista błędów (plik, linia, przyczyna) + zrzuty. Niczego nie naprawiaj bez mojej zgody.
+</code></pre>
+<h2>Prompt: balans (14:00–14:30)</h2>
+<pre><code>Zagraliśmy kilka razy. Problemy: [WPISZCIE, np. &quot;śmieciarka zawsze pierwsza&quot;, &quot;za mało punktów na szkołę po dniu 1&quot;, &quot;dzień za długi&quot;].
+Zaproponuj zmiany TYLKO w js/data/config.js (tabela: parametr – było – będzie – dlaczego). Cel:
+- dzień 1: gracz ratuje ok. połowę elektroodpadów i stać go na punkt w szkole,
+- dzień 2: stać go na sklep, jeśli grał dobrze,
+- wskaźnik na koniec dobrej gry 70–85%, słabej 30–45%.
+Wprowadź zmiany dopiero po moim &quot;OK&quot;.
+</code></pre>
+<h2>Prompt: zamrożenie kodu (14:40)</h2>
+<pre><code>Zamrażamy kod przed prezentacją. Sprawdź tylko:
+- brak błędów w konsoli na każdym ekranie,
+- czy ?szybko=1 działa (pokażemy na prezentacji),
+- czy brakujące obrazki mają fallback emoji,
+- czy wszystkie teksty są po polsku i bez &quot;[TEST]&quot;.
+Niczego nie dodawaj. Wypisz listę problemów, poprawiaj tylko te, które psują grę.
+</code></pre>
+<hr>
+<h2>Prezentacja (15:00): prompt do Claude albo Bielika</h2>
+<pre><code>Jesteśmy 3-osobową drużyną licealistów na ElektroEkologicznym Hackathonie. Zrobiliśmy grę przeglądarkową &quot;Elektrobus&quot; (opis poniżej).
+Napisz scenariusz prezentacji na [X] minut dla jury, podzielony na role (Osoba 1, 2, 3; najwięcej mówi Osoba 3, demo klika Osoba 1), mówiony językiem naturalnym, bez korpomowy:
+1. Haczyk (20 s): w tonie starych telefonów jest więcej złota niż w tonie rudy, a telefony lądują w śmietniku.
+2. Problem: dlaczego ludzie wyrzucają elektroodpady do zwykłych koszy (nie znają znaku przekreślonego kosza, nie wiedzą, gdzie oddać, boją się o dane).
+3. Demo na żywo (co dokładnie kliknąć, w jakiej kolejności, ok. 90 s): wyścig ze śmieciarką → śmietnik i znak kosza → sortownia: kasowanie danych, bateria do strefy niebezpiecznej → koniec dnia: stracone vs. w obiegu → budowa punktu w szkole.
+4. Jak gra zmienia zachowanie: misje domowe, tryb klasowy ze szkolną zbiórką, wskaźnik &quot;miasto w obiegu&quot;.
+5. Jak pracowaliśmy z AI (Claude – koncepcja i kod, Gemini – grafiki, Bielik – teksty) i co zrobiliśmy sami.
+6. Co dalej (gdybyśmy wygrali): pilotaż w naszej szkole, mapa prawdziwych punktów zbierania.
+Na końcu: 5 pytań, które może zadać jury, z krótkimi odpowiedziami.
+
+Opis gry: [WKLEJCIE OPIS KONCEPCJI]
+</code></pre>
+<p><strong>Na demo:</strong> otwórzcie grę z <code>?szybko=1</code> i przećwiczcie jedno przejście wcześniej. Drugą kartę przeglądarki trzymajcie z <code>?scena=koniecDnia&amp;dzien=2</code> jako awaryjne pokazanie najważniejszego ekranu.</p>
+</article>
+    <div class="pager">
+      <a href="ekrany.html">← 4. Ekrany, sieć, misje</a>
+      <a href="grafiki.html">Grafiki – Gemini →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 05 – Łączenie, testy, balans i prezentacja\n\n## Łączenie gałęzi: dwa razy w ciągu dnia (około 12:00 i 12:45)\n\nKażdy pracuje na swoich plikach, więc konfliktów prawie nie będzie. Kolejność:\n\n```bash\n# 1. każdy na swojej gałęzi: zapisz pracę\ngit add . && git commit -m \"miasto: śmieciarka i kosze\" && git push\n\n# 2. Osoba 1 scala na main, po kolei:\ngit checkout main && git pull\ngit merge origin/miasto\ngit merge origin/sortowanie\ngit merge origin/ekrany\ngit push\n\n# 3. każdy pobiera wspólną wersję do swojej gałęzi i pracuje dalej:\ngit checkout miasto        # / sortowanie / ekrany\ngit merge origin/main\n```\nGdy wyskoczy konflikt, napisz Claude Code: *„Mam konflikt w pliku X po merge'u. Pokaż obie wersje i połącz je zgodnie z CLAUDE.md, niczego nie usuwając.”*\n\n---\n\n## Prompt: sprawdzenie integracji (po każdym scaleniu, na `main`)\n```\nPrzeczytaj CLAUDE.md. Właśnie scaliliśmy gałęzie miasto, sortowanie i ekrany na main.\nSprawdź integrację, NIE dopisując nowych funkcji:\n1. Czy każda scena trzyma się kontraktu (id, type, mount/unmount, params, wyniki closeOverlay, nazwy zdarzeń i pól stanu)?\n   Wypisz każdą niezgodność jako: plik – co jest – co powinno być.\n2. Czy w jakimś pliku zostały zaślepki (\"ZAŚLEPKA\") albo teksty \"[TEST]\"?\n3. Przejdź całą grę z ?szybko=1 (3 dni): start → miasto → śmietnik → sortownia → koniec dnia → budowa punktu → … → final.\n   Jeśli masz Playwright – zrób to w przeglądarce i sprawdź konsolę. Jeśli nie – przeanalizuj przepływ w kodzie.\n4. Napraw tylko błędy blokujące przejście gry. Przy każdej poprawce podaj plik i właściciela (gałąź), żeby wiedział.\n```\n\n## Prompt: test w przeglądarce (z pluginem Playwright)\n```\nUruchom grę (Live Server albo: python -m http.server 5500) i za pomocą Playwright:\n- otwórz index.html?szybko=1, kliknij Graj,\n- jedź busem strzałkami do najbliższego kosza, zbierz elektroodpady, wróć do PSZOK,\n- przejdź sortownię (jedna naprawa ze skasowaniem danych, jedna rozbiórka z baterią do strefy niebezpiecznej),\n- poczekaj do końca dnia, zbuduj punkt w szkole, przejdź do finału,\n- rób zrzut ekranu każdego ekranu i zbieraj błędy z konsoli.\nNa koniec: lista błędów (plik, linia, przyczyna) + zrzuty. Niczego nie naprawiaj bez mojej zgody.\n```\n\n## Prompt: balans (14:00–14:30)\n```\nZagraliśmy kilka razy. Problemy: [WPISZCIE, np. \"śmieciarka zawsze pierwsza\", \"za mało punktów na szkołę po dniu 1\", \"dzień za długi\"].\nZaproponuj zmiany TYLKO w js/data/config.js (tabela: parametr – było – będzie – dlaczego). Cel:\n- dzień 1: gracz ratuje ok. połowę elektroodpadów i stać go na punkt w szkole,\n- dzień 2: stać go na sklep, jeśli grał dobrze,\n- wskaźnik na koniec dobrej gry 70–85%, słabej 30–45%.\nWprowadź zmiany dopiero po moim \"OK\".\n```\n\n## Prompt: zamrożenie kodu (14:40)\n```\nZamrażamy kod przed prezentacją. Sprawdź tylko:\n- brak błędów w konsoli na każdym ekranie,\n- czy ?szybko=1 działa (pokażemy na prezentacji),\n- czy brakujące obrazki mają fallback emoji,\n- czy wszystkie teksty są po polsku i bez \"[TEST]\".\nNiczego nie dodawaj. Wypisz listę problemów, poprawiaj tylko te, które psują grę.\n```\n\n---\n\n## Prezentacja (15:00): prompt do Claude albo Bielika\n```\nJesteśmy 3-osobową drużyną licealistów na ElektroEkologicznym Hackathonie. Zrobiliśmy grę przeglądarkową \"Elektrobus\" (opis poniżej).\nNapisz scenariusz prezentacji na [X] minut dla jury, podzielony na role (Osoba 1, 2, 3; najwięcej mówi Osoba 3, demo klika Osoba 1), mówiony językiem naturalnym, bez korpomowy:\n1. Haczyk (20 s): w tonie starych telefonów jest więcej złota niż w tonie rudy, a telefony lądują w śmietniku.\n2. Problem: dlaczego ludzie wyrzucają elektroodpady do zwykłych koszy (nie znają znaku przekreślonego kosza, nie wiedzą, gdzie oddać, boją się o dane).\n3. Demo na żywo (co dokładnie kliknąć, w jakiej kolejności, ok. 90 s): wyścig ze śmieciarką → śmietnik i znak kosza → sortownia: kasowanie danych, bateria do strefy niebezpiecznej → koniec dnia: stracone vs. w obiegu → budowa punktu w szkole.\n4. Jak gra zmienia zachowanie: misje domowe, tryb klasowy ze szkolną zbiórką, wskaźnik \"miasto w obiegu\".\n5. Jak pracowaliśmy z AI (Claude – koncepcja i kod, Gemini – grafiki, Bielik – teksty) i co zrobiliśmy sami.\n6. Co dalej (gdybyśmy wygrali): pilotaż w naszej szkole, mapa prawdziwych punktów zbierania.\nNa końcu: 5 pytań, które może zadać jury, z krótkimi odpowiedziami.\n\nOpis gry: [WKLEJCIE OPIS KONCEPCJI]\n```\n\n**Na demo:** otwórzcie grę z `?szybko=1` i przećwiczcie jedno przejście wcześniej. Drugą kartę przeglądarki trzymajcie z `?scena=koniecDnia&dzien=2` jako awaryjne pokazanie najważniejszego ekranu.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

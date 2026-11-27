@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafiki – Gemini · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="active">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge b3">Osoba 3</span>
+      <span class="file">prompty/grafiki-gemini.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="grafiki-gemini.md">⬇ Pobierz grafiki-gemini.md</button>
+    </div>
+    <article class="md"><h1>Grafiki w Gemini – prompty</h1>
+<p><strong>Najlepiej zrobić to przed hackathonem</strong>, jeśli regulamin pozwala. W trakcie generowanie i poprawki zjedzą co najmniej godzinę. Gra działa bez grafik (pokazuje emoji), więc grafiki to dodatek, nie blokada.</p>
+<h2>Zasady, żeby wszystko pasowało do siebie</h2>
+<ol>
+<li><strong>Najpierw obraz wzorcowy</strong> (prompt 0). Potem do <strong>każdego</strong> kolejnego promptu dołączajcie go jako załącznik i dopisujcie: <em>„Match the style of the attached reference image exactly.”</em></li>
+<li>Prompty są po angielsku, bo modele obrazów lepiej je rozumieją. <strong>Zawsze</strong> dopisujcie „no text, no letters”: polskie napisy na obrazkach wychodzą z błędami, a teksty i tak robimy w HTML.</li>
+<li><strong>Jeden obiekt na obraz</strong>, wyśrodkowany, na <strong>czystym białym tle</strong>. Przedmioty w grze leżą na białych kartach, więc nie trzeba ich wycinać.</li>
+<li>Wycięcie tła jest potrzebne tylko dla busa, śmieciarki, kosza, budynków i postaci (bo leżą na mapie). Użyjcie remove.bg albo Photopea (<em>Select → Remove background</em>) i zapiszcie jako PNG.</li>
+<li>Nazwy plików <strong>dokładnie</strong> jak w tabelach poniżej (małe litery, bez polskich znaków). Wrzucajcie do folderów z <code>CLAUDE.md</code>.</li>
+<li>Rozmiar wystarczy około 512 px. Gemini daje większe obrazy, co nie przeszkadza, ale można je zmniejszyć np. w squoosh.app.</li>
+</ol>
+<hr>
+<h2>Blok stylu (dołączajcie na końcu każdego promptu)</h2>
+<pre><code>Style: flat 2D vector game asset, bold dark outlines (3–4 px), soft cel shading with one highlight, rounded friendly shapes,
+bright saturated colors, slightly chunky proportions, clean and readable at small size, mobile-game look, consistent lighting from top-left.
+Background: plain pure white (#FFFFFF), object centered with generous margin, no shadow on the ground unless specified.
+No text, no letters, no numbers, no logos, no watermark.
+</code></pre>
+<hr>
+<h2>Prompt 0 – obraz wzorcowy</h2>
+<pre><code>Create a style reference sheet for a cheerful educational browser game about rescuing electronic waste in a city.
+Show on one white canvas, evenly spaced: a small electric city bus in green and turquoise (top-down view, facing right),
+an orange garbage truck (top-down view, facing right), a grey wheelie bin with open lid, an old smartphone with a cracked screen,
+a AA battery, and a compact fluorescent light bulb.
+[BLOK STYLU]
+</code></pre>
+<p>Wybierzcie najlepszy wynik i zapiszcie go jako <code>wzorzec.png</code>. Ten plik dołączacie do wszystkich kolejnych promptów.</p>
+<hr>
+<h2>Miasto (<code>assets/img/city/</code>), wyciąć tło</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Prompt (+ wzorzec + blok stylu)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bus.png</code></td>
+<td><code>A small modern electric city bus, green and turquoise body with a lightning-bolt shape on the roof, roof solar panel, strictly top-down view, facing right, fits in a square.</code></td>
+</tr>
+<tr>
+<td><code>truck.png</code></td>
+<td><code>A municipal garbage truck, orange and white, strictly top-down view, facing right, friendly not menacing, fits in a square.</code></td>
+</tr>
+<tr>
+<td><code>bin.png</code></td>
+<td><code>A grey wheelie bin for mixed waste, top-down three-quarter view, lid slightly open with a plastic bottle and a cardboard box peeking out.</code></td>
+</tr>
+<tr>
+<td><code>pszok.png</code></td>
+<td><code>A small recycling center building with a green roof, recycling arrows shape on the roof, a sorting conveyor visible through a big door, top-down three-quarter view.</code></td>
+</tr>
+<tr>
+<td><code>school.png</code></td>
+<td><code>A small school building with a green collection box for old electronics next to the entrance, top-down three-quarter view.</code></td>
+</tr>
+<tr>
+<td><code>shop.png</code></td>
+<td><code>A small electronics shop building with a big window showing phones and laptops and a green collection box at the door, top-down three-quarter view.</code></td>
+</tr>
+</tbody></table>
+<h2>Postać Volta (<code>assets/img/characters/</code>), wyciąć tło</h2>
+<pre><code>A friendly small robot assistant named Volta that lives in the dashboard of an electric bus: rounded rectangular head with a screen face,
+two big expressive LED eyes, a small antenna with a green spark, turquoise and white body, waist-up portrait, looking at the viewer.
+Expression: [neutral, slight smile | very happy, eyes as arcs, small sparkles | worried, eyebrows raised, sweat drop].
+[BLOK STYLU]
+</code></pre>
+<p>Pliki: <code>volta.png</code> (neutral), <code>volta-happy.png</code>, <code>volta-worried.png</code>. Robiąc 2. i 3. wersję, dołączcie też pierwszą Voltę, żeby wyglądała tak samo.</p>
+<h2>Przedmioty (<code>assets/img/items/</code>), białe tło zostaje</h2>
+<p>Szablon: <code>A single [OPIS], slightly worn and used, isolated object, three-quarter view. [BLOK STYLU]</code></p>
+<p><strong>Elektroodpady (priorytet 1, kolejność ważności):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>[OPIS]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>smartfon.png</code></td>
+<td>old smartphone with a cracked screen</td>
+</tr>
+<tr>
+<td><code>bateria.png</code></td>
+<td>two AA batteries</td>
+</tr>
+<tr>
+<td><code>swietlowka.png</code></td>
+<td>compact fluorescent energy-saving bulb (spiral tube)</td>
+</tr>
+<tr>
+<td><code>laptop.png</code></td>
+<td>old open laptop with a dusty keyboard</td>
+</tr>
+<tr>
+<td><code>ladowarka.png</code></td>
+<td>phone charger with a tangled cable</td>
+</tr>
+<tr>
+<td><code>powerbank.png</code></td>
+<td>small rectangular power bank</td>
+</tr>
+<tr>
+<td><code>zarowka_led.png</code></td>
+<td>LED light bulb with a white plastic base</td>
+</tr>
+<tr>
+<td><code>sluchawki.png</code></td>
+<td>wireless earbuds in an open charging case</td>
+</tr>
+<tr>
+<td><code>pilot.png</code></td>
+<td>TV remote control</td>
+</tr>
+<tr>
+<td><code>tablet.png</code></td>
+<td>old tablet with a scratched screen</td>
+</tr>
+</tbody></table>
+<p><strong>Elektroodpady (priorytet 2):</strong> <code>myszka.png</code> (computer mouse with cable), <code>suszarka.png</code> (hair dryer), <code>toster.png</code> (two-slot toaster), <code>czajnik.png</code> (electric kettle), <code>konsola.png</code> (old handheld game console, generic, not resembling any real brand), <code>smartwatch.png</code> (smartwatch with a rubber strap), <code>zabawka.png</code> (battery-powered toy robot), <code>kable.png</code> (bundle of old cables).</p>
+<p><strong>Zwykłe śmieci (bez znaku kosza):</strong> <code>butelka.png</code> (crushed plastic water bottle), <code>karton.png</code> (flattened cardboard box), <code>puszka.png</code> (crushed drink can, no brand), <code>skorka_banana.png</code> (banana peel), <code>ogryzek.png</code> (apple core), <code>sloik.png</code> (empty glass jar), <code>gazeta.png</code> (folded old newspaper, no readable text), <code>zarowka_tradycyjna.png</code> (classic incandescent light bulb with a visible filament).</p>
+<blockquote>
+<p>Uwaga merytoryczna: tradycyjna żarówka z drucikiem i LED muszą się wyraźnie różnić wyglądem, bo gracz ma je rozróżnić.</p>
+</blockquote>
+<h2>Surowce (<code>assets/img/materials/</code>), białe tło zostaje</h2>
+<p>Szablon: <code>A game resource icon: [OPIS], chunky and shiny, like a collectible in a mobile game. [BLOK STYLU]</code></p>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>[OPIS]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>copper.png</code></td>
+<td>coiled copper wire, warm orange metal</td>
+</tr>
+<tr>
+<td><code>gold.png</code></td>
+<td>small gold nugget with a few tiny gold flakes</td>
+</tr>
+<tr>
+<td><code>lithium.png</code></td>
+<td>silvery-white lithium metal chunk with a faint blue glow</td>
+</tr>
+<tr>
+<td><code>cobalt.png</code></td>
+<td>deep blue cobalt crystal chunk</td>
+</tr>
+<tr>
+<td><code>glass.png</code></td>
+<td>clean pieces of light-blue glass</td>
+</tr>
+<tr>
+<td><code>plastic.png</code></td>
+<td>pile of white and colorful plastic pellets</td>
+</tr>
+<tr>
+<td><code>battery.png</code></td>
+<td>small lithium-ion phone battery pack with a yellow warning stripe</td>
+</tr>
+</tbody></table>
+<h2>Produkty z odzysku (<code>assets/img/products/</code>), białe tło zostaje</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Prompt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wiring.png</code></td>
+<td><code>New coiled electrical cables and a wall socket. [BLOK STYLU]</code></td>
+</tr>
+<tr>
+<td><code>electronics.png</code></td>
+<td><code>A new shiny circuit board with chips. [BLOK STYLU]</code></td>
+</tr>
+<tr>
+<td><code>casings.png</code></td>
+<td><code>New colorful plastic device casings stacked together. [BLOK STYLU]</code></td>
+</tr>
+<tr>
+<td><code>furniture.png</code></td>
+<td><code>A modern garden chair made of recycled plastic. [BLOK STYLU]</code></td>
+</tr>
+<tr>
+<td><code>reuse.png</code></td>
+<td><code>A refurbished smartphone with a green check mark sticker, looking like new. [BLOK STYLU]</code></td>
+</tr>
+</tbody></table>
+<h2>Ekran startowy (opcjonalnie)</h2>
+<pre><code>Wide 16:9 game title illustration (no text): a cheerful green electric bus racing an orange garbage truck through a colorful flat-style city street
+at sunrise, old phones, batteries and cables glowing softly in an open wheelie bin in the foreground, recycling-themed details, lots of empty sky at the top for a title.
+Style: flat 2D vector, bold outlines, bright colors, mobile-game look. No text, no letters.
+</code></pre>
+<p>Plik: <code>assets/img/start-bg.png</code>. Przekażcie go osobie od ekranów, która podepnie go jako tło startu.</p>
+<hr>
+<h3>Gdy Gemini coś psuje</h3>
+<ul>
+<li><strong>Pojawia się tekst:</strong> dopiszcie na początku <em>„Absolutely no text or letters anywhere.”</em></li>
+<li><strong>Inny styl:</strong> dołączcie znowu <code>wzorzec.png</code> i napiszcie <em>„Redraw the [object] in exactly the same style as the attached image.”</em></li>
+<li><strong>Widok z boku zamiast z góry (pojazdy):</strong> dopiszcie <em>„strictly top-down bird&#39;s-eye view, we see only the roof”</em>.</li>
+</ul>
+</article>
+    <div class="pager">
+      <a href="laczenie.html">← 5. Łączenie, testy, prezentacja</a>
+      <a href="teksty.html">Teksty – Bielik →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Grafiki w Gemini – prompty\n\n**Najlepiej zrobić to przed hackathonem**, jeśli regulamin pozwala. W trakcie generowanie i poprawki zjedzą co najmniej godzinę. Gra działa bez grafik (pokazuje emoji), więc grafiki to dodatek, nie blokada.\n\n## Zasady, żeby wszystko pasowało do siebie\n1. **Najpierw obraz wzorcowy** (prompt 0). Potem do **każdego** kolejnego promptu dołączajcie go jako załącznik i dopisujcie: *„Match the style of the attached reference image exactly.”*\n2. Prompty są po angielsku, bo modele obrazów lepiej je rozumieją. **Zawsze** dopisujcie „no text, no letters”: polskie napisy na obrazkach wychodzą z błędami, a teksty i tak robimy w HTML.\n3. **Jeden obiekt na obraz**, wyśrodkowany, na **czystym białym tle**. Przedmioty w grze leżą na białych kartach, więc nie trzeba ich wycinać.\n4. Wycięcie tła jest potrzebne tylko dla busa, śmieciarki, kosza, budynków i postaci (bo leżą na mapie). Użyjcie remove.bg albo Photopea (*Select → Remove background*) i zapiszcie jako PNG.\n5. Nazwy plików **dokładnie** jak w tabelach poniżej (małe litery, bez polskich znaków). Wrzucajcie do folderów z `CLAUDE.md`.\n6. Rozmiar wystarczy około 512 px. Gemini daje większe obrazy, co nie przeszkadza, ale można je zmniejszyć np. w squoosh.app.\n\n---\n\n## Blok stylu (dołączajcie na końcu każdego promptu)\n```\nStyle: flat 2D vector game asset, bold dark outlines (3–4 px), soft cel shading with one highlight, rounded friendly shapes,\nbright saturated colors, slightly chunky proportions, clean and readable at small size, mobile-game look, consistent lighting from top-left.\nBackground: plain pure white (#FFFFFF), object centered with generous margin, no shadow on the ground unless specified.\nNo text, no letters, no numbers, no logos, no watermark.\n```\n\n---\n\n## Prompt 0 – obraz wzorcowy\n```\nCreate a style reference sheet for a cheerful educational browser game about rescuing electronic waste in a city.\nShow on one white canvas, evenly spaced: a small electric city bus in green and turquoise (top-down view, facing right),\nan orange garbage truck (top-down view, facing right), a grey wheelie bin with open lid, an old smartphone with a cracked screen,\na AA battery, and a compact fluorescent light bulb.\n[BLOK STYLU]\n```\nWybierzcie najlepszy wynik i zapiszcie go jako `wzorzec.png`. Ten plik dołączacie do wszystkich kolejnych promptów.\n\n---\n\n## Miasto (`assets/img/city/`), wyciąć tło\n\n| Plik | Prompt (+ wzorzec + blok stylu) |\n|---|---|\n| `bus.png` | `A small modern electric city bus, green and turquoise body with a lightning-bolt shape on the roof, roof solar panel, strictly top-down view, facing right, fits in a square.` |\n| `truck.png` | `A municipal garbage truck, orange and white, strictly top-down view, facing right, friendly not menacing, fits in a square.` |\n| `bin.png` | `A grey wheelie bin for mixed waste, top-down three-quarter view, lid slightly open with a plastic bottle and a cardboard box peeking out.` |\n| `pszok.png` | `A small recycling center building with a green roof, recycling arrows shape on the roof, a sorting conveyor visible through a big door, top-down three-quarter view.` |\n| `school.png` | `A small school building with a green collection box for old electronics next to the entrance, top-down three-quarter view.` |\n| `shop.png` | `A small electronics shop building with a big window showing phones and laptops and a green collection box at the door, top-down three-quarter view.` |\n\n## Postać Volta (`assets/img/characters/`), wyciąć tło\n```\nA friendly small robot assistant named Volta that lives in the dashboard of an electric bus: rounded rectangular head with a screen face,\ntwo big expressive LED eyes, a small antenna with a green spark, turquoise and white body, waist-up portrait, looking at the viewer.\nExpression: [neutral, slight smile | very happy, eyes as arcs, small sparkles | worried, eyebrows raised, sweat drop].\n[BLOK STYLU]\n```\nPliki: `volta.png` (neutral), `volta-happy.png`, `volta-worried.png`. Robiąc 2. i 3. wersję, dołączcie też pierwszą Voltę, żeby wyglądała tak samo.\n\n## Przedmioty (`assets/img/items/`), białe tło zostaje\nSzablon: `A single [OPIS], slightly worn and used, isolated object, three-quarter view. [BLOK STYLU]`\n\n**Elektroodpady (priorytet 1, kolejność ważności):**\n\n| Plik | [OPIS] |\n|---|---|\n| `smartfon.png` | old smartphone with a cracked screen |\n| `bateria.png` | two AA batteries |\n| `swietlowka.png` | compact fluorescent energy-saving bulb (spiral tube) |\n| `laptop.png` | old open laptop with a dusty keyboard |\n| `ladowarka.png` | phone charger with a tangled cable |\n| `powerbank.png` | small rectangular power bank |\n| `zarowka_led.png` | LED light bulb with a white plastic base |\n| `sluchawki.png` | wireless earbuds in an open charging case |\n| `pilot.png` | TV remote control |\n| `tablet.png` | old tablet with a scratched screen |\n\n**Elektroodpady (priorytet 2):** `myszka.png` (computer mouse with cable), `suszarka.png` (hair dryer), `toster.png` (two-slot toaster), `czajnik.png` (electric kettle), `konsola.png` (old handheld game console, generic, not resembling any real brand), `smartwatch.png` (smartwatch with a rubber strap), `zabawka.png` (battery-powered toy robot), `kable.png` (bundle of old cables).\n\n**Zwykłe śmieci (bez znaku kosza):** `butelka.png` (crushed plastic water bottle), `karton.png` (flattened cardboard box), `puszka.png` (crushed drink can, no brand), `skorka_banana.png` (banana peel), `ogryzek.png` (apple core), `sloik.png` (empty glass jar), `gazeta.png` (folded old newspaper, no readable text), `zarowka_tradycyjna.png` (classic incandescent light bulb with a visible filament).\n\n> Uwaga merytoryczna: tradycyjna żarówka z drucikiem i LED muszą się wyraźnie różnić wyglądem, bo gracz ma je rozróżnić.\n\n## Surowce (`assets/img/materials/`), białe tło zostaje\nSzablon: `A game resource icon: [OPIS], chunky and shiny, like a collectible in a mobile game. [BLOK STYLU]`\n\n| Plik | [OPIS] |\n|---|---|\n| `copper.png` | coiled copper wire, warm orange metal |\n| `gold.png` | small gold nugget with a few tiny gold flakes |\n| `lithium.png` | silvery-white lithium metal chunk with a faint blue glow |\n| `cobalt.png` | deep blue cobalt crystal chunk |\n| `glass.png` | clean pieces of light-blue glass |\n| `plastic.png` | pile of white and colorful plastic pellets |\n| `battery.png` | small lithium-ion phone battery pack with a yellow warning stripe |\n\n## Produkty z odzysku (`assets/img/products/`), białe tło zostaje\n| Plik | Prompt |\n|---|---|\n| `wiring.png` | `New coiled electrical cables and a wall socket. [BLOK STYLU]` |\n| `electronics.png` | `A new shiny circuit board with chips. [BLOK STYLU]` |\n| `casings.png` | `New colorful plastic device casings stacked together. [BLOK STYLU]` |\n| `furniture.png` | `A modern garden chair made of recycled plastic. [BLOK STYLU]` |\n| `reuse.png` | `A refurbished smartphone with a green check mark sticker, looking like new. [BLOK STYLU]` |\n\n## Ekran startowy (opcjonalnie)\n```\nWide 16:9 game title illustration (no text): a cheerful green electric bus racing an orange garbage truck through a colorful flat-style city street\nat sunrise, old phones, batteries and cables glowing softly in an open wheelie bin in the foreground, recycling-themed details, lots of empty sky at the top for a title.\nStyle: flat 2D vector, bold outlines, bright colors, mobile-game look. No text, no letters.\n```\nPlik: `assets/img/start-bg.png`. Przekażcie go osobie od ekranów, która podepnie go jako tło startu.\n\n---\n\n### Gdy Gemini coś psuje\n- **Pojawia się tekst:** dopiszcie na początku *„Absolutely no text or letters anywhere.”*\n- **Inny styl:** dołączcie znowu `wzorzec.png` i napiszcie *„Redraw the [object] in exactly the same style as the attached image.”*\n- **Widok z boku zamiast z góry (pojazdy):** dopiszcie *„strictly top-down bird's-eye view, we see only the roof”*.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>
