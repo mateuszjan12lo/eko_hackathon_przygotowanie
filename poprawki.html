@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Poprawki po testach · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">🆕 Runda 2 – po testach</div><a href="poprawki.html" class="active">6. Poprawki po testach</a><a href="nowe-przedmioty.html" class="">Nowe przedmioty i nazwy plików</a><a href="propozycje.html" class="">7. Propozycje rozbudowy</a></div><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge bn">Runda 2</span>
+      <span class="file">zadania/06-poprawki.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="06-poprawki.md">⬇ Pobierz 06-poprawki.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 06 – Poprawki po testach (runda 2)</h1>
+<p>Zgłoszone problemy i kto je robi:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Kto</th>
+<th>Czas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Śmieciarka się nie obraca, jedzie za szybko i zbyt przewidywalnie (od świeżo napełnionego kosza do następnego)</td>
+<td>Osoba 1</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>„Zebrane surowce” w podsumowaniu sortowni zawsze pokazują „–”</td>
+<td>Osoba 2</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Więcej przedmiotów, obrazki z AI jako pliki <code>.svg</code></td>
+<td>Osoba 3</td>
+<td>30 min kodu + grafiki</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Miasto wygląda zbyt „ikonowo”</td>
+<td>Osoba 1</td>
+<td>45 min</td>
+</tr>
+</tbody></table>
+<p>Każdy prompt wklejacie do Claude Code <strong>na swojej gałęzi</strong>. Najpierw zawsze <code>git pull</code>. Prompty mówią Claude&#39;owi, żeby najpierw przeczytał kod i dopasował się do tego, jak jest faktycznie napisany, nawet jeśli różni się od <code>CLAUDE.md</code>.</p>
+<hr>
+<h2>1. Śmieciarka: obrót, prędkość, losowa trasa (Osoba 1)</h2>
+<p><strong>Co ma się zmienić:</strong></p>
+<ul>
+<li>obrazek śmieciarki obraca się zgodnie z kierunkiem jazdy (i bus też, jeśli jeszcze nie),</li>
+<li>śmieciarka jest wolniejsza na początku gry i przyspiesza z każdym dniem,</li>
+<li>nie jeździ już w stałej pętli ani prosto do świeżo napełnionego kosza: losuje cel, czasem robi objazd, zatrzymuje się przy opróżnianiu,</li>
+<li>dymek z sekundami ma tylko kosz, do którego śmieciarka <strong>właśnie jedzie</strong>. Gracz nie zna całej trasy, więc jest napięcie.</li>
+</ul>
+<pre><code>Przeczytaj CLAUDE.md, potem js/scenes/miasto.js, js/data/map.js i js/data/config.js.
+Najpierw opisz mi w 5 punktach, jak TERAZ działa ruch śmieciarki (wybór celu, prędkość, obrót obrazka). Potem pokaż plan zmian i poczekaj na OK.
+
+ZMIANY:
+A) Obrót pojazdów
+- Obrazek śmieciarki (i busa, jeśli też się nie obraca) obraca się w kierunku jazdy: prawo 0°, dół 90°, lewo 180°, góra -90°.
+- Trzymaj kąt narastająco i obracaj zawsze najkrótszą drogą (z 180° na -90° to +90°, nie -270°), żeby pojazd nie kręcił się w kółko.
+- transition: transform 0.2s. Pozycja i obrót w jednym transform: translate(...) rotate(...).
+- Jeśli obrazek jest widokiem Z BOKU (np. emoji 🚛), zamiast obrotu dla lewo/prawo użyj odbicia scaleX(-1), a dla góra/dół tylko lekkiego przechylenia (±10°). Dla obrazka z góry (top-down) – pełny obrót. Wybór zrób stałą TRUCK_SPRITE_VIEW = &#39;top&#39; | &#39;side&#39; na górze miasto.js.
+
+B) Prędkość (dodaj do CONFIG, jeśli nie ma)
+- TRUCK_TILE_SECONDS_BY_DAY: [0.85, 0.75, 0.65] – dzień 1 wyraźnie wolniej niż teraz, dzień 3 szybciej.
+- TRUCK_EMPTY_SECONDS: [1.5, 2.5] – losowy postój przy opróżnianiu kosza (animacja: śmieciarka lekko podskakuje, kosz miga).
+
+C) Losowa trasa – zamiast stałej pętli maszyna stanów: WYBIERZ_CEL → JEDŹ → OPRÓŻNIJ → (czasem OBJAZD) → WYBIERZ_CEL
+- WYBIERZ_CEL: losowanie ważone spośród koszy, które mają zawartość.
+  Waga = 1 + liczba przedmiotów w koszu. WYKLUCZ: kosz właśnie opróżniony oraz kosze napełnione mniej niż CONFIG.TRUCK_IGNORE_FRESH_SECONDS (12 s) temu.
+  Gdy żaden kosz się nie kwalifikuje – jedź na losowe pole drogi (patrol).
+- OBJAZD: z szansą CONFIG.TRUCK_DETOUR_CHANCE (0.3) przed kolejnym celem jedź najpierw na losowe skrzyżowanie.
+- Na skrzyżowaniu z szansą 10% zatrzymaj się na 0.6 s (&quot;przepuszcza pieszych&quot;).
+- Trasę do celu licz BFS-em po drogach przy każdym wyborze celu.
+- Napełnianie koszy: BIN_REFILL_SECONDS jako przedział [18, 35] zamiast stałej liczby.
+- Emituj on/emit &#39;truck:target&#39; {binId, eta} przy każdym nowym celu.
+
+D) Dymki nad koszami
+- Kosz-cel: pomarańczowy znacznik &quot;🚛 jedzie tu&quot; + sekundy do przyjazdu (czerwony i pulsujący &lt; 6 s).
+- Pozostałe kosze: tylko liczba elektroodpadów i pasek stanu, bez sekund.
+- Opcjonalnie: przerywana pomarańczowa linia (kilka kropek) od śmieciarki do celu.
+
+E) Volta: gdy śmieciarka wybierze kosz z 3+ elektroodpadami → emit(&#39;say&#39;, {text: &#39;Śmieciarka jedzie do kosza z dużą ilością sprzętu!&#39;, mood:&#39;worried&#39;}) – max raz na 20 s.
+
+Nie zmieniaj innych plików niż miasto.js, map.js i config.js. Po zmianie podaj, jak przetestować (?scena=miasto&amp;szybko=1) i na co patrzeć.
+</code></pre>
+<hr>
+<h2>2. „Zebrane surowce” nie działa (Osoba 2)</h2>
+<p>Na zrzucie ekranu było 3 naprawione, 0 rozłożonych i 3 w strefie niebezpiecznej. <strong>W tym akurat przypadku „–” jest poprawne</strong>, bo surowce powstają tylko z rozbiórki. Jeśli jednak po rozłożeniu sprzętu dalej jest „–”, to jest błąd. Prompt każe Claude&#39;owi znaleźć przyczynę, a przy okazji poprawić komunikat, żeby gracz rozumiał, co się stało.</p>
+<pre><code>Przeczytaj CLAUDE.md i js/scenes/sortownia.js. Problem: w podsumowaniu sortowni &quot;Zebrane surowce&quot; zawsze pokazuje &quot;–&quot;.
+
+1. ZNAJDŹ PRZYCZYNĘ, zanim cokolwiek zmienisz. Sprawdź po kolei i napisz mi, co znalazłeś:
+   - czy przy wrzuceniu żetonu do DOBREGO pojemnika zwiększa się licznik surowców tej sesji sortowni (lokalny) i state.materials,
+   - czy klucze się zgadzają (np. &#39;copper&#39; vs &#39;miedz&#39; vs nazwa wyświetlana),
+   - czy podsumowanie nie jest budowane PRZED zapisaniem ostatniego żetonu albo z kopii stanu z początku sesji,
+   - czy filtr &quot;pokaż tylko &gt; 0&quot; nie odrzuca wszystkiego (np. porównanie stringa z liczbą).
+2. Popraw przyczynę. Podsumowanie ma pokazywać surowce zebrane W TEJ wizycie w sortowni: chip z ikoną (materialImg) + nazwa + liczba, np. &quot;Miedź ×2&quot;.
+3. Gdy nic nie rozłożono: zamiast &quot;–&quot; pokaż zdanie &quot;Nic nie rozłożono – surowce odzyskasz, rozkładając zepsuty sprzęt.&quot;
+   oraz osobny wiersz &quot;♻️ 3 urządzenia wracają do użytku&quot; (liczba naprawionych), żeby naprawa też była nagrodzona.
+4. Baterie wyjęte przy rozbiórce wliczaj do &quot;do strefy niebezpiecznej&quot;.
+5. Sprawdź, że te same liczby trafiają do dayStats i do ekranu końca dnia.
+
+Test (?scena=sortownia): rozłóż smartfon → w podsumowaniu musi być Miedź, Złoto, Lit, Kobalt, Szkło, Plastik po ×1 i +1 do strefy niebezpiecznej (bateria).
+Pokaż mi diff i opisz przyczynę jednym zdaniem.
+</code></pre>
+<hr>
+<h2>3. Więcej przedmiotów + obrazki jako pliki (Osoba 3)</h2>
+<p>Pełna lista nowych przedmiotów z nazwami plików, gotowym kodem do <code>items.js</code> i promptami do Gemini i Bielika jest na osobnej stronie: <strong>„Nowe przedmioty i nazwy plików”</strong> (<code>prompty/nowe-przedmioty.md</code>).</p>
+<p>Zasada nazw: <strong><code>assets/img/items/&lt;id&gt;.svg</code></strong>, czyli małe litery, bez polskich znaków, podkreślnik zamiast spacji. Przykłady: <code>pendrive.svg</code>, <code>lampki_choinkowe.svg</code>, <code>karton_po_mleku.svg</code>.</p>
+<p>Ważne: generatory obrazków (Gemini) dają <strong>PNG</strong>, a nie SVG. Macie dwie drogi:</p>
+<ul>
+<li>zostać przy PNG (szybciej): w <code>config.js</code> ustawiacie <code>IMG_EXT: &#39;png&#39;</code>,</li>
+<li>zamienić PNG na SVG (wektoryzacja, np. vectorizer.ai, albo Inkscape → <em>Ścieżka → Wektoryzuj bitmapę</em>): <code>IMG_EXT: &#39;svg&#39;</code>.</li>
+</ul>
+<p>Gra obsłuży oba formaty, bo prompt niżej dodaje próbę <code>.svg</code>, potem <code>.png</code>, a na końcu emoji.</p>
+<pre><code>Przeczytaj CLAUDE.md, js/core/assets.js i js/data/items.js.
+1. W CONFIG dodaj IMG_EXT: &#39;svg&#39;. W assets.js zmień itemImg/materialImg/productImg tak, żeby próbowały kolejno:
+   ścieżki z pola def.img (jeśli jest) → assets/img/items/&lt;id&gt;.&lt;IMG_EXT&gt; → ta sama nazwa z drugim rozszerzeniem (svg↔png) → emoji. Bez błędów w konsoli przy braku pliku.
+2. Dopisz do ITEMS nowe przedmioty z pliku prompty/nowe-przedmioty.md (sekcja &quot;Kod do items.js&quot;) – wklejam go niżej.
+   Sprawdź, że id są unikalne, a materials i products używają tylko istniejących kluczy.
+3. Dodaj do js/data/items.js funkcję listMissingImages() (tylko do testów): w konsoli wypisuje, których plików brakuje.
+4. Losowanie koszy: zwykłe śmieci i elektroodpady losuj z CAŁEJ listy, ale z wagą &quot;rarity&quot; (common 3, rare 1), jeśli pole istnieje.
+
+[WKLEJ TU KOD Z prompty/nowe-przedmioty.md]
+</code></pre>
+<hr>
+<h2>4. Ładniejsze miasto, mniej „ikonowe” (Osoba 1)</h2>
+<p>Cel: mapa ma wyglądać jak kawałek prawdziwego osiedla widziany z drona, a nie jak plansza z ikon. Wszystko da się zrobić w samym CSS, bez nowych bibliotek.</p>
+<pre><code>Przeczytaj CLAUDE.md, js/scenes/miasto.js i css/miasto.css. Użyj skilla frontend-design, jeśli jest.
+Zadanie: rozbuduj WYGLĄD miasta. NIE zmieniaj logiki ruchu, kolizji ani kontraktu. Zrób to w krokach, po każdym pokaż efekt:
+
+KROK A – drogi
+- chodniki: jasnoszary pas (ok. 6–8 px) wzdłuż każdej krawędzi drogi, z ciemniejszą linią krawężnika,
+- przejścia dla pieszych (białe pasy) przy skrzyżowaniach przy szkole i sklepie,
+- przerywana linia środkowa tylko na prostych odcinkach, skrzyżowania bez linii,
+- delikatna faktura asfaltu (repeating-linear-gradient z bardzo małym kontrastem).
+
+KROK B – zieleń i detale
+- trawa z subtelną fakturą (repeating-radial-gradient drobnych kropek),
+- drzewa: dwa odcienie korony + miękki cień pod spodem (box-shadow przesunięty w prawo-dół),
+- mały park: staw (niebieska elipsa z jaśniejszym brzegiem), 2 ławki, alejka,
+- latarnie przy drogach (mała kropka + cień), kilka zaparkowanych samochodów (prostokąty w różnych kolorach z szybą).
+
+KROK C – budynki
+- różne rozmiary i kolory dachów; na dachach detale: kalenica (linia przez środek), komin, klimatyzator, panele fotowoltaiczne na niektórych,
+- każdy budynek ma cień (przesunięty o kilka px), żeby był &quot;wyższy&quot; od ulicy,
+- PSZOK: ogrodzony plac z kolorowymi kontenerami (żółty, niebieski, zielony, szary) i bramą wjazdową,
+- szkoła: boisko obok (zielony prostokąt z białymi liniami), punkt zbierania jako zielona skrzynka przy wejściu,
+- sklep RTV: markiza w paski nad wejściem.
+- Zablokowane punkty (szkoła, sklep przed zakupem): szare z kłódką, ale nadal jako budynki, nie jako puste pola.
+
+KROK D – życie i pora dnia
+- pojazdy mają miękki cień pod spodem,
+- nakładka pory dnia: w ostatnich 30% czasu dnia miasto lekko ciemnieje (pomarańczowo-granatowy overlay z rosnącą opacity), latarnie zaczynają świecić (żółta poświata),
+- opcjonalnie: 2–3 ludziki (kropki) spacerujące po chodniku tam i z powrotem.
+
+Wydajność: max ~300 elementów na mapie, animacje tylko transform/opacity. Po każdym kroku: ?scena=miasto i zrzut ekranu (Playwright, jeśli jest).
+</code></pre>
+<p><strong>Alternatywa:</strong> gotowe kafelki miejskie Kenney <em>RPG Urban Kit</em> (CC0) zamiast rysowania w CSS. Wygląda bardziej jak gra, ale zmienia styl na pixel art i zajmuje więcej czasu. Polecam wersję CSS.</p>
+</article>
+    <div class="pager">
+      <a href="index.html">← Start i plan dnia</a>
+      <a href="nowe-przedmioty.html">Nowe przedmioty i nazwy plików →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 06 – Poprawki po testach (runda 2)\n\nZgłoszone problemy i kto je robi:\n\n| # | Problem | Kto | Czas |\n|---|---|---|---|\n| 1 | Śmieciarka się nie obraca, jedzie za szybko i zbyt przewidywalnie (od świeżo napełnionego kosza do następnego) | Osoba 1 | 40 min |\n| 2 | „Zebrane surowce” w podsumowaniu sortowni zawsze pokazują „–” | Osoba 2 | 20 min |\n| 3 | Więcej przedmiotów, obrazki z AI jako pliki `.svg` | Osoba 3 | 30 min kodu + grafiki |\n| 4 | Miasto wygląda zbyt „ikonowo” | Osoba 1 | 45 min |\n\nKażdy prompt wklejacie do Claude Code **na swojej gałęzi**. Najpierw zawsze `git pull`. Prompty mówią Claude'owi, żeby najpierw przeczytał kod i dopasował się do tego, jak jest faktycznie napisany, nawet jeśli różni się od `CLAUDE.md`.\n\n---\n\n## 1. Śmieciarka: obrót, prędkość, losowa trasa (Osoba 1)\n\n**Co ma się zmienić:**\n- obrazek śmieciarki obraca się zgodnie z kierunkiem jazdy (i bus też, jeśli jeszcze nie),\n- śmieciarka jest wolniejsza na początku gry i przyspiesza z każdym dniem,\n- nie jeździ już w stałej pętli ani prosto do świeżo napełnionego kosza: losuje cel, czasem robi objazd, zatrzymuje się przy opróżnianiu,\n- dymek z sekundami ma tylko kosz, do którego śmieciarka **właśnie jedzie**. Gracz nie zna całej trasy, więc jest napięcie.\n\n```\nPrzeczytaj CLAUDE.md, potem js/scenes/miasto.js, js/data/map.js i js/data/config.js.\nNajpierw opisz mi w 5 punktach, jak TERAZ działa ruch śmieciarki (wybór celu, prędkość, obrót obrazka). Potem pokaż plan zmian i poczekaj na OK.\n\nZMIANY:\nA) Obrót pojazdów\n- Obrazek śmieciarki (i busa, jeśli też się nie obraca) obraca się w kierunku jazdy: prawo 0°, dół 90°, lewo 180°, góra -90°.\n- Trzymaj kąt narastająco i obracaj zawsze najkrótszą drogą (z 180° na -90° to +90°, nie -270°), żeby pojazd nie kręcił się w kółko.\n- transition: transform 0.2s. Pozycja i obrót w jednym transform: translate(...) rotate(...).\n- Jeśli obrazek jest widokiem Z BOKU (np. emoji 🚛), zamiast obrotu dla lewo/prawo użyj odbicia scaleX(-1), a dla góra/dół tylko lekkiego przechylenia (±10°). Dla obrazka z góry (top-down) – pełny obrót. Wybór zrób stałą TRUCK_SPRITE_VIEW = 'top' | 'side' na górze miasto.js.\n\nB) Prędkość (dodaj do CONFIG, jeśli nie ma)\n- TRUCK_TILE_SECONDS_BY_DAY: [0.85, 0.75, 0.65] – dzień 1 wyraźnie wolniej niż teraz, dzień 3 szybciej.\n- TRUCK_EMPTY_SECONDS: [1.5, 2.5] – losowy postój przy opróżnianiu kosza (animacja: śmieciarka lekko podskakuje, kosz miga).\n\nC) Losowa trasa – zamiast stałej pętli maszyna stanów: WYBIERZ_CEL → JEDŹ → OPRÓŻNIJ → (czasem OBJAZD) → WYBIERZ_CEL\n- WYBIERZ_CEL: losowanie ważone spośród koszy, które mają zawartość.\n  Waga = 1 + liczba przedmiotów w koszu. WYKLUCZ: kosz właśnie opróżniony oraz kosze napełnione mniej niż CONFIG.TRUCK_IGNORE_FRESH_SECONDS (12 s) temu.\n  Gdy żaden kosz się nie kwalifikuje – jedź na losowe pole drogi (patrol).\n- OBJAZD: z szansą CONFIG.TRUCK_DETOUR_CHANCE (0.3) przed kolejnym celem jedź najpierw na losowe skrzyżowanie.\n- Na skrzyżowaniu z szansą 10% zatrzymaj się na 0.6 s (\"przepuszcza pieszych\").\n- Trasę do celu licz BFS-em po drogach przy każdym wyborze celu.\n- Napełnianie koszy: BIN_REFILL_SECONDS jako przedział [18, 35] zamiast stałej liczby.\n- Emituj on/emit 'truck:target' {binId, eta} przy każdym nowym celu.\n\nD) Dymki nad koszami\n- Kosz-cel: pomarańczowy znacznik \"🚛 jedzie tu\" + sekundy do przyjazdu (czerwony i pulsujący < 6 s).\n- Pozostałe kosze: tylko liczba elektroodpadów i pasek stanu, bez sekund.\n- Opcjonalnie: przerywana pomarańczowa linia (kilka kropek) od śmieciarki do celu.\n\nE) Volta: gdy śmieciarka wybierze kosz z 3+ elektroodpadami → emit('say', {text: 'Śmieciarka jedzie do kosza z dużą ilością sprzętu!', mood:'worried'}) – max raz na 20 s.\n\nNie zmieniaj innych plików niż miasto.js, map.js i config.js. Po zmianie podaj, jak przetestować (?scena=miasto&szybko=1) i na co patrzeć.\n```\n\n---\n\n## 2. „Zebrane surowce” nie działa (Osoba 2)\n\nNa zrzucie ekranu było 3 naprawione, 0 rozłożonych i 3 w strefie niebezpiecznej. **W tym akurat przypadku „–” jest poprawne**, bo surowce powstają tylko z rozbiórki. Jeśli jednak po rozłożeniu sprzętu dalej jest „–”, to jest błąd. Prompt każe Claude'owi znaleźć przyczynę, a przy okazji poprawić komunikat, żeby gracz rozumiał, co się stało.\n\n```\nPrzeczytaj CLAUDE.md i js/scenes/sortownia.js. Problem: w podsumowaniu sortowni \"Zebrane surowce\" zawsze pokazuje \"–\".\n\n1. ZNAJDŹ PRZYCZYNĘ, zanim cokolwiek zmienisz. Sprawdź po kolei i napisz mi, co znalazłeś:\n   - czy przy wrzuceniu żetonu do DOBREGO pojemnika zwiększa się licznik surowców tej sesji sortowni (lokalny) i state.materials,\n   - czy klucze się zgadzają (np. 'copper' vs 'miedz' vs nazwa wyświetlana),\n   - czy podsumowanie nie jest budowane PRZED zapisaniem ostatniego żetonu albo z kopii stanu z początku sesji,\n   - czy filtr \"pokaż tylko > 0\" nie odrzuca wszystkiego (np. porównanie stringa z liczbą).\n2. Popraw przyczynę. Podsumowanie ma pokazywać surowce zebrane W TEJ wizycie w sortowni: chip z ikoną (materialImg) + nazwa + liczba, np. \"Miedź ×2\".\n3. Gdy nic nie rozłożono: zamiast \"–\" pokaż zdanie \"Nic nie rozłożono – surowce odzyskasz, rozkładając zepsuty sprzęt.\"\n   oraz osobny wiersz \"♻️ 3 urządzenia wracają do użytku\" (liczba naprawionych), żeby naprawa też była nagrodzona.\n4. Baterie wyjęte przy rozbiórce wliczaj do \"do strefy niebezpiecznej\".\n5. Sprawdź, że te same liczby trafiają do dayStats i do ekranu końca dnia.\n\nTest (?scena=sortownia): rozłóż smartfon → w podsumowaniu musi być Miedź, Złoto, Lit, Kobalt, Szkło, Plastik po ×1 i +1 do strefy niebezpiecznej (bateria).\nPokaż mi diff i opisz przyczynę jednym zdaniem.\n```\n\n---\n\n## 3. Więcej przedmiotów + obrazki jako pliki (Osoba 3)\n\nPełna lista nowych przedmiotów z nazwami plików, gotowym kodem do `items.js` i promptami do Gemini i Bielika jest na osobnej stronie: **„Nowe przedmioty i nazwy plików”** (`prompty/nowe-przedmioty.md`).\n\nZasada nazw: **`assets/img/items/<id>.svg`**, czyli małe litery, bez polskich znaków, podkreślnik zamiast spacji. Przykłady: `pendrive.svg`, `lampki_choinkowe.svg`, `karton_po_mleku.svg`.\n\nWażne: generatory obrazków (Gemini) dają **PNG**, a nie SVG. Macie dwie drogi:\n- zostać przy PNG (szybciej): w `config.js` ustawiacie `IMG_EXT: 'png'`,\n- zamienić PNG na SVG (wektoryzacja, np. vectorizer.ai, albo Inkscape → *Ścieżka → Wektoryzuj bitmapę*): `IMG_EXT: 'svg'`.\n\nGra obsłuży oba formaty, bo prompt niżej dodaje próbę `.svg`, potem `.png`, a na końcu emoji.\n\n```\nPrzeczytaj CLAUDE.md, js/core/assets.js i js/data/items.js.\n1. W CONFIG dodaj IMG_EXT: 'svg'. W assets.js zmień itemImg/materialImg/productImg tak, żeby próbowały kolejno:\n   ścieżki z pola def.img (jeśli jest) → assets/img/items/<id>.<IMG_EXT> → ta sama nazwa z drugim rozszerzeniem (svg↔png) → emoji. Bez błędów w konsoli przy braku pliku.\n2. Dopisz do ITEMS nowe przedmioty z pliku prompty/nowe-przedmioty.md (sekcja \"Kod do items.js\") – wklejam go niżej.\n   Sprawdź, że id są unikalne, a materials i products używają tylko istniejących kluczy.\n3. Dodaj do js/data/items.js funkcję listMissingImages() (tylko do testów): w konsoli wypisuje, których plików brakuje.\n4. Losowanie koszy: zwykłe śmieci i elektroodpady losuj z CAŁEJ listy, ale z wagą \"rarity\" (common 3, rare 1), jeśli pole istnieje.\n\n[WKLEJ TU KOD Z prompty/nowe-przedmioty.md]\n```\n\n---\n\n## 4. Ładniejsze miasto, mniej „ikonowe” (Osoba 1)\n\nCel: mapa ma wyglądać jak kawałek prawdziwego osiedla widziany z drona, a nie jak plansza z ikon. Wszystko da się zrobić w samym CSS, bez nowych bibliotek.\n\n```\nPrzeczytaj CLAUDE.md, js/scenes/miasto.js i css/miasto.css. Użyj skilla frontend-design, jeśli jest.\nZadanie: rozbuduj WYGLĄD miasta. NIE zmieniaj logiki ruchu, kolizji ani kontraktu. Zrób to w krokach, po każdym pokaż efekt:\n\nKROK A – drogi\n- chodniki: jasnoszary pas (ok. 6–8 px) wzdłuż każdej krawędzi drogi, z ciemniejszą linią krawężnika,\n- przejścia dla pieszych (białe pasy) przy skrzyżowaniach przy szkole i sklepie,\n- przerywana linia środkowa tylko na prostych odcinkach, skrzyżowania bez linii,\n- delikatna faktura asfaltu (repeating-linear-gradient z bardzo małym kontrastem).\n\nKROK B – zieleń i detale\n- trawa z subtelną fakturą (repeating-radial-gradient drobnych kropek),\n- drzewa: dwa odcienie korony + miękki cień pod spodem (box-shadow przesunięty w prawo-dół),\n- mały park: staw (niebieska elipsa z jaśniejszym brzegiem), 2 ławki, alejka,\n- latarnie przy drogach (mała kropka + cień), kilka zaparkowanych samochodów (prostokąty w różnych kolorach z szybą).\n\nKROK C – budynki\n- różne rozmiary i kolory dachów; na dachach detale: kalenica (linia przez środek), komin, klimatyzator, panele fotowoltaiczne na niektórych,\n- każdy budynek ma cień (przesunięty o kilka px), żeby był \"wyższy\" od ulicy,\n- PSZOK: ogrodzony plac z kolorowymi kontenerami (żółty, niebieski, zielony, szary) i bramą wjazdową,\n- szkoła: boisko obok (zielony prostokąt z białymi liniami), punkt zbierania jako zielona skrzynka przy wejściu,\n- sklep RTV: markiza w paski nad wejściem.\n- Zablokowane punkty (szkoła, sklep przed zakupem): szare z kłódką, ale nadal jako budynki, nie jako puste pola.\n\nKROK D – życie i pora dnia\n- pojazdy mają miękki cień pod spodem,\n- nakładka pory dnia: w ostatnich 30% czasu dnia miasto lekko ciemnieje (pomarańczowo-granatowy overlay z rosnącą opacity), latarnie zaczynają świecić (żółta poświata),\n- opcjonalnie: 2–3 ludziki (kropki) spacerujące po chodniku tam i z powrotem.\n\nWydajność: max ~300 elementów na mapie, animacje tylko transform/opacity. Po każdym kroku: ?scena=miasto i zrzut ekranu (Playwright, jeśli jest).\n```\n\n**Alternatywa:** gotowe kafelki miejskie Kenney *RPG Urban Kit* (CC0) zamiast rysowania w CSS. Wygląda bardziej jak gra, ale zmienia styl na pixel art i zajmuje więcej czasu. Polecam wersję CSS.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

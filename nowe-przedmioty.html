@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nowe przedmioty i nazwy plików · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">🆕 Runda 2 – po testach</div><a href="poprawki.html" class="">6. Poprawki po testach</a><a href="nowe-przedmioty.html" class="active">Nowe przedmioty i nazwy plików</a><a href="propozycje.html" class="">7. Propozycje rozbudowy</a></div><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge bn">Runda 2 · Osoba 3</span>
+      <span class="file">prompty/nowe-przedmioty.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="nowe-przedmioty.md">⬇ Pobierz nowe-przedmioty.md</button>
+    </div>
+    <article class="md"><h1>Nowe przedmioty i nazwy plików (runda 2)</h1>
+<p><strong>Dla:</strong> Osoba 3. Kod wkleja Claude Code (prompt nr 3 na stronie „Poprawki po testach”), grafiki robicie w Gemini, a ciekawostki w Bieliku.</p>
+<h2>Zasady nazw plików</h2>
+<ul>
+<li>Folder: <strong><code>assets/img/items/</code></strong></li>
+<li>Nazwa: <strong><code>&lt;id&gt;.svg</code></strong>, czyli dokładnie <code>id</code> z tabeli: małe litery, bez polskich znaków, podkreślnik zamiast spacji.</li>
+<li>PNG też zadziała (<code>&lt;id&gt;.png</code>), bo gra próbuje najpierw <code>.svg</code>, potem <code>.png</code>, a na końcu pokazuje emoji.</li>
+<li>Jeden przedmiot = jeden plik, wyśrodkowany, z marginesem, na <strong>białym albo przezroczystym tle</strong>.</li>
+</ul>
+<p>Razem ze starymi przedmiotami gra będzie miała <strong>60</strong> przedmiotów: 39 elektroodpadów (w tym 6 niebezpiecznych) i 21 zwykłych śmieci.</p>
+<hr>
+<h2>Elektroodpady (21 nowych)</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Nazwa w grze</th>
+<th align="center">Dane</th>
+<th align="center">Bateria w środku</th>
+<th align="center">Niebezp.</th>
+<th align="center">Naprawa</th>
+<th>Rzadkość</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pendrive.svg</code></td>
+<td>Pendrive</td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>dysk_zewnetrzny.svg</code></td>
+<td>Dysk zewnętrzny</td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>aparat_cyfrowy.svg</code></td>
+<td>Aparat cyfrowy</td>
+<td align="center">✔</td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>czytnik_ebookow.svg</code></td>
+<td>Czytnik e-booków</td>
+<td align="center">✔</td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>router.svg</code></td>
+<td>Router Wi-Fi</td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>pad_do_gier.svg</code></td>
+<td>Pad do gier</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>klawiatura.svg</code></td>
+<td>Klawiatura</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>glosnik_bluetooth.svg</code></td>
+<td>Głośnik Bluetooth</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>lampka_biurkowa.svg</code></td>
+<td>Lampka biurkowa</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>lampki_choinkowe.svg</code></td>
+<td>Lampki choinkowe</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✘</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>golarka.svg</code></td>
+<td>Golarka elektryczna</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>szczoteczka_elektryczna.svg</code></td>
+<td>Szczoteczka elektryczna</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✘</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>budzik.svg</code></td>
+<td>Budzik</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>kalkulator.svg</code></td>
+<td>Kalkulator</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>latarka.svg</code></td>
+<td>Latarka</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>kabel_hdmi.svg</code></td>
+<td>Kabel HDMI</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✘</td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>mikser.svg</code></td>
+<td>Mikser ręczny</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>radio.svg</code></td>
+<td>Radio</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>bateria_guzikowa.svg</code></td>
+<td>Bateria guzikowa</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td>częsty</td>
+</tr>
+<tr>
+<td><code>spuchnieta_bateria.svg</code></td>
+<td>Spuchnięta bateria</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td>rzadki</td>
+</tr>
+<tr>
+<td><code>swietlowka_liniowa.svg</code></td>
+<td>Świetlówka liniowa</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✔</td>
+<td align="center"></td>
+<td>rzadki</td>
+</tr>
+</tbody></table>
+<h2>Zwykłe śmieci (13 nowych, mają zostać w koszu)</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Nazwa w grze</th>
+<th>Dokąd naprawdę</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>zarowka_halogenowa.svg</code></td>
+<td>Żarówka halogenowa</td>
+<td>zmieszane (pułapka: wygląda jak elektroodpad)</td>
+</tr>
+<tr>
+<td><code>kubek_po_kawie.svg</code></td>
+<td>Kubek po kawie</td>
+<td>zmieszane</td>
+</tr>
+<tr>
+<td><code>pudelko_po_pizzy.svg</code></td>
+<td>Tłusty karton po pizzy</td>
+<td>zmieszane</td>
+</tr>
+<tr>
+<td><code>reklamowka.svg</code></td>
+<td>Reklamówka</td>
+<td>żółty – metale i tworzywa</td>
+</tr>
+<tr>
+<td><code>butelka_szklana.svg</code></td>
+<td>Szklana butelka</td>
+<td>zielony – szkło</td>
+</tr>
+<tr>
+<td><code>karton_po_mleku.svg</code></td>
+<td>Karton po mleku</td>
+<td>żółty</td>
+</tr>
+<tr>
+<td><code>opakowanie_po_chipsach.svg</code></td>
+<td>Opakowanie po chipsach</td>
+<td>żółty</td>
+</tr>
+<tr>
+<td><code>puszka_po_konserwie.svg</code></td>
+<td>Puszka po konserwie</td>
+<td>żółty</td>
+</tr>
+<tr>
+<td><code>chusteczki.svg</code></td>
+<td>Zużyte chusteczki</td>
+<td>zmieszane</td>
+</tr>
+<tr>
+<td><code>skorupki_jajek.svg</code></td>
+<td>Skorupki jajek</td>
+<td>brązowy – bio</td>
+</tr>
+<tr>
+<td><code>zabawka_plastikowa.svg</code></td>
+<td>Plastikowa zabawka (bez baterii)</td>
+<td>zmieszane (pułapka: to nie elektroodpad)</td>
+</tr>
+<tr>
+<td><code>tacka_styropianowa.svg</code></td>
+<td>Tacka ze styropianu</td>
+<td>żółty</td>
+</tr>
+<tr>
+<td><code>folia_babelkowa.svg</code></td>
+<td>Folia bąbelkowa</td>
+<td>żółty</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Pułapki (halogen, zabawka bez baterii, zwykła żarówka) są najcenniejsze edukacyjnie, bo uczą, że nie każda „techniczna” rzecz to elektroodpad.</p>
+</blockquote>
+<hr>
+<h2>Kod do <code>items.js</code></h2>
+<p>Pola <code>name</code> i <code>desc</code> są wypełnione. Pole <code>fact</code> uzupełnia Bielik (prompt niżej) albo zostawiacie puste. Wklejacie przez Claude Code (prompt nr 3 na stronie „Poprawki po testach”).</p>
+<pre><code class="language-js">export const ITEMS_EWASTE_2 = [
+ { id:&#39;pendrive&#39;, emoji:&#39;💾&#39;, ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:false, weightKg:0.02, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;gold&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;], name:&#39;Pendrive&#39;, desc:&#39;Mały, ale pełen cudzych plików – najpierw kasujemy dane.&#39;, fact:&#39;&#39; },
+ { id:&#39;dysk_zewnetrzny&#39;, emoji:&#39;💽&#39;, ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:false, weightKg:0.25, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;gold&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;,&#39;casings&#39;], name:&#39;Dysk zewnętrzny&#39;, desc:&#39;Może mieć tysiące zdjęć – formatujemy go przed ponownym użyciem.&#39;, fact:&#39;&#39; },
+ { id:&#39;aparat_cyfrowy&#39;, emoji:&#39;📷&#39;, ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:true, weightKg:0.3, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;gold&#39;,&#39;lithium&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;,&#39;casings&#39;], name:&#39;Aparat cyfrowy&#39;, desc:&#39;Ma baterię i kartę pamięci ze zdjęciami.&#39;, fact:&#39;&#39; },
+ { id:&#39;czytnik_ebookow&#39;, emoji:&#39;📖&#39;, ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:true, weightKg:0.2, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;gold&#39;,&#39;lithium&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;], name:&#39;Czytnik e-booków&#39;, desc:&#39;Konto i biblioteka właściciela – trzeba je usunąć.&#39;, fact:&#39;&#39; },
+ { id:&#39;router&#39;, emoji:&#39;📶&#39;, ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:false, weightKg:0.4, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;gold&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;,&#39;wiring&#39;], name:&#39;Router Wi-Fi&#39;, desc:&#39;Pamięta hasło do domowej sieci – przywracamy ustawienia fabryczne.&#39;, fact:&#39;&#39; },
+ { id:&#39;pad_do_gier&#39;, emoji:&#39;🎮&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.25, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;lithium&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;,&#39;casings&#39;], name:&#39;Pad do gier&#39;, desc:&#39;Często wystarczy wymienić drążek albo baterię.&#39;, fact:&#39;&#39; },
+ { id:&#39;klawiatura&#39;, emoji:&#39;⌨️&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:0.6, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;plastic&#39;], products:[&#39;casings&#39;,&#39;wiring&#39;], name:&#39;Klawiatura&#39;, desc:&#39;Po czyszczeniu zwykle działa jak nowa.&#39;, fact:&#39;&#39; },
+ { id:&#39;glosnik_bluetooth&#39;, emoji:&#39;🔊&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.4, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;lithium&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;,&#39;casings&#39;], name:&#39;Głośnik Bluetooth&#39;, desc:&#39;W środku jest akumulator litowy.&#39;, fact:&#39;&#39; },
+ { id:&#39;lampka_biurkowa&#39;, emoji:&#39;🔆&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:0.8, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;wiring&#39;,&#39;casings&#39;], name:&#39;Lampka biurkowa&#39;, desc:&#39;Często psuje się tylko włącznik albo kabel.&#39;, fact:&#39;&#39; },
+ { id:&#39;lampki_choinkowe&#39;, emoji:&#39;🎄&#39;, ewaste:true, hazardous:false, repairable:false, hasData:false, containsBattery:false, weightKg:0.3, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;wiring&#39;], name:&#39;Lampki choinkowe&#39;, desc:&#39;Po świętach to elektroodpad, nie zwykły śmieć.&#39;, fact:&#39;&#39; },
+ { id:&#39;golarka&#39;, emoji:&#39;🪒&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.3, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;lithium&#39;,&#39;plastic&#39;], products:[&#39;casings&#39;,&#39;wiring&#39;], name:&#39;Golarka elektryczna&#39;, desc:&#39;Ma akumulator – nie wyrzucamy do zmieszanych.&#39;, fact:&#39;&#39; },
+ { id:&#39;szczoteczka_elektryczna&#39;, emoji:&#39;🪥&#39;, ewaste:true, hazardous:false, repairable:false, hasData:false, containsBattery:true, weightKg:0.15, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;lithium&#39;,&#39;plastic&#39;], products:[&#39;casings&#39;], name:&#39;Szczoteczka elektryczna&#39;, desc:&#39;Zamknięta obudowa, w środku akumulator.&#39;, fact:&#39;&#39; },
+ { id:&#39;budzik&#39;, emoji:&#39;⏰&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.3, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;casings&#39;,&#39;wiring&#39;], name:&#39;Budzik&#39;, desc:&#39;Zwykle wystarczy nowa bateria.&#39;, fact:&#39;&#39; },
+ { id:&#39;kalkulator&#39;, emoji:&#39;🧮&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.1, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;electronics&#39;,&#39;casings&#39;], name:&#39;Kalkulator&#39;, desc:&#39;W środku bateria guzikowa.&#39;, fact:&#39;&#39; },
+ { id:&#39;latarka&#39;, emoji:&#39;🔦&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.2, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;glass&#39;,&#39;plastic&#39;], products:[&#39;casings&#39;,&#39;wiring&#39;], name:&#39;Latarka&#39;, desc:&#39;Baterie wyjmujemy osobno do strefy niebezpiecznej.&#39;, fact:&#39;&#39; },
+ { id:&#39;kabel_hdmi&#39;, emoji:&#39;🔗&#39;, ewaste:true, hazardous:false, repairable:false, hasData:false, containsBattery:false, weightKg:0.2, rarity:&#39;common&#39;, materials:[&#39;copper&#39;,&#39;plastic&#39;], products:[&#39;wiring&#39;,&#39;furniture&#39;], name:&#39;Kabel HDMI&#39;, desc:&#39;Sama miedź i plastik – idealny do rozbiórki.&#39;, fact:&#39;&#39; },
+ { id:&#39;mikser&#39;, emoji:&#39;🥣&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:1.0, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;plastic&#39;], products:[&#39;wiring&#39;,&#39;casings&#39;], name:&#39;Mikser ręczny&#39;, desc:&#39;Silnik z miedzianym uzwojeniem.&#39;, fact:&#39;&#39; },
+ { id:&#39;radio&#39;, emoji:&#39;📻&#39;, ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:1.2, rarity:&#39;rare&#39;, materials:[&#39;copper&#39;,&#39;plastic&#39;], products:[&#39;wiring&#39;,&#39;casings&#39;,&#39;electronics&#39;], name:&#39;Radio&#39;, desc:&#39;Stare, ale często da się je uratować.&#39;, fact:&#39;&#39; },
+ { id:&#39;bateria_guzikowa&#39;, emoji:&#39;🪙&#39;, ewaste:true, hazardous:true, repairable:false, hasData:false, containsBattery:false, weightKg:0.01, rarity:&#39;common&#39;, materials:[], products:[], name:&#39;Bateria guzikowa&#39;, desc:&#39;Mała i groźna – w całości do strefy niebezpiecznej.&#39;, fact:&#39;&#39; },
+ { id:&#39;spuchnieta_bateria&#39;, emoji:&#39;🔋&#39;, ewaste:true, hazardous:true, repairable:false, hasData:false, containsBattery:false, weightKg:0.05, rarity:&#39;rare&#39;, materials:[], products:[], name:&#39;Spuchnięta bateria&#39;, desc:&#39;Nie naciskaj! Od razu do strefy niebezpiecznej.&#39;, fact:&#39;&#39; },
+ { id:&#39;swietlowka_liniowa&#39;, emoji:&#39;📏&#39;, ewaste:true, hazardous:true, repairable:false, hasData:false, containsBattery:false, weightKg:0.2, rarity:&#39;rare&#39;, materials:[], products:[], name:&#39;Świetlówka liniowa&#39;, desc:&#39;Zawiera rtęć – nie tłuc, do strefy niebezpiecznej.&#39;, fact:&#39;&#39; },
+];
+
+export const ITEMS_TRASH_2 = [
+ { id:&#39;zarowka_halogenowa&#39;, emoji:&#39;💡&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Żarówka halogenowa&#39;, desc:&#39;Halogen to nie elektroodpad – trafia do zmieszanych.&#39;, fact:&#39;&#39; },
+ { id:&#39;kubek_po_kawie&#39;, emoji:&#39;🥤&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Kubek po kawie&#39;, desc:&#39;Papierowy kubek z powłoką – do zmieszanych.&#39;, fact:&#39;&#39; },
+ { id:&#39;pudelko_po_pizzy&#39;, emoji:&#39;🍕&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Tłusty karton po pizzy&#39;, desc:&#39;Tłusty karton nie nadaje się do papieru – zmieszane.&#39;, fact:&#39;&#39; },
+ { id:&#39;reklamowka&#39;, emoji:&#39;🛍️&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Reklamówka&#39;, desc:&#39;Plastikowa torba – żółty pojemnik.&#39;, fact:&#39;&#39; },
+ { id:&#39;butelka_szklana&#39;, emoji:&#39;🍾&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Szklana butelka&#39;, desc:&#39;Szkło – zielony pojemnik.&#39;, fact:&#39;&#39; },
+ { id:&#39;karton_po_mleku&#39;, emoji:&#39;🥛&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Karton po mleku&#39;, desc:&#39;Kartony po napojach wrzucamy do żółtego.&#39;, fact:&#39;&#39; },
+ { id:&#39;opakowanie_po_chipsach&#39;, emoji:&#39;🍟&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Opakowanie po chipsach&#39;, desc:&#39;Błyszcząca folia – żółty pojemnik.&#39;, fact:&#39;&#39; },
+ { id:&#39;puszka_po_konserwie&#39;, emoji:&#39;🥫&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Puszka po konserwie&#39;, desc:&#39;Metal – żółty pojemnik.&#39;, fact:&#39;&#39; },
+ { id:&#39;chusteczki&#39;, emoji:&#39;🧻&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Zużyte chusteczki&#39;, desc:&#39;Brudny papier – do zmieszanych.&#39;, fact:&#39;&#39; },
+ { id:&#39;skorupki_jajek&#39;, emoji:&#39;🥚&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Skorupki jajek&#39;, desc:&#39;Odpady kuchenne – brązowy pojemnik.&#39;, fact:&#39;&#39; },
+ { id:&#39;zabawka_plastikowa&#39;, emoji:&#39;🧸&#39;, ewaste:false, rarity:&#39;rare&#39;, name:&#39;Plastikowa zabawka&#39;, desc:&#39;Bez baterii i kabla to nie elektroodpad.&#39;, fact:&#39;&#39; },
+ { id:&#39;tacka_styropianowa&#39;, emoji:&#39;🍱&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Tacka ze styropianu&#39;, desc:&#39;Opakowanie – żółty pojemnik.&#39;, fact:&#39;&#39; },
+ { id:&#39;folia_babelkowa&#39;, emoji:&#39;🫧&#39;, ewaste:false, rarity:&#39;common&#39;, name:&#39;Folia bąbelkowa&#39;, desc:&#39;Folia z paczki – żółty pojemnik.&#39;, fact:&#39;&#39; },
+];
+// w items.js: export const ITEMS = [...ITEMS_EWASTE, ...ITEMS_TRASH, ...ITEMS_EWASTE_2, ...ITEMS_TRASH_2];
+</code></pre>
+<hr>
+<h2>Grafiki – Gemini</h2>
+<p>Użyjcie tego samego <strong>obrazu wzorcowego</strong> i <strong>bloku stylu</strong> co wcześniej (strona „Grafiki – Gemini”). Szablon:</p>
+<pre><code>A single [OPIS], slightly worn and used, isolated object, three-quarter view, centered with generous margin.
+Match the style of the attached reference image exactly.
+Style: flat 2D vector game asset, bold dark outlines, soft cel shading, bright colors, mobile-game look.
+Background: plain pure white. No text, no letters, no numbers, no logos, no brand names.
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>[OPIS]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pendrive.svg</code></td>
+<td>USB flash drive with a small cap</td>
+</tr>
+<tr>
+<td><code>dysk_zewnetrzny.svg</code></td>
+<td>portable external hard drive with a short USB cable</td>
+</tr>
+<tr>
+<td><code>aparat_cyfrowy.svg</code></td>
+<td>compact digital camera, generic, no brand</td>
+</tr>
+<tr>
+<td><code>czytnik_ebookow.svg</code></td>
+<td>e-book reader with a grey e-ink screen</td>
+</tr>
+<tr>
+<td><code>router.svg</code></td>
+<td>Wi-Fi router with two antennas and small status lights</td>
+</tr>
+<tr>
+<td><code>pad_do_gier.svg</code></td>
+<td>generic wireless game controller, not resembling any real brand</td>
+</tr>
+<tr>
+<td><code>klawiatura.svg</code></td>
+<td>computer keyboard with a few missing keys</td>
+</tr>
+<tr>
+<td><code>glosnik_bluetooth.svg</code></td>
+<td>small cylindrical portable speaker</td>
+</tr>
+<tr>
+<td><code>lampka_biurkowa.svg</code></td>
+<td>desk lamp with a bendable arm</td>
+</tr>
+<tr>
+<td><code>lampki_choinkowe.svg</code></td>
+<td>tangled string of small Christmas lights</td>
+</tr>
+<tr>
+<td><code>golarka.svg</code></td>
+<td>electric shaver</td>
+</tr>
+<tr>
+<td><code>szczoteczka_elektryczna.svg</code></td>
+<td>electric toothbrush on its charging base</td>
+</tr>
+<tr>
+<td><code>budzik.svg</code></td>
+<td>digital alarm clock</td>
+</tr>
+<tr>
+<td><code>kalkulator.svg</code></td>
+<td>pocket calculator</td>
+</tr>
+<tr>
+<td><code>latarka.svg</code></td>
+<td>handheld flashlight</td>
+</tr>
+<tr>
+<td><code>kabel_hdmi.svg</code></td>
+<td>coiled HDMI cable</td>
+</tr>
+<tr>
+<td><code>mikser.svg</code></td>
+<td>hand mixer with two beaters</td>
+</tr>
+<tr>
+<td><code>radio.svg</code></td>
+<td>retro portable radio with a handle and an antenna</td>
+</tr>
+<tr>
+<td><code>bateria_guzikowa.svg</code></td>
+<td>three coin-cell batteries</td>
+</tr>
+<tr>
+<td><code>spuchnieta_bateria.svg</code></td>
+<td>swollen, bulging rectangular phone battery with a yellow warning stripe</td>
+</tr>
+<tr>
+<td><code>swietlowka_liniowa.svg</code></td>
+<td>long straight fluorescent tube, drawn diagonally</td>
+</tr>
+<tr>
+<td><code>zarowka_halogenowa.svg</code></td>
+<td>halogen light bulb with a small glass capsule and two pins</td>
+</tr>
+<tr>
+<td><code>kubek_po_kawie.svg</code></td>
+<td>paper coffee cup with a plastic lid</td>
+</tr>
+<tr>
+<td><code>pudelko_po_pizzy.svg</code></td>
+<td>open greasy pizza box with crumbs</td>
+</tr>
+<tr>
+<td><code>reklamowka.svg</code></td>
+<td>crumpled plastic shopping bag</td>
+</tr>
+<tr>
+<td><code>butelka_szklana.svg</code></td>
+<td>empty green glass bottle</td>
+</tr>
+<tr>
+<td><code>karton_po_mleku.svg</code></td>
+<td>empty milk carton</td>
+</tr>
+<tr>
+<td><code>opakowanie_po_chipsach.svg</code></td>
+<td>empty crumpled chips bag, shiny foil, no brand</td>
+</tr>
+<tr>
+<td><code>puszka_po_konserwie.svg</code></td>
+<td>opened empty tin can with the lid bent up</td>
+</tr>
+<tr>
+<td><code>chusteczki.svg</code></td>
+<td>a few used crumpled paper tissues</td>
+</tr>
+<tr>
+<td><code>skorupki_jajek.svg</code></td>
+<td>broken eggshells</td>
+</tr>
+<tr>
+<td><code>zabawka_plastikowa.svg</code></td>
+<td>simple plastic toy truck without any electronics</td>
+</tr>
+<tr>
+<td><code>tacka_styropianowa.svg</code></td>
+<td>white foam food tray</td>
+</tr>
+<tr>
+<td><code>folia_babelkowa.svg</code></td>
+<td>piece of bubble wrap</td>
+</tr>
+</tbody></table>
+<p><strong>Na SVG:</strong> Gemini zwraca PNG. Najprościej zostać przy PNG (w <code>config.js</code> ustawić <code>IMG_EXT: &#39;png&#39;</code>, nazwy plików bez zmian, inne rozszerzenie). Jeśli chcecie SVG, zwektoryzujcie PNG w vectorizer.ai albo w Inkscape (<em>Ścieżka → Wektoryzuj bitmapę</em>) i zapiszcie jako <code>&lt;id&gt;.svg</code>.</p>
+<hr>
+<h2>Ciekawostki – Bielik</h2>
+<p>W tej samej rozmowie co poprzednio (po prompcie 1 z faktami) albo w nowej, zaczynając od promptu 1:</p>
+<pre><code>Dodaję nowe FAKTY (używaj tylko faktów 1–18, nie wymyślaj liczb):
+13. Router przechowuje hasło do Wi-Fi i ustawienia sieci – przed oddaniem przywróć ustawienia fabryczne.
+14. Pendrive, dysk i karta pamięci to też dane – przed oddaniem usuń pliki i sformatuj nośnik.
+15. Spuchniętej baterii nie wolno zgniatać ani przebijać – grozi to pożarem; oddaj ją do punktu zbierania.
+16. Lampki choinkowe to elektroodpad – po świętach nie wyrzucaj ich do zmieszanych.
+17. Kartony po mleku i sokach wrzucamy do żółtego pojemnika; tłusty karton po pizzy i papierowy kubek po kawie – do zmieszanych.
+18. Żarówki tradycyjne i halogenowe wyrzucamy do zmieszanych; LED i świetlówki oddajemy do punktu zbierania.
+
+Uzupełnij TYLKO puste pola fact (1 zdanie, max 20 słów, wyłącznie na podstawie faktów 1–18) w poniższym kodzie.
+Niczego innego nie zmieniaj. Zwróć sam kod.
+
+[WKLEJ ITEMS_EWASTE_2 i ITEMS_TRASH_2]
+</code></pre>
+</article>
+    <div class="pager">
+      <a href="poprawki.html">← 6. Poprawki po testach</a>
+      <a href="propozycje.html">7. Propozycje rozbudowy →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Nowe przedmioty i nazwy plików (runda 2)\n\n**Dla:** Osoba 3. Kod wkleja Claude Code (prompt nr 3 na stronie „Poprawki po testach”), grafiki robicie w Gemini, a ciekawostki w Bieliku.\n\n## Zasady nazw plików\n- Folder: **`assets/img/items/`**\n- Nazwa: **`<id>.svg`**, czyli dokładnie `id` z tabeli: małe litery, bez polskich znaków, podkreślnik zamiast spacji.\n- PNG też zadziała (`<id>.png`), bo gra próbuje najpierw `.svg`, potem `.png`, a na końcu pokazuje emoji.\n- Jeden przedmiot = jeden plik, wyśrodkowany, z marginesem, na **białym albo przezroczystym tle**.\n\nRazem ze starymi przedmiotami gra będzie miała **60** przedmiotów: 39 elektroodpadów (w tym 6 niebezpiecznych) i 21 zwykłych śmieci.\n\n---\n\n## Elektroodpady (21 nowych)\n\n| Plik | Nazwa w grze | Dane | Bateria w środku | Niebezp. | Naprawa | Rzadkość |\n|---|---|:-:|:-:|:-:|:-:|---|\n| `pendrive.svg` | Pendrive | ✔ | | | ✔ | częsty |\n| `dysk_zewnetrzny.svg` | Dysk zewnętrzny | ✔ | | | ✔ | rzadki |\n| `aparat_cyfrowy.svg` | Aparat cyfrowy | ✔ | ✔ | | ✔ | rzadki |\n| `czytnik_ebookow.svg` | Czytnik e-booków | ✔ | ✔ | | ✔ | rzadki |\n| `router.svg` | Router Wi-Fi | ✔ | | | ✔ | częsty |\n| `pad_do_gier.svg` | Pad do gier | | ✔ | | ✔ | częsty |\n| `klawiatura.svg` | Klawiatura | | | | ✔ | częsty |\n| `glosnik_bluetooth.svg` | Głośnik Bluetooth | | ✔ | | ✔ | częsty |\n| `lampka_biurkowa.svg` | Lampka biurkowa | | | | ✔ | częsty |\n| `lampki_choinkowe.svg` | Lampki choinkowe | | | | ✘ | częsty |\n| `golarka.svg` | Golarka elektryczna | | ✔ | | ✔ | rzadki |\n| `szczoteczka_elektryczna.svg` | Szczoteczka elektryczna | | ✔ | | ✘ | rzadki |\n| `budzik.svg` | Budzik | | ✔ | | ✔ | częsty |\n| `kalkulator.svg` | Kalkulator | | ✔ | | ✔ | częsty |\n| `latarka.svg` | Latarka | | ✔ | | ✔ | częsty |\n| `kabel_hdmi.svg` | Kabel HDMI | | | | ✘ | częsty |\n| `mikser.svg` | Mikser ręczny | | | | ✔ | rzadki |\n| `radio.svg` | Radio | | | | ✔ | rzadki |\n| `bateria_guzikowa.svg` | Bateria guzikowa | | | ✔ | | częsty |\n| `spuchnieta_bateria.svg` | Spuchnięta bateria | | | ✔ | | rzadki |\n| `swietlowka_liniowa.svg` | Świetlówka liniowa | | | ✔ | | rzadki |\n\n## Zwykłe śmieci (13 nowych, mają zostać w koszu)\n\n| Plik | Nazwa w grze | Dokąd naprawdę |\n|---|---|---|\n| `zarowka_halogenowa.svg` | Żarówka halogenowa | zmieszane (pułapka: wygląda jak elektroodpad) |\n| `kubek_po_kawie.svg` | Kubek po kawie | zmieszane |\n| `pudelko_po_pizzy.svg` | Tłusty karton po pizzy | zmieszane |\n| `reklamowka.svg` | Reklamówka | żółty – metale i tworzywa |\n| `butelka_szklana.svg` | Szklana butelka | zielony – szkło |\n| `karton_po_mleku.svg` | Karton po mleku | żółty |\n| `opakowanie_po_chipsach.svg` | Opakowanie po chipsach | żółty |\n| `puszka_po_konserwie.svg` | Puszka po konserwie | żółty |\n| `chusteczki.svg` | Zużyte chusteczki | zmieszane |\n| `skorupki_jajek.svg` | Skorupki jajek | brązowy – bio |\n| `zabawka_plastikowa.svg` | Plastikowa zabawka (bez baterii) | zmieszane (pułapka: to nie elektroodpad) |\n| `tacka_styropianowa.svg` | Tacka ze styropianu | żółty |\n| `folia_babelkowa.svg` | Folia bąbelkowa | żółty |\n\n> Pułapki (halogen, zabawka bez baterii, zwykła żarówka) są najcenniejsze edukacyjnie, bo uczą, że nie każda „techniczna” rzecz to elektroodpad.\n\n---\n\n## Kod do `items.js`\nPola `name` i `desc` są wypełnione. Pole `fact` uzupełnia Bielik (prompt niżej) albo zostawiacie puste. Wklejacie przez Claude Code (prompt nr 3 na stronie „Poprawki po testach”).\n\n```js\nexport const ITEMS_EWASTE_2 = [\n { id:'pendrive', emoji:'💾', ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:false, weightKg:0.02, rarity:'common', materials:['copper','gold','plastic'], products:['electronics'], name:'Pendrive', desc:'Mały, ale pełen cudzych plików – najpierw kasujemy dane.', fact:'' },\n { id:'dysk_zewnetrzny', emoji:'💽', ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:false, weightKg:0.25, rarity:'rare', materials:['copper','gold','plastic'], products:['electronics','casings'], name:'Dysk zewnętrzny', desc:'Może mieć tysiące zdjęć – formatujemy go przed ponownym użyciem.', fact:'' },\n { id:'aparat_cyfrowy', emoji:'📷', ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:true, weightKg:0.3, rarity:'rare', materials:['copper','gold','lithium','glass','plastic'], products:['electronics','casings'], name:'Aparat cyfrowy', desc:'Ma baterię i kartę pamięci ze zdjęciami.', fact:'' },\n { id:'czytnik_ebookow', emoji:'📖', ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:true, weightKg:0.2, rarity:'rare', materials:['copper','gold','lithium','glass','plastic'], products:['electronics'], name:'Czytnik e-booków', desc:'Konto i biblioteka właściciela – trzeba je usunąć.', fact:'' },\n { id:'router', emoji:'📶', ewaste:true, hazardous:false, repairable:true, hasData:true, containsBattery:false, weightKg:0.4, rarity:'common', materials:['copper','gold','plastic'], products:['electronics','wiring'], name:'Router Wi-Fi', desc:'Pamięta hasło do domowej sieci – przywracamy ustawienia fabryczne.', fact:'' },\n { id:'pad_do_gier', emoji:'🎮', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.25, rarity:'common', materials:['copper','lithium','plastic'], products:['electronics','casings'], name:'Pad do gier', desc:'Często wystarczy wymienić drążek albo baterię.', fact:'' },\n { id:'klawiatura', emoji:'⌨️', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:0.6, rarity:'common', materials:['copper','plastic'], products:['casings','wiring'], name:'Klawiatura', desc:'Po czyszczeniu zwykle działa jak nowa.', fact:'' },\n { id:'glosnik_bluetooth', emoji:'🔊', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.4, rarity:'common', materials:['copper','lithium','plastic'], products:['electronics','casings'], name:'Głośnik Bluetooth', desc:'W środku jest akumulator litowy.', fact:'' },\n { id:'lampka_biurkowa', emoji:'🔆', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:0.8, rarity:'common', materials:['copper','glass','plastic'], products:['wiring','casings'], name:'Lampka biurkowa', desc:'Często psuje się tylko włącznik albo kabel.', fact:'' },\n { id:'lampki_choinkowe', emoji:'🎄', ewaste:true, hazardous:false, repairable:false, hasData:false, containsBattery:false, weightKg:0.3, rarity:'common', materials:['copper','glass','plastic'], products:['wiring'], name:'Lampki choinkowe', desc:'Po świętach to elektroodpad, nie zwykły śmieć.', fact:'' },\n { id:'golarka', emoji:'🪒', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.3, rarity:'rare', materials:['copper','lithium','plastic'], products:['casings','wiring'], name:'Golarka elektryczna', desc:'Ma akumulator – nie wyrzucamy do zmieszanych.', fact:'' },\n { id:'szczoteczka_elektryczna', emoji:'🪥', ewaste:true, hazardous:false, repairable:false, hasData:false, containsBattery:true, weightKg:0.15, rarity:'rare', materials:['copper','lithium','plastic'], products:['casings'], name:'Szczoteczka elektryczna', desc:'Zamknięta obudowa, w środku akumulator.', fact:'' },\n { id:'budzik', emoji:'⏰', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.3, rarity:'common', materials:['copper','glass','plastic'], products:['casings','wiring'], name:'Budzik', desc:'Zwykle wystarczy nowa bateria.', fact:'' },\n { id:'kalkulator', emoji:'🧮', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.1, rarity:'common', materials:['copper','glass','plastic'], products:['electronics','casings'], name:'Kalkulator', desc:'W środku bateria guzikowa.', fact:'' },\n { id:'latarka', emoji:'🔦', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:true, weightKg:0.2, rarity:'common', materials:['copper','glass','plastic'], products:['casings','wiring'], name:'Latarka', desc:'Baterie wyjmujemy osobno do strefy niebezpiecznej.', fact:'' },\n { id:'kabel_hdmi', emoji:'🔗', ewaste:true, hazardous:false, repairable:false, hasData:false, containsBattery:false, weightKg:0.2, rarity:'common', materials:['copper','plastic'], products:['wiring','furniture'], name:'Kabel HDMI', desc:'Sama miedź i plastik – idealny do rozbiórki.', fact:'' },\n { id:'mikser', emoji:'🥣', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:1.0, rarity:'rare', materials:['copper','plastic'], products:['wiring','casings'], name:'Mikser ręczny', desc:'Silnik z miedzianym uzwojeniem.', fact:'' },\n { id:'radio', emoji:'📻', ewaste:true, hazardous:false, repairable:true, hasData:false, containsBattery:false, weightKg:1.2, rarity:'rare', materials:['copper','plastic'], products:['wiring','casings','electronics'], name:'Radio', desc:'Stare, ale często da się je uratować.', fact:'' },\n { id:'bateria_guzikowa', emoji:'🪙', ewaste:true, hazardous:true, repairable:false, hasData:false, containsBattery:false, weightKg:0.01, rarity:'common', materials:[], products:[], name:'Bateria guzikowa', desc:'Mała i groźna – w całości do strefy niebezpiecznej.', fact:'' },\n { id:'spuchnieta_bateria', emoji:'🔋', ewaste:true, hazardous:true, repairable:false, hasData:false, containsBattery:false, weightKg:0.05, rarity:'rare', materials:[], products:[], name:'Spuchnięta bateria', desc:'Nie naciskaj! Od razu do strefy niebezpiecznej.', fact:'' },\n { id:'swietlowka_liniowa', emoji:'📏', ewaste:true, hazardous:true, repairable:false, hasData:false, containsBattery:false, weightKg:0.2, rarity:'rare', materials:[], products:[], name:'Świetlówka liniowa', desc:'Zawiera rtęć – nie tłuc, do strefy niebezpiecznej.', fact:'' },\n];\n\nexport const ITEMS_TRASH_2 = [\n { id:'zarowka_halogenowa', emoji:'💡', ewaste:false, rarity:'common', name:'Żarówka halogenowa', desc:'Halogen to nie elektroodpad – trafia do zmieszanych.', fact:'' },\n { id:'kubek_po_kawie', emoji:'🥤', ewaste:false, rarity:'common', name:'Kubek po kawie', desc:'Papierowy kubek z powłoką – do zmieszanych.', fact:'' },\n { id:'pudelko_po_pizzy', emoji:'🍕', ewaste:false, rarity:'common', name:'Tłusty karton po pizzy', desc:'Tłusty karton nie nadaje się do papieru – zmieszane.', fact:'' },\n { id:'reklamowka', emoji:'🛍️', ewaste:false, rarity:'common', name:'Reklamówka', desc:'Plastikowa torba – żółty pojemnik.', fact:'' },\n { id:'butelka_szklana', emoji:'🍾', ewaste:false, rarity:'common', name:'Szklana butelka', desc:'Szkło – zielony pojemnik.', fact:'' },\n { id:'karton_po_mleku', emoji:'🥛', ewaste:false, rarity:'common', name:'Karton po mleku', desc:'Kartony po napojach wrzucamy do żółtego.', fact:'' },\n { id:'opakowanie_po_chipsach', emoji:'🍟', ewaste:false, rarity:'common', name:'Opakowanie po chipsach', desc:'Błyszcząca folia – żółty pojemnik.', fact:'' },\n { id:'puszka_po_konserwie', emoji:'🥫', ewaste:false, rarity:'common', name:'Puszka po konserwie', desc:'Metal – żółty pojemnik.', fact:'' },\n { id:'chusteczki', emoji:'🧻', ewaste:false, rarity:'common', name:'Zużyte chusteczki', desc:'Brudny papier – do zmieszanych.', fact:'' },\n { id:'skorupki_jajek', emoji:'🥚', ewaste:false, rarity:'common', name:'Skorupki jajek', desc:'Odpady kuchenne – brązowy pojemnik.', fact:'' },\n { id:'zabawka_plastikowa', emoji:'🧸', ewaste:false, rarity:'rare', name:'Plastikowa zabawka', desc:'Bez baterii i kabla to nie elektroodpad.', fact:'' },\n { id:'tacka_styropianowa', emoji:'🍱', ewaste:false, rarity:'common', name:'Tacka ze styropianu', desc:'Opakowanie – żółty pojemnik.', fact:'' },\n { id:'folia_babelkowa', emoji:'🫧', ewaste:false, rarity:'common', name:'Folia bąbelkowa', desc:'Folia z paczki – żółty pojemnik.', fact:'' },\n];\n// w items.js: export const ITEMS = [...ITEMS_EWASTE, ...ITEMS_TRASH, ...ITEMS_EWASTE_2, ...ITEMS_TRASH_2];\n```\n\n---\n\n## Grafiki – Gemini\nUżyjcie tego samego **obrazu wzorcowego** i **bloku stylu** co wcześniej (strona „Grafiki – Gemini”). Szablon:\n\n```\nA single [OPIS], slightly worn and used, isolated object, three-quarter view, centered with generous margin.\nMatch the style of the attached reference image exactly.\nStyle: flat 2D vector game asset, bold dark outlines, soft cel shading, bright colors, mobile-game look.\nBackground: plain pure white. No text, no letters, no numbers, no logos, no brand names.\n```\n\n| Plik | [OPIS] |\n|---|---|\n| `pendrive.svg` | USB flash drive with a small cap |\n| `dysk_zewnetrzny.svg` | portable external hard drive with a short USB cable |\n| `aparat_cyfrowy.svg` | compact digital camera, generic, no brand |\n| `czytnik_ebookow.svg` | e-book reader with a grey e-ink screen |\n| `router.svg` | Wi-Fi router with two antennas and small status lights |\n| `pad_do_gier.svg` | generic wireless game controller, not resembling any real brand |\n| `klawiatura.svg` | computer keyboard with a few missing keys |\n| `glosnik_bluetooth.svg` | small cylindrical portable speaker |\n| `lampka_biurkowa.svg` | desk lamp with a bendable arm |\n| `lampki_choinkowe.svg` | tangled string of small Christmas lights |\n| `golarka.svg` | electric shaver |\n| `szczoteczka_elektryczna.svg` | electric toothbrush on its charging base |\n| `budzik.svg` | digital alarm clock |\n| `kalkulator.svg` | pocket calculator |\n| `latarka.svg` | handheld flashlight |\n| `kabel_hdmi.svg` | coiled HDMI cable |\n| `mikser.svg` | hand mixer with two beaters |\n| `radio.svg` | retro portable radio with a handle and an antenna |\n| `bateria_guzikowa.svg` | three coin-cell batteries |\n| `spuchnieta_bateria.svg` | swollen, bulging rectangular phone battery with a yellow warning stripe |\n| `swietlowka_liniowa.svg` | long straight fluorescent tube, drawn diagonally |\n| `zarowka_halogenowa.svg` | halogen light bulb with a small glass capsule and two pins |\n| `kubek_po_kawie.svg` | paper coffee cup with a plastic lid |\n| `pudelko_po_pizzy.svg` | open greasy pizza box with crumbs |\n| `reklamowka.svg` | crumpled plastic shopping bag |\n| `butelka_szklana.svg` | empty green glass bottle |\n| `karton_po_mleku.svg` | empty milk carton |\n| `opakowanie_po_chipsach.svg` | empty crumpled chips bag, shiny foil, no brand |\n| `puszka_po_konserwie.svg` | opened empty tin can with the lid bent up |\n| `chusteczki.svg` | a few used crumpled paper tissues |\n| `skorupki_jajek.svg` | broken eggshells |\n| `zabawka_plastikowa.svg` | simple plastic toy truck without any electronics |\n| `tacka_styropianowa.svg` | white foam food tray |\n| `folia_babelkowa.svg` | piece of bubble wrap |\n\n**Na SVG:** Gemini zwraca PNG. Najprościej zostać przy PNG (w `config.js` ustawić `IMG_EXT: 'png'`, nazwy plików bez zmian, inne rozszerzenie). Jeśli chcecie SVG, zwektoryzujcie PNG w vectorizer.ai albo w Inkscape (*Ścieżka → Wektoryzuj bitmapę*) i zapiszcie jako `<id>.svg`.\n\n---\n\n## Ciekawostki – Bielik\nW tej samej rozmowie co poprzednio (po prompcie 1 z faktami) albo w nowej, zaczynając od promptu 1:\n\n```\nDodaję nowe FAKTY (używaj tylko faktów 1–18, nie wymyślaj liczb):\n13. Router przechowuje hasło do Wi-Fi i ustawienia sieci – przed oddaniem przywróć ustawienia fabryczne.\n14. Pendrive, dysk i karta pamięci to też dane – przed oddaniem usuń pliki i sformatuj nośnik.\n15. Spuchniętej baterii nie wolno zgniatać ani przebijać – grozi to pożarem; oddaj ją do punktu zbierania.\n16. Lampki choinkowe to elektroodpad – po świętach nie wyrzucaj ich do zmieszanych.\n17. Kartony po mleku i sokach wrzucamy do żółtego pojemnika; tłusty karton po pizzy i papierowy kubek po kawie – do zmieszanych.\n18. Żarówki tradycyjne i halogenowe wyrzucamy do zmieszanych; LED i świetlówki oddajemy do punktu zbierania.\n\nUzupełnij TYLKO puste pola fact (1 zdanie, max 20 słów, wyłącznie na podstawie faktów 1–18) w poniższym kodzie.\nNiczego innego nie zmieniaj. Zwróć sam kod.\n\n[WKLEJ ITEMS_EWASTE_2 i ITEMS_TRASH_2]\n```\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

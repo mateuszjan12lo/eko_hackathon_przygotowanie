@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Propozycje rozbudowy · Elektrobus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="bolt">⚡</span> Elektrobus <small>materiały</small></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+</header>
+<div class="layout">
+  <nav class="side"><div class="nav-group"><div class="nav-label">🆕 Runda 2 – po testach</div><a href="poprawki.html" class="">6. Poprawki po testach</a><a href="nowe-przedmioty.html" class="">Nowe przedmioty i nazwy plików</a><a href="propozycje.html" class="active">7. Propozycje rozbudowy</a></div><div class="nav-group"><div class="nav-label">Dla wszystkich</div><a href="index.html" class="">Start i plan dnia</a><a href="instalacja.html" class="">0. Instalacja, GitHub, pluginy</a><a href="claude-md.html" class="">CLAUDE.md – kontrakt projektu</a></div><div class="nav-group"><div class="nav-label">Osoba 1 – trudniejsze</div><a href="szkielet.html" class="">1. Szkielet gry</a><a href="miasto.html" class="">2. Miasto</a><a href="laczenie.html" class="">5. Łączenie, testy, prezentacja</a></div><div class="nav-group"><div class="nav-label">Osoba 2</div><a href="sortowanie.html" class="">3. Śmietnik i sortownia</a></div><div class="nav-group"><div class="nav-label">Osoba 3</div><a href="ekrany.html" class="">4. Ekrany, sieć, misje</a><a href="grafiki.html" class="">Grafiki – Gemini</a><a href="teksty.html" class="">Teksty – Bielik</a></div><a class="nav-zip" href="elektrobus-start.zip" download>⬇ Pobierz wszystko (.zip)</a></nav>
+  <main>
+    
+    <div class="doc-bar">
+      <span class="badge bn">Runda 2</span>
+      <span class="file">zadania/07-propozycje.md</span>
+      <span class="spacer"></span>
+      <button class="btn small" data-copy-all>📋 Kopiuj cały plik</button>
+      <button class="btn small" data-download="07-propozycje.md">⬇ Pobierz 07-propozycje.md</button>
+    </div>
+    <article class="md"><h1>Zadanie 07 – Propozycje rozbudowy gry</h1>
+<p>Gra już działa, więc teraz liczy się <strong>głębia</strong>: żeby po 2 minutach grania nadal było co odkrywać, a jury zapamiętało coś więcej niż „klikanie śmieci”. Propozycje są ułożone od największego efektu przy najmniejszym koszcie.</p>
+<p><strong>Najpierw zróbcie poprawki z zadania 06</strong>, dopiero potem bierzcie stąd.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pomysł</th>
+<th>Efekt dla jury</th>
+<th>Kto</th>
+<th>Czas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Mini-gra „Kasowanie danych w 4 krokach”</td>
+<td>⭐⭐⭐ edukacja + zabawa</td>
+<td>Osoba 2</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Wydarzenie dnia (wystawka, remont, deszcz, zbiórka w szkole)</td>
+<td>⭐⭐⭐ każdy dzień inny</td>
+<td>Osoba 1</td>
+<td>50 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ulepszenia Elektrobusa za punkty</td>
+<td>⭐⭐ decyzje gracza</td>
+<td>Osoba 3 + 1</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Seria bez pomyłek = mnożnik punktów</td>
+<td>⭐⭐ emocje</td>
+<td>Osoba 2</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pora dnia i latarnie</td>
+<td>⭐⭐ wygląd</td>
+<td>Osoba 1</td>
+<td>(w zadaniu 06, krok D)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Rekord i tablica klasy (tryb klasowy)</td>
+<td>⭐⭐ powód, żeby zagrać jeszcze raz</td>
+<td>Osoba 3</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mieszkańcy niosący sprzęt do punktów</td>
+<td>⭐ pokazuje efekt sieci</td>
+<td>Osoba 1</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dźwięki i „juice” (lecące punkty, konfetti)</td>
+<td>⭐ odczucie gry</td>
+<td>Osoba 2 / 3</td>
+<td>30 min</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>1. Mini-gra „Kasowanie danych w 4 krokach” (Osoba 2)</h2>
+<p>Zamiast jednego przycisku „Skasuj dane” gracz układa kroki we właściwej kolejności. Właśnie tego dorośli nie wiedzą, a jury to doceni.</p>
+<pre><code>Przeczytaj CLAUDE.md i js/scenes/sortownia.js. Zastąp krok &quot;Skasuj dane&quot; mini-grą (tylko dla przedmiotów z hasData:true):
+- 4 kafelki w losowej kolejności: &quot;Zrób kopię zapasową&quot;, &quot;Wyloguj się z kont&quot;, &quot;Przywróć ustawienia fabryczne&quot;, &quot;Wyjmij kartę SIM i kartę pamięci&quot;
+  (dla routera: &quot;Zapisz ustawienia&quot;, &quot;Przywróć ustawienia fabryczne&quot;, &quot;Zmień hasło Wi-Fi w nowym routerze&quot; – 3 kafelki; dla pendrive/dysku: &quot;Skopiuj pliki&quot;, &quot;Usuń pliki&quot;, &quot;Sformatuj nośnik&quot;).
+- Gracz klika kafelki w kolejności; dobry → kafelek zielenieje i wskakuje na listę; zły → kafelek się trzęsie, -5 pkt, say z podpowiedzią.
+- Bezbłędnie za pierwszym razem: +20 pkt bonusu i say &quot;Dane bezpieczne – właściciel może spać spokojnie&quot;.
+- Kroki trzymaj w js/data/texts.js jako TEXTS.dataWipe = { phone:[...], router:[...], storage:[...] } (poproś osobę od ekranów o dopisanie albo dodaj sam z komentarzem).
+Test: ?scena=sortownia ze smartfonem, routerem i pendrive.
+</code></pre>
+<h2>2. Wydarzenie dnia (Osoba 1)</h2>
+<p>Każdy dzień zaczyna się kartą z wydarzeniem. Gra przestaje być powtarzalna.</p>
+<pre><code>Przeczytaj CLAUDE.md, js/core/flow.js, js/scenes/miasto.js. Dodaj wydarzenie dnia:
+- CONFIG.EVENTS = [
+   {id:&#39;wystawka&#39;, title:&#39;Wystawka na osiedlu&#39;, desc:&#39;Jeden kosz jest pełen sprzętu – kto pierwszy, ten lepszy!&#39;},  // 1 kosz dostaje 6 elektroodpadów, oznaczony gwiazdką
+   {id:&#39;remont&#39;, title:&#39;Remont drogi&#39;, desc:&#39;Jeden odcinek jest zamknięty – szukaj objazdu.&#39;},             // 2–3 pola drogi zablokowane (pachołki), BFS ich nie używa (bus też nie wjedzie)
+   {id:&#39;deszcz&#39;, title:&#39;Ulewa&#39;, desc:&#39;Sprzęt w koszach niszczy się dwa razy szybciej.&#39;},                  // DECAY x2, niebieska nakładka z kroplami (CSS)
+   {id:&#39;zbiorka&#39;, title:&#39;Zbiórka w szkole&#39;, desc:&#39;Uczniowie przynoszą sprzęt – szkoła daje dziś podwójnie.&#39;} // jeśli szkoła zbudowana: itemsPerDay x2, jeśli nie – zachęta do budowy
+ ]
+- Na day:start (od dnia 2) losuj jedno wydarzenie bez powtórek, pokaż kartę na środku (3 s albo klik), zapisz w state.event, emit(&#39;say&#39;).
+- Dzień 1 bez wydarzenia (samouczek).
+Test: ?scena=miasto&amp;dzien=2&amp;szybko=1 – dodaj w mock.js parametr &amp;event=remont.
+</code></pre>
+<h2>3. Ulepszenia Elektrobusa (Osoba 3 – ekran, Osoba 1 – efekty)</h2>
+<p>Na ekranie końca dnia obok sieci punktów jest sekcja „Warsztat”. Gracz wybiera: rozwijać sieć (długofalowo) albo busa (od razu). To dobra decyzja do opowiedzenia jury.</p>
+<pre><code>Przeczytaj CLAUDE.md. Dodaj ulepszenia busa:
+- CONFIG.UPGRADES = { capacity:{title:&#39;Większa paka&#39;, desc:&#39;+2 miejsca w busie&#39;, cost:100, max:2},
+                      engine:{title:&#39;Mocniejszy silnik&#39;, desc:&#39;Bus jedzie 15% szybciej&#39;, cost:120, max:1},
+                      scanner:{title:&#39;Skaner tabliczek&#39;, desc:&#39;Znak kosza widoczny bez najeżdżania&#39;, cost:80, max:1} }
+- state.upgrades = {capacity:0, engine:0, scanner:0}; zakup na ekranie koniecDnia (sekcja &quot;Warsztat&quot; pod siecią punktów).
+- Efekty: CARGO_CAPACITY + 2*capacity (state.js), BUS_TILE_SECONDS * (engine ? 0.85 : 1) (miasto.js), scanner → śmietnik pokazuje znaki zawsze (smietnik.js).
+Każdy plik zmienia jego właściciel – rozpisz mi zmiany per plik i per osoba.
+</code></pre>
+<h2>4. Seria bez pomyłek (Osoba 2)</h2>
+<pre><code>W smietnik.js i sortownia.js: licznik serii (state.streak). Każda dobra decyzja +1, pomyłka zeruje.
+Seria 5+ → mnożnik punktów x1.5, 10+ → x2. W HUD (poproś osobę od ekranów) mała plakietka &quot;Seria 7 · x1.5&quot;.
+Przy wejściu na x1.5 i x2: say + krótka animacja.
+</code></pre>
+<h2>6. Rekord i tablica klasy (Osoba 3)</h2>
+<pre><code>Na ekranie final: zapisz wynik w localStorage (klucz &#39;elektrobus-wyniki&#39;: [{nick, obieg, punkty, data}]), w try/catch.
+- Pole &quot;Twój nick&quot; (max 12 znaków) przed zapisem, top 10 wyników jako tabela, wyróżniony nowy rekord.
+- Tryb klasowy: na starcie opcjonalny &quot;kod klasy&quot; (np. 2B); tablica filtruje wyniki po kodzie.
+  Uwaga: to działa na JEDNYM komputerze (np. tablica w klasie) – bez serwera.
+</code></pre>
+<h2>7. Mieszkańcy niosą sprzęt (Osoba 1)</h2>
+<pre><code>Gdy punkt sieci jest zbudowany: co 8–12 s z losowego budynku mieszkalnego wychodzi ludzik (kółko z cieniem + mała ikona przedmiotu nad głową),
+idzie chodnikiem do najbliższego punktu zbierania i znika z animacją &quot;+1 ♻️&quot;.
+To czysto wizualne – pokazuje, że sieć działa. Max 4 ludziki naraz.
+</code></pre>
+<h2>8. Dźwięki i „juice” (Osoba 2 / 3)</h2>
+<pre><code>Dodaj js/core/sfx.js: play(&#39;pick&#39;|&#39;good&#39;|&#39;bad&#39;|&#39;truck&#39;|&#39;build&#39;), pliki z assets/sfx (Kenney – CC0), głośność 0.4, przycisk wyciszenia w HUD,
+brak pliku = cisza bez błędu. &quot;Juice&quot;: +punkty lecą od przedmiotu do licznika w HUD, konfetti w kolorach surowców po naprawie,
+lekkie potrząśnięcie ekranu, gdy śmieciarka zabierze kosz z elektroodpadami.
+</code></pre>
+<hr>
+<h2>Na prezentację</h2>
+<p>Te trzy rzeczy warto pokazać na żywo, bo każda opowiada osobną historię:</p>
+<ol>
+<li><strong>Wydarzenie „Remont drogi”</strong>: gracz musi szukać objazdu, a śmieciarka też.</li>
+<li><strong>Kasowanie danych w 4 krokach</strong>: strach o dane to częsty powód, dla którego ludzie trzymają stare telefony w szufladzie, a gra uczy, jak sobie z tym poradzić. Nie podawajcie liczb bez źródła.</li>
+<li><strong>Ekran końca dnia</strong>: stracone kontra w obiegu, plus decyzja: sieć czy warsztat.</li>
+</ol>
+</article>
+    <div class="pager">
+      <a href="nowe-przedmioty.html">← Nowe przedmioty i nazwy plików</a>
+      <a href="instalacja.html">0. Instalacja, GitHub, pluginy →</a>
+    </div>
+  </main>
+</div>
+<script>window.RAW_MD = "# Zadanie 07 – Propozycje rozbudowy gry\n\nGra już działa, więc teraz liczy się **głębia**: żeby po 2 minutach grania nadal było co odkrywać, a jury zapamiętało coś więcej niż „klikanie śmieci”. Propozycje są ułożone od największego efektu przy najmniejszym koszcie.\n\n**Najpierw zróbcie poprawki z zadania 06**, dopiero potem bierzcie stąd.\n\n| # | Pomysł | Efekt dla jury | Kto | Czas |\n|---|---|---|---|---|\n| 1 | Mini-gra „Kasowanie danych w 4 krokach” | ⭐⭐⭐ edukacja + zabawa | Osoba 2 | 40 min |\n| 2 | Wydarzenie dnia (wystawka, remont, deszcz, zbiórka w szkole) | ⭐⭐⭐ każdy dzień inny | Osoba 1 | 50 min |\n| 3 | Ulepszenia Elektrobusa za punkty | ⭐⭐ decyzje gracza | Osoba 3 + 1 | 40 min |\n| 4 | Seria bez pomyłek = mnożnik punktów | ⭐⭐ emocje | Osoba 2 | 20 min |\n| 5 | Pora dnia i latarnie | ⭐⭐ wygląd | Osoba 1 | (w zadaniu 06, krok D) |\n| 6 | Rekord i tablica klasy (tryb klasowy) | ⭐⭐ powód, żeby zagrać jeszcze raz | Osoba 3 | 40 min |\n| 7 | Mieszkańcy niosący sprzęt do punktów | ⭐ pokazuje efekt sieci | Osoba 1 | 30 min |\n| 8 | Dźwięki i „juice” (lecące punkty, konfetti) | ⭐ odczucie gry | Osoba 2 / 3 | 30 min |\n\n---\n\n## 1. Mini-gra „Kasowanie danych w 4 krokach” (Osoba 2)\nZamiast jednego przycisku „Skasuj dane” gracz układa kroki we właściwej kolejności. Właśnie tego dorośli nie wiedzą, a jury to doceni.\n\n```\nPrzeczytaj CLAUDE.md i js/scenes/sortownia.js. Zastąp krok \"Skasuj dane\" mini-grą (tylko dla przedmiotów z hasData:true):\n- 4 kafelki w losowej kolejności: \"Zrób kopię zapasową\", \"Wyloguj się z kont\", \"Przywróć ustawienia fabryczne\", \"Wyjmij kartę SIM i kartę pamięci\"\n  (dla routera: \"Zapisz ustawienia\", \"Przywróć ustawienia fabryczne\", \"Zmień hasło Wi-Fi w nowym routerze\" – 3 kafelki; dla pendrive/dysku: \"Skopiuj pliki\", \"Usuń pliki\", \"Sformatuj nośnik\").\n- Gracz klika kafelki w kolejności; dobry → kafelek zielenieje i wskakuje na listę; zły → kafelek się trzęsie, -5 pkt, say z podpowiedzią.\n- Bezbłędnie za pierwszym razem: +20 pkt bonusu i say \"Dane bezpieczne – właściciel może spać spokojnie\".\n- Kroki trzymaj w js/data/texts.js jako TEXTS.dataWipe = { phone:[...], router:[...], storage:[...] } (poproś osobę od ekranów o dopisanie albo dodaj sam z komentarzem).\nTest: ?scena=sortownia ze smartfonem, routerem i pendrive.\n```\n\n## 2. Wydarzenie dnia (Osoba 1)\nKażdy dzień zaczyna się kartą z wydarzeniem. Gra przestaje być powtarzalna.\n\n```\nPrzeczytaj CLAUDE.md, js/core/flow.js, js/scenes/miasto.js. Dodaj wydarzenie dnia:\n- CONFIG.EVENTS = [\n   {id:'wystawka', title:'Wystawka na osiedlu', desc:'Jeden kosz jest pełen sprzętu – kto pierwszy, ten lepszy!'},  // 1 kosz dostaje 6 elektroodpadów, oznaczony gwiazdką\n   {id:'remont', title:'Remont drogi', desc:'Jeden odcinek jest zamknięty – szukaj objazdu.'},             // 2–3 pola drogi zablokowane (pachołki), BFS ich nie używa (bus też nie wjedzie)\n   {id:'deszcz', title:'Ulewa', desc:'Sprzęt w koszach niszczy się dwa razy szybciej.'},                  // DECAY x2, niebieska nakładka z kroplami (CSS)\n   {id:'zbiorka', title:'Zbiórka w szkole', desc:'Uczniowie przynoszą sprzęt – szkoła daje dziś podwójnie.'} // jeśli szkoła zbudowana: itemsPerDay x2, jeśli nie – zachęta do budowy\n ]\n- Na day:start (od dnia 2) losuj jedno wydarzenie bez powtórek, pokaż kartę na środku (3 s albo klik), zapisz w state.event, emit('say').\n- Dzień 1 bez wydarzenia (samouczek).\nTest: ?scena=miasto&dzien=2&szybko=1 – dodaj w mock.js parametr &event=remont.\n```\n\n## 3. Ulepszenia Elektrobusa (Osoba 3 – ekran, Osoba 1 – efekty)\nNa ekranie końca dnia obok sieci punktów jest sekcja „Warsztat”. Gracz wybiera: rozwijać sieć (długofalowo) albo busa (od razu). To dobra decyzja do opowiedzenia jury.\n\n```\nPrzeczytaj CLAUDE.md. Dodaj ulepszenia busa:\n- CONFIG.UPGRADES = { capacity:{title:'Większa paka', desc:'+2 miejsca w busie', cost:100, max:2},\n                      engine:{title:'Mocniejszy silnik', desc:'Bus jedzie 15% szybciej', cost:120, max:1},\n                      scanner:{title:'Skaner tabliczek', desc:'Znak kosza widoczny bez najeżdżania', cost:80, max:1} }\n- state.upgrades = {capacity:0, engine:0, scanner:0}; zakup na ekranie koniecDnia (sekcja \"Warsztat\" pod siecią punktów).\n- Efekty: CARGO_CAPACITY + 2*capacity (state.js), BUS_TILE_SECONDS * (engine ? 0.85 : 1) (miasto.js), scanner → śmietnik pokazuje znaki zawsze (smietnik.js).\nKażdy plik zmienia jego właściciel – rozpisz mi zmiany per plik i per osoba.\n```\n\n## 4. Seria bez pomyłek (Osoba 2)\n```\nW smietnik.js i sortownia.js: licznik serii (state.streak). Każda dobra decyzja +1, pomyłka zeruje.\nSeria 5+ → mnożnik punktów x1.5, 10+ → x2. W HUD (poproś osobę od ekranów) mała plakietka \"Seria 7 · x1.5\".\nPrzy wejściu na x1.5 i x2: say + krótka animacja.\n```\n\n## 6. Rekord i tablica klasy (Osoba 3)\n```\nNa ekranie final: zapisz wynik w localStorage (klucz 'elektrobus-wyniki': [{nick, obieg, punkty, data}]), w try/catch.\n- Pole \"Twój nick\" (max 12 znaków) przed zapisem, top 10 wyników jako tabela, wyróżniony nowy rekord.\n- Tryb klasowy: na starcie opcjonalny \"kod klasy\" (np. 2B); tablica filtruje wyniki po kodzie.\n  Uwaga: to działa na JEDNYM komputerze (np. tablica w klasie) – bez serwera.\n```\n\n## 7. Mieszkańcy niosą sprzęt (Osoba 1)\n```\nGdy punkt sieci jest zbudowany: co 8–12 s z losowego budynku mieszkalnego wychodzi ludzik (kółko z cieniem + mała ikona przedmiotu nad głową),\nidzie chodnikiem do najbliższego punktu zbierania i znika z animacją \"+1 ♻️\".\nTo czysto wizualne – pokazuje, że sieć działa. Max 4 ludziki naraz.\n```\n\n## 8. Dźwięki i „juice” (Osoba 2 / 3)\n```\nDodaj js/core/sfx.js: play('pick'|'good'|'bad'|'truck'|'build'), pliki z assets/sfx (Kenney – CC0), głośność 0.4, przycisk wyciszenia w HUD,\nbrak pliku = cisza bez błędu. \"Juice\": +punkty lecą od przedmiotu do licznika w HUD, konfetti w kolorach surowców po naprawie,\nlekkie potrząśnięcie ekranu, gdy śmieciarka zabierze kosz z elektroodpadami.\n```\n\n---\n\n## Na prezentację\nTe trzy rzeczy warto pokazać na żywo, bo każda opowiada osobną historię:\n1. **Wydarzenie „Remont drogi”**: gracz musi szukać objazdu, a śmieciarka też.\n2. **Kasowanie danych w 4 krokach**: strach o dane to częsty powód, dla którego ludzie trzymają stare telefony w szufladzie, a gra uczy, jak sobie z tym poradzić. Nie podawajcie liczb bez źródła.\n3. **Ekran końca dnia**: stracone kontra w obiegu, plus decyzja: sieć czy warsztat.\n";</script>
+<script src="app.js"></script>
+</body>
+</html>

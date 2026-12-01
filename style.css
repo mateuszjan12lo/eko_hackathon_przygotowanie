@@ -105,3 +105,11 @@ main { padding: 26px 36px 80px; min-width: 0; }
   .hero { padding: 24px 20px; } .hero h1 { font-size: 28px; }
 }
 .md hr + h2 { border-top: 0; margin-top: 0; padding-top: 0; }
+.bn { background: #c2410c; }
+.new-banner { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; background: #fff4e6; border: 3px solid #12251c; border-radius: 18px; padding: 16px 20px; margin-bottom: 18px; text-decoration: none; color: var(--tekst); box-shadow: 0 5px 0 #12251c; }
+.new-banner .tag { grid-column: 1 / -1; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #c2410c; }
+.new-banner b { font-size: 20px; }
+.new-banner span:not(.tag):not(.go) { grid-column: 1; color: #4a4a3f; font-size: 15px; }
+.new-banner .go { grid-column: 2; grid-row: 2 / span 2; background: #c2410c; color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+.new-banner:hover { background: #ffead1; }
+@media (max-width: 900px) { .new-banner { grid-template-columns: 1fr; } .new-banner .go { grid-column: 1; grid-row: auto; justify-self: start; } }
